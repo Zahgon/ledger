@@ -14,25 +14,13 @@ type RunScriptRequest struct {
 	Script  components.Script `request:"mediaType=application/json"`
 }
 
-func (r *RunScriptRequest) GetLedger() string {
-	if r == nil {
-		return ""
-	}
-	return r.Ledger
-}
+func (r *RunScriptRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (r *RunScriptRequest) GetPreview() *bool {
-	if r == nil {
-		return nil
-	}
-	return r.Preview
-}
+func (r *RunScriptRequest) GetPreview() *bool { _ = "STUB: not implemented"; return nil }
 
 func (r *RunScriptRequest) GetScript() components.Script {
-	if r == nil {
-		return components.Script{}
-	}
-	return r.Script
+	_ = "STUB: not implemented"
+	return *new(components.Script)
 }
 
 type RunScriptResponse struct {
@@ -49,15 +37,11 @@ type RunScriptResponse struct {
 }
 
 func (r *RunScriptResponse) GetHTTPMeta() components.HTTPMetadata {
-	if r == nil {
-		return components.HTTPMetadata{}
-	}
-	return r.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (r *RunScriptResponse) GetScriptResponse() *components.ScriptResponse {
-	if r == nil {
-		return nil
-	}
-	return r.ScriptResponse
+	_ = "STUB: not implemented"
+	return nil
 }

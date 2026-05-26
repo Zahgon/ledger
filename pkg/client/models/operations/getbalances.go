@@ -24,40 +24,15 @@ type GetBalancesRequest struct {
 	Cursor *string `queryParam:"style=form,explode=true,name=cursor"`
 }
 
-func (g *GetBalancesRequest) GetLedger() string {
-	if g == nil {
-		return ""
-	}
-	return g.Ledger
-}
+func (g *GetBalancesRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (g *GetBalancesRequest) GetAddress() *string {
-	if g == nil {
-		return nil
-	}
-	return g.Address
-}
+func (g *GetBalancesRequest) GetAddress() *string { _ = "STUB: not implemented"; return nil }
 
-func (g *GetBalancesRequest) GetPageSize() *int64 {
-	if g == nil {
-		return nil
-	}
-	return g.PageSize
-}
+func (g *GetBalancesRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (g *GetBalancesRequest) GetAfter() *string {
-	if g == nil {
-		return nil
-	}
-	return g.After
-}
+func (g *GetBalancesRequest) GetAfter() *string { _ = "STUB: not implemented"; return nil }
 
-func (g *GetBalancesRequest) GetCursor() *string {
-	if g == nil {
-		return nil
-	}
-	return g.Cursor
-}
+func (g *GetBalancesRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
 type GetBalancesResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -66,15 +41,11 @@ type GetBalancesResponse struct {
 }
 
 func (g *GetBalancesResponse) GetHTTPMeta() components.HTTPMetadata {
-	if g == nil {
-		return components.HTTPMetadata{}
-	}
-	return g.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (g *GetBalancesResponse) GetBalancesCursorResponse() *components.BalancesCursorResponse {
-	if g == nil {
-		return nil
-	}
-	return g.BalancesCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }

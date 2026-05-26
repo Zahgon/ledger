@@ -12,12 +12,4 @@ const (
 	QueryKeyBalanceOperator = "balanceOperator"
 )
 
-func getBalanceOperator(c *http.Request) string {
-	balanceOperator := "eq"
-	balanceOperatorStr := c.URL.Query().Get(QueryKeyBalanceOperator)
-	if balanceOperatorStr != "" {
-		return balanceOperatorStr
-	}
-
-	return balanceOperator
-}
+func getBalanceOperator(c *http.Request) string { _ = "STUB: not implemented"; return "" }

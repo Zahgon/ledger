@@ -17,32 +17,15 @@ type V2DeleteAccountMetadataRequest struct {
 	IdempotencyKey *string `header:"style=simple,explode=false,name=Idempotency-Key"`
 }
 
-func (v *V2DeleteAccountMetadataRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2DeleteAccountMetadataRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2DeleteAccountMetadataRequest) GetAddress() string {
-	if v == nil {
-		return ""
-	}
-	return v.Address
-}
+func (v *V2DeleteAccountMetadataRequest) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2DeleteAccountMetadataRequest) GetKey() string {
-	if v == nil {
-		return ""
-	}
-	return v.Key
-}
+func (v *V2DeleteAccountMetadataRequest) GetKey() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2DeleteAccountMetadataRequest) GetIdempotencyKey() *string {
-	if v == nil {
-		return nil
-	}
-	return v.IdempotencyKey
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2deleteaccountmetadatarequest
@@ -54,17 +37,13 @@ type V2DeleteAccountMetadataResponse struct {
 }
 
 func (v *V2DeleteAccountMetadataResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2DeleteAccountMetadataResponse) GetHeaders() map[string][]string {
-	if v == nil {
-		return map[string][]string{}
-	}
-	return v.Headers
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2deleteaccountmetadataresponse

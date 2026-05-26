@@ -7,8 +7,6 @@ type ConfigInfoResponse struct {
 }
 
 func (c *ConfigInfoResponse) GetData() ConfigInfo {
-	if c == nil {
-		return ConfigInfo{}
-	}
-	return c.Data
+	_ = "STUB: not implemented"
+	return *new(ConfigInfo)
 }

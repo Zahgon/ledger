@@ -2,31 +2,21 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2ChartAccountMetadata struct {
 	Default *string `json:"default,omitempty"`
 }
 
 func (v V2ChartAccountMetadata) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2ChartAccountMetadata) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2ChartAccountMetadata) GetDefault() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Default
-}
+func (v *V2ChartAccountMetadata) GetDefault() *string { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2chartaccountmetadata
 // #endregion class-body-v2chartaccountmetadata

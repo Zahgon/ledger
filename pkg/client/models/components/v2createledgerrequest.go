@@ -8,25 +8,16 @@ type V2CreateLedgerRequest struct {
 	Features map[string]string `json:"features,omitempty"`
 }
 
-func (v *V2CreateLedgerRequest) GetBucket() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Bucket
-}
+func (v *V2CreateLedgerRequest) GetBucket() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2CreateLedgerRequest) GetMetadata() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Metadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2CreateLedgerRequest) GetFeatures() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Features
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2createledgerrequest

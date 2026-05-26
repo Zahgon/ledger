@@ -3,9 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -16,24 +13,9 @@ const (
 	TypeSetMetadata    Type = "SET_METADATA"
 )
 
-func (e Type) ToPointer() *Type {
-	return &e
-}
-func (e *Type) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "NEW_TRANSACTION":
-		fallthrough
-	case "SET_METADATA":
-		*e = Type(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Type: %v", v)
-	}
-}
+func (e Type) ToPointer() *Type { _ = "STUB: not implemented"; return nil }
+
+func (e *Type) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 type Log struct {
 	ID   int64          `json:"id"`
@@ -43,48 +25,16 @@ type Log struct {
 	Date time.Time      `json:"date"`
 }
 
-func (l Log) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
-}
+func (l Log) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (l *Log) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (l *Log) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (l *Log) GetID() int64 {
-	if l == nil {
-		return 0
-	}
-	return l.ID
-}
+func (l *Log) GetID() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (l *Log) GetType() Type {
-	if l == nil {
-		return Type("")
-	}
-	return l.Type
-}
+func (l *Log) GetType() Type { _ = "STUB: not implemented"; return *new(Type) }
 
-func (l *Log) GetData() map[string]any {
-	if l == nil {
-		return map[string]any{}
-	}
-	return l.Data
-}
+func (l *Log) GetData() map[string]any { _ = "STUB: not implemented"; return nil }
 
-func (l *Log) GetHash() string {
-	if l == nil {
-		return ""
-	}
-	return l.Hash
-}
+func (l *Log) GetHash() string { _ = "STUB: not implemented"; return "" }
 
-func (l *Log) GetDate() time.Time {
-	if l == nil {
-		return time.Time{}
-	}
-	return l.Date
-}
+func (l *Log) GetDate() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }

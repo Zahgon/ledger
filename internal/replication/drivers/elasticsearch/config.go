@@ -1,8 +1,6 @@
 package elasticsearch
 
 import (
-	"github.com/pkg/errors"
-
 	"github.com/formancehq/ledger/internal/replication/config"
 )
 
@@ -16,16 +14,7 @@ type Authentication struct {
 	AWSEnabled bool   `json:"awsEnabled"`
 }
 
-func (a Authentication) Validate() error {
-	switch {
-	case a.Username == "" && a.Password != "" ||
-		a.Username != "" && a.Password == "":
-		return errors.New("username and password must be defined together")
-	case a.AWSEnabled && a.Username != "":
-		return newErrIncorrectIAMConfiguration()
-	}
-	return nil
-}
+func (a Authentication) Validate() error { _ = "STUB: not implemented"; return nil }
 
 type Config struct {
 	Endpoint       string          `json:"endpoint"`
@@ -33,29 +22,9 @@ type Config struct {
 	Index          string          `json:"index"`
 }
 
-func (e *Config) SetDefaults() {
-	if e.Index == "" {
-		e.Index = DefaultIndex
-	}
-}
+func (e *Config) SetDefaults() { _ = "STUB: not implemented"; return }
 
-func (e *Config) Validate() error {
-	if e.Endpoint == "" {
-		return errors.New("elasticsearch endpoint is required")
-	}
-
-	if e.Authentication != nil {
-		if err := e.Authentication.Validate(); err != nil {
-			return errors.Wrap(err, "authentication configuration is invalid")
-		}
-	}
-
-	if e.Index == "" {
-		return errors.New("missing index")
-	}
-
-	return nil
-}
+func (e *Config) Validate() error { _ = "STUB: not implemented"; return nil }
 
 var _ config.Validator = (*Config)(nil)
 var _ config.Defaulter = (*Config)(nil)

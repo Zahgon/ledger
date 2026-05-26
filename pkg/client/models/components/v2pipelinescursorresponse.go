@@ -10,39 +10,23 @@ type V2PipelinesCursorResponseCursor struct {
 	Data     []V2Pipeline `json:"data"`
 }
 
-func (v *V2PipelinesCursorResponseCursor) GetPageSize() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.PageSize
-}
+func (v *V2PipelinesCursorResponseCursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
 func (v *V2PipelinesCursorResponseCursor) GetHasMore() bool {
-	if v == nil {
-		return false
-	}
-	return v.HasMore
+	_ = "STUB: not implemented"
+	return false
 }
 
 func (v *V2PipelinesCursorResponseCursor) GetPrevious() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Previous
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2PipelinesCursorResponseCursor) GetNext() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Next
-}
+func (v *V2PipelinesCursorResponseCursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2PipelinesCursorResponseCursor) GetData() []V2Pipeline {
-	if v == nil {
-		return []V2Pipeline{}
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2pipelinescursorresponsecursor
@@ -54,10 +38,8 @@ type V2PipelinesCursorResponse struct {
 }
 
 func (v *V2PipelinesCursorResponse) GetCursor() V2PipelinesCursorResponseCursor {
-	if v == nil {
-		return V2PipelinesCursorResponseCursor{}
-	}
-	return v.Cursor
+	_ = "STUB: not implemented"
+	return *new(V2PipelinesCursorResponseCursor)
 }
 
 // #region class-body-v2pipelinescursorresponse

@@ -7,10 +7,8 @@ type V2CreateTransactionResponse struct {
 }
 
 func (v *V2CreateTransactionResponse) GetData() V2Transaction {
-	if v == nil {
-		return V2Transaction{}
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return *new(V2Transaction)
 }
 
 // #region class-body-v2createtransactionresponse

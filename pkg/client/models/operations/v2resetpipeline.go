@@ -13,19 +13,9 @@ type V2ResetPipelineRequest struct {
 	PipelineID string `pathParam:"style=simple,explode=false,name=pipelineID"`
 }
 
-func (v *V2ResetPipelineRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2ResetPipelineRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2ResetPipelineRequest) GetPipelineID() string {
-	if v == nil {
-		return ""
-	}
-	return v.PipelineID
-}
+func (v *V2ResetPipelineRequest) GetPipelineID() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2resetpipelinerequest
 // #endregion class-body-v2resetpipelinerequest
@@ -35,10 +25,8 @@ type V2ResetPipelineResponse struct {
 }
 
 func (v *V2ResetPipelineResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 // #region class-body-v2resetpipelineresponse

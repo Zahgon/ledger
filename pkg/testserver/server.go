@@ -1,113 +1,76 @@
 package testserver
 
 import (
-	"context"
-	"fmt"
 	"time"
 
 	"github.com/formancehq/go-libs/v5/pkg/storage/bun/connect"
 	"github.com/formancehq/go-libs/v5/pkg/testing/deferred"
 	"github.com/formancehq/go-libs/v5/pkg/testing/testservice"
-
-	"github.com/formancehq/ledger/cmd"
 )
 
 func GetTestServerOptions(postgresConnectionOptions *deferred.Deferred[connect.ConnectionOptions]) testservice.Option {
-	return testservice.WithInstruments(
-		testservice.AppendArgsInstrumentation("serve", "--"+cmd.BindFlag, ":0", "--schema-enforcement-mode", "strict"),
-		testservice.PostgresInstrumentation(postgresConnectionOptions),
-		testservice.HTTPServerInstrumentation(),
-	)
+	_ = "STUB: not implemented"
+	return *new(testservice.Option)
 }
 
 func NewTestServer(postgresConnectionOptions *deferred.Deferred[connect.ConnectionOptions], options ...testservice.Option) *testservice.Service {
-	return testservice.New(
-		cmd.NewRootCommand,
-		append([]testservice.Option{
-			GetTestServerOptions(postgresConnectionOptions),
-		}, options...)...,
-	)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func ExperimentalFeaturesInstrumentation() testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--" + cmd.ExperimentalFeaturesFlag)
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func ExperimentalExportersInstrumentation() testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--" + cmd.ExperimentalExporters)
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func ExperimentalEnableWorker() testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--" + cmd.WorkerEnabledFlag)
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func ExperimentalNumscriptRewriteInstrumentation() testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--" + cmd.NumscriptInterpreterFlag)
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func MaxPageSizeInstrumentation(size uint64) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--"+cmd.MaxPageSizeFlag, fmt.Sprint(size))
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func DefaultPageSizeInstrumentation(size uint64) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--"+cmd.DefaultPageSizeFlag, fmt.Sprint(size))
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func ExperimentalPipelinesPushRetryPeriodInstrumentation(duration time.Duration) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--"+cmd.WorkerPipelinesPushRetryPeriodFlag, fmt.Sprint(duration))
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func ExperimentalPipelinesPullIntervalInstrumentation(duration time.Duration) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--"+cmd.WorkerPipelinesPullIntervalFlag, fmt.Sprint(duration))
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func ExperimentalPipelinesSyncPeriodInstrumentation(duration time.Duration) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--"+cmd.WorkerPipelinesSyncPeriod, fmt.Sprint(duration))
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func GRPCAddressInstrumentation(addr string) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		runConfiguration.AppendArgs("--"+cmd.WorkerGRPCAddressFlag, addr)
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 func WorkerAddressInstrumentation(addr *deferred.Deferred[string]) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		address, err := addr.Wait(ctx)
-		if err != nil {
-			return fmt.Errorf("waiting for worker address: %w", err)
-		}
-		runConfiguration.AppendArgs("--"+cmd.WorkerGRPCAddressFlag, address)
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
 
 // AuthInstrumentation enables authentication for testing
@@ -118,19 +81,14 @@ func WorkerAddressInstrumentation(addr *deferred.Deferred[string]) testservice.I
 // - auth-check-scopes: Check scopes
 // - auth-service: Service name
 func AuthInstrumentation(issuer *deferred.Deferred[string]) testservice.InstrumentationFunc {
-	return func(ctx context.Context, runConfiguration *testservice.RunConfiguration) error {
-		// Enable auth
-		runConfiguration.AppendArgs("--auth-enabled")
-		// Set issuer
-		vIssuer, err := issuer.Wait(ctx)
-		if err != nil {
-			return fmt.Errorf("waiting for issuer: %w", err)
-		}
-		runConfiguration.AppendArgs("--auth-issuer", vIssuer)
-		// Enable scope checking
-		runConfiguration.AppendArgs("--auth-check-scopes")
-		// Set service name
-		runConfiguration.AppendArgs("--auth-service", "ledger")
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(testservice.InstrumentationFunc)
 }
+
+// Enable auth
+
+// Set issuer
+
+// Enable scope checking
+
+// Set service name

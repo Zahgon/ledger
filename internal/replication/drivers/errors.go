@@ -1,21 +1,15 @@
 package drivers
 
-import "fmt"
-
 type ErrMalformedConfiguration struct {
 	exporter string
 	err      error
 }
 
-func (e *ErrMalformedConfiguration) Error() string {
-	return fmt.Sprintf("exporter '%s' has malformed configuration: %s", e.exporter, e.err)
-}
+func (e *ErrMalformedConfiguration) Error() string { _ = "STUB: not implemented"; return "" }
 
 func NewErrMalformedConfiguration(exporter string, err error) *ErrMalformedConfiguration {
-	return &ErrMalformedConfiguration{
-		exporter: exporter,
-		err:      err,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ErrInvalidConfiguration struct {
@@ -23,37 +17,26 @@ type ErrInvalidConfiguration struct {
 	err      error
 }
 
-func (e *ErrInvalidConfiguration) Error() string {
-	return fmt.Sprintf("exporter '%s' has invalid configuration: %s", e.exporter, e.err)
-}
+func (e *ErrInvalidConfiguration) Error() string { _ = "STUB: not implemented"; return "" }
 
 func NewErrInvalidConfiguration(exporter string, err error) *ErrInvalidConfiguration {
-	return &ErrInvalidConfiguration{
-		exporter: exporter,
-		err:      err,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ErrDriverNotFound struct {
 	driver string
 }
 
-func (e *ErrDriverNotFound) Error() string {
-	return fmt.Sprintf("driver '%s' not found", e.driver)
-}
+func (e *ErrDriverNotFound) Error() string { _ = "STUB: not implemented"; return "" }
 
-func NewErrDriverNotFound(driver string) *ErrDriverNotFound {
-	return &ErrDriverNotFound{
-		driver: driver,
-	}
-}
+func NewErrDriverNotFound(driver string) *ErrDriverNotFound { _ = "STUB: not implemented"; return nil }
 
 type ErrExporterNotFound string
 
-func (e ErrExporterNotFound) Error() string {
-	return fmt.Sprintf("exporter '%s' not found", string(e))
-}
+func (e ErrExporterNotFound) Error() string { _ = "STUB: not implemented"; return "" }
 
 func NewErrExporterNotFound(id string) ErrExporterNotFound {
-	return ErrExporterNotFound(id)
+	_ = "STUB: not implemented"
+	return *new(ErrExporterNotFound)
 }

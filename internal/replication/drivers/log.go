@@ -10,8 +10,6 @@ type LogWithLedger struct {
 }
 
 func NewLogWithLedger(ledger string, log ledger.Log) LogWithLedger {
-	return LogWithLedger{
-		Log:    log,
-		Ledger: ledger,
-	}
+	_ = "STUB: not implemented"
+	return *new(LogWithLedger)
 }

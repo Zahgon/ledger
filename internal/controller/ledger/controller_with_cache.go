@@ -5,8 +5,6 @@ import (
 	"database/sql"
 
 	"github.com/uptrace/bun"
-	"go.opentelemetry.io/otel/attribute"
-	"go.opentelemetry.io/otel/trace"
 
 	ledger "github.com/formancehq/ledger/internal"
 )
@@ -18,54 +16,21 @@ type ControllerWithCache struct {
 }
 
 func (c *ControllerWithCache) IsDatabaseUpToDate(ctx context.Context) (bool, error) {
-
-	if c.registry.IsUpToDate(c.ledger.Name) {
-		trace.SpanFromContext(ctx).SetAttributes(attribute.Bool("cache-hit", true))
-		return true, nil
-	}
-
-	upToDate, err := c.Controller.IsDatabaseUpToDate(ctx)
-	if err != nil {
-		return false, err
-	}
-
-	_ = c.registry.Upsert(c.ledger)
-	if upToDate {
-		c.registry.SetUpToDate(c.ledger.Name)
-	}
-
-	return upToDate, nil
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 func (c *ControllerWithCache) BeginTX(ctx context.Context, options *sql.TxOptions) (Controller, *bun.Tx, error) {
-	ctrl, tx, err := c.Controller.BeginTX(ctx, options)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	return &ControllerWithCache{
-		registry:   c.registry,
-		ledger:     c.ledger,
-		Controller: ctrl,
-	}, tx, nil
+	_ = "STUB: not implemented"
+	return *new(Controller), nil, nil
 }
 
 func (c *ControllerWithCache) LockLedger(ctx context.Context) (Controller, bun.IDB, func() error, error) {
-	ctrl, db, release, err := c.Controller.LockLedger(ctx)
-	if err != nil {
-		return nil, nil, nil, err
-	}
-	return &ControllerWithCache{
-		registry:   c.registry,
-		ledger:     c.ledger,
-		Controller: ctrl,
-	}, db, release, nil
+	_ = "STUB: not implemented"
+	return *new(Controller), *new(bun.IDB), nil, nil
 }
 
 func NewControllerWithCache(ledger ledger.Ledger, underlying Controller, registry *StateRegistry) *ControllerWithCache {
-	return &ControllerWithCache{
-		ledger:     ledger,
-		Controller: underlying,
-		registry:   registry,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

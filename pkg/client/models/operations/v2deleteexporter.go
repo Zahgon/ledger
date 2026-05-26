@@ -11,12 +11,7 @@ type V2DeleteExporterRequest struct {
 	ExporterID string `pathParam:"style=simple,explode=false,name=exporterID"`
 }
 
-func (v *V2DeleteExporterRequest) GetExporterID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ExporterID
-}
+func (v *V2DeleteExporterRequest) GetExporterID() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2deleteexporterrequest
 // #endregion class-body-v2deleteexporterrequest
@@ -26,10 +21,8 @@ type V2DeleteExporterResponse struct {
 }
 
 func (v *V2DeleteExporterResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 // #region class-body-v2deleteexporterresponse

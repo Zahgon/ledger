@@ -21,11 +21,4 @@ type Config struct {
 	Exporters map[string]ExporterConfig `yaml:"exporters"`
 }
 
-func (cfg *Config) setDefaults() {
-	if cfg.Ledgers == nil {
-		cfg.Ledgers = map[string]LedgerConfig{}
-	}
-	if cfg.Exporters == nil {
-		cfg.Exporters = map[string]ExporterConfig{}
-	}
-}
+func (cfg *Config) setDefaults() { _ = "STUB: not implemented"; return }

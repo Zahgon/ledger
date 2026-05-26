@@ -3,17 +3,8 @@
 package utils
 
 import (
-	"bytes"
 	"context"
-	"crypto/md5"
-	"encoding/hex"
-	"encoding/json"
-	"fmt"
-	"io"
 	"net/http"
-	"net/url"
-	"strings"
-	"time"
 )
 
 // HTTPClient provides an interface for supplying the SDK with a custom HTTP client
@@ -52,37 +43,30 @@ type OAuth2AccessTokenCredentials struct {
 
 // Creates a new OAuth2 authorization grant with pre-authorized access token.
 func NewOAuth2AccessTokenCredentials(accessToken string) OAuth2AccessTokenCredentials {
-	return OAuth2AccessTokenCredentials{
-		AccessToken: accessToken,
-	}
+	_ = "STUB: not implemented"
+	return *new(OAuth2AccessTokenCredentials)
 }
 
 // Returns the authorization grant type. This implementation is custom and
 // returns an unspecified "access_token" value rather than conflating this
 // grant type with the differing "implicit" grant type.
-func (c OAuth2AccessTokenCredentials) GrantType() string {
-	return "access_token"
-}
+func (c OAuth2AccessTokenCredentials) GrantType() string { _ = "STUB: not implemented"; return "" }
 
 // Unused, however required to implement OAuth2AuthorizationGrantor.
 func (c OAuth2AccessTokenCredentials) Hash() string {
+	_ = "STUB: not implemented"
+
+	// Creates a new OAuth2 Session.
 	return ""
 }
 
-// Creates a new OAuth2 Session.
 func (c OAuth2AccessTokenCredentials) NewSession(_ context.Context, _ HTTPClient, _ []string) (*oAuth2Session, error) {
-	session := &oAuth2Session{
-		AccessToken:          c.AccessToken,
-		authorizationGrantor: c,
-	}
-
-	return session, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Unused, however required to implement OAuth2AuthorizationGrantor.
-func (c OAuth2AccessTokenCredentials) TokenEndpoint() string {
-	return ""
-}
+func (c OAuth2AccessTokenCredentials) TokenEndpoint() string { _ = "STUB: not implemented"; return "" }
 
 var _ OAuth2AuthorizationGrantor = (*oAuth2ClientCredentials)(nil)
 
@@ -104,83 +88,24 @@ type oAuth2ClientCredentials struct {
 
 // Creates a new OAuth2 Client Credentials grant.
 func NewOAuth2ClientCredentials(tokenEndpoint string, clientID string, clientSecret string) oAuth2ClientCredentials {
-	return oAuth2ClientCredentials{
-		clientID:      clientID,
-		clientSecret:  clientSecret,
-		tokenEndpoint: tokenEndpoint,
-	}
+	_ = "STUB: not implemented"
+	return *new(oAuth2ClientCredentials)
 }
 
 // Returns the authorization grant type of "client_credentials".
-func (c oAuth2ClientCredentials) GrantType() string {
-	return "client_credentials"
-}
+func (c oAuth2ClientCredentials) GrantType() string { _ = "STUB: not implemented"; return "" }
 
 // Returns the authorization grant as a hash suitable for mapping keys.
-func (c oAuth2ClientCredentials) Hash() string {
-	if c.hash != nil {
-		return *c.hash
-	}
-
-	md5Checksum := md5.Sum([]byte(c.clientID + ":" + c.clientSecret))
-	md5ChecksumStr := hex.EncodeToString(md5Checksum[:])
-
-	c.hash = &md5ChecksumStr
-
-	return *c.hash
-}
+func (c oAuth2ClientCredentials) Hash() string { _ = "STUB: not implemented"; return "" }
 
 // Creates a new OAuth2 Session.
 func (c oAuth2ClientCredentials) NewSession(ctx context.Context, httpClient HTTPClient, scopes []string) (*oAuth2Session, error) {
-	grant := url.Values{}
-	grant.Set("grant_type", c.GrantType())
-	grant.Set("client_id", c.clientID)
-	grant.Set("client_secret", c.clientSecret)
-
-	if len(scopes) > 0 {
-		grant.Set("scope", strings.Join(scopes, " "))
-	}
-
-	httpRequestBody := bytes.NewBufferString(grant.Encode())
-
-	httpRequest, err := http.NewRequestWithContext(ctx, http.MethodPost, c.tokenEndpoint, httpRequestBody)
-
-	if err != nil {
-		return nil, fmt.Errorf("failed to create token request: %w", err)
-	}
-
-	httpRequest.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-
-	httpResponse, err := httpClient.Do(httpRequest)
-
-	if err != nil {
-		return nil, fmt.Errorf("failed to send token request: %w", err)
-	}
-
-	defer httpResponse.Body.Close()
-
-	if httpResponse.StatusCode < 200 || httpResponse.StatusCode >= 300 {
-		httpResponseBody, _ := io.ReadAll(httpResponse.Body)
-		return nil, fmt.Errorf("unexpected status code: %d: %s", httpResponse.StatusCode, httpResponseBody)
-	}
-
-	var response oAuth2ClientCredentialsResponse
-
-	if err := json.NewDecoder(httpResponse.Body).Decode(&response); err != nil {
-		return nil, fmt.Errorf("failed to decode token response: %w", err)
-	}
-
-	if response.TokenType != "Bearer" {
-		return nil, fmt.Errorf("unexpected token type: %s", response.TokenType)
-	}
-
-	return response.newSession(c, scopes), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Returns the token endpoint for the authorization grant.
-func (c oAuth2ClientCredentials) TokenEndpoint() string {
-	return c.tokenEndpoint
-}
+func (c oAuth2ClientCredentials) TokenEndpoint() string { _ = "STUB: not implemented"; return "" }
 
 // OAuth2 Client Credentials token endpoint response.
 // Reference: https://datatracker.ietf.org/doc/html/rfc6749#section-4.4.3
@@ -203,29 +128,6 @@ type oAuth2ClientCredentialsResponse struct {
 }
 
 func (r oAuth2ClientCredentialsResponse) newSession(clientCredentials oAuth2ClientCredentials, requestScopes []string) *oAuth2Session {
-	scopes := make(map[string]struct{})
-
-	if r.Scope != nil {
-		for _, scope := range strings.Split(*r.Scope, " ") {
-			scopes[scope] = struct{}{}
-		}
-	} else {
-		for _, scope := range requestScopes {
-			scopes[scope] = struct{}{}
-		}
-	}
-
-	session := &oAuth2Session{
-		AccessToken:          r.AccessToken,
-		authorizationGrantor: clientCredentials,
-		refreshToken:         r.RefreshToken,
-		scopes:               scopes,
-	}
-
-	if r.ExpiresIn != nil {
-		expiresAt := time.Now().Unix() + *r.ExpiresIn
-		session.expiresAt = &expiresAt
-	}
-
-	return session
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -14,44 +13,17 @@ type V2Posting struct {
 	Source      string   `json:"source"`
 }
 
-func (v V2Posting) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Posting) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Posting) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"amount", "asset", "destination", "source"}); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Posting) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Posting) GetAmount() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Amount
-}
+func (v *V2Posting) GetAmount() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Posting) GetAsset() string {
-	if v == nil {
-		return ""
-	}
-	return v.Asset
-}
+func (v *V2Posting) GetAsset() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Posting) GetDestination() string {
-	if v == nil {
-		return ""
-	}
-	return v.Destination
-}
+func (v *V2Posting) GetDestination() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Posting) GetSource() string {
-	if v == nil {
-		return ""
-	}
-	return v.Source
-}
+func (v *V2Posting) GetSource() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2posting
 // #endregion class-body-v2posting

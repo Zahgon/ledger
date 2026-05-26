@@ -8,10 +8,8 @@ type V2CreatePipelineResponse struct {
 }
 
 func (v *V2CreatePipelineResponse) GetData() V2Pipeline {
-	if v == nil {
-		return V2Pipeline{}
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return *new(V2Pipeline)
 }
 
 // #region class-body-v2createpipelineresponse

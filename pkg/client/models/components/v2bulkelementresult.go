@@ -2,13 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"errors"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2BulkElementResultError struct {
 	ResponseType     string  `json:"responseType"`
 	LogID            int64   `json:"logID"`
@@ -18,50 +11,27 @@ type V2BulkElementResultError struct {
 }
 
 func (v V2BulkElementResultError) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementResultError) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"responseType", "logID", "errorCode", "errorDescription"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2BulkElementResultError) GetResponseType() string {
-	if v == nil {
-		return ""
-	}
-	return v.ResponseType
-}
+func (v *V2BulkElementResultError) GetResponseType() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2BulkElementResultError) GetLogID() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.LogID
-}
+func (v *V2BulkElementResultError) GetLogID() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (v *V2BulkElementResultError) GetErrorCode() string {
-	if v == nil {
-		return ""
-	}
-	return v.ErrorCode
-}
+func (v *V2BulkElementResultError) GetErrorCode() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2BulkElementResultError) GetErrorDescription() string {
-	if v == nil {
-		return ""
-	}
-	return v.ErrorDescription
+	_ = "STUB: not implemented"
+	return ""
 }
 
-func (v *V2BulkElementResultError) GetErrorDetails() *string {
-	if v == nil {
-		return nil
-	}
-	return v.ErrorDetails
-}
+func (v *V2BulkElementResultError) GetErrorDetails() *string { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2bulkelementresulterror
 // #endregion class-body-v2bulkelementresulterror
@@ -72,29 +42,21 @@ type V2BulkElementResultDeleteMetadata struct {
 }
 
 func (v V2BulkElementResultDeleteMetadata) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementResultDeleteMetadata) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"responseType", "logID"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2BulkElementResultDeleteMetadata) GetResponseType() string {
-	if v == nil {
-		return ""
-	}
-	return v.ResponseType
+	_ = "STUB: not implemented"
+	return ""
 }
 
-func (v *V2BulkElementResultDeleteMetadata) GetLogID() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.LogID
-}
+func (v *V2BulkElementResultDeleteMetadata) GetLogID() int64 { _ = "STUB: not implemented"; return 0 }
 
 // #region class-body-v2bulkelementresultdeletemetadata
 // #endregion class-body-v2bulkelementresultdeletemetadata
@@ -106,35 +68,28 @@ type V2BulkElementResultRevertTransaction struct {
 }
 
 func (v V2BulkElementResultRevertTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementResultRevertTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"responseType", "logID", "data"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2BulkElementResultRevertTransaction) GetResponseType() string {
-	if v == nil {
-		return ""
-	}
-	return v.ResponseType
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (v *V2BulkElementResultRevertTransaction) GetLogID() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.LogID
+	_ = "STUB: not implemented"
+	return 0
 }
 
 func (v *V2BulkElementResultRevertTransaction) GetData() V2Transaction {
-	if v == nil {
-		return V2Transaction{}
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return *new(V2Transaction)
 }
 
 // #region class-body-v2bulkelementresultreverttransaction
@@ -146,29 +101,21 @@ type V2BulkElementResultAddMetadata struct {
 }
 
 func (v V2BulkElementResultAddMetadata) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementResultAddMetadata) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"responseType", "logID"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2BulkElementResultAddMetadata) GetResponseType() string {
-	if v == nil {
-		return ""
-	}
-	return v.ResponseType
+	_ = "STUB: not implemented"
+	return ""
 }
 
-func (v *V2BulkElementResultAddMetadata) GetLogID() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.LogID
-}
+func (v *V2BulkElementResultAddMetadata) GetLogID() int64 { _ = "STUB: not implemented"; return 0 }
 
 // #region class-body-v2bulkelementresultaddmetadata
 // #endregion class-body-v2bulkelementresultaddmetadata
@@ -180,35 +127,28 @@ type V2BulkElementResultCreateTransaction struct {
 }
 
 func (v V2BulkElementResultCreateTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementResultCreateTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"responseType", "logID", "data"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2BulkElementResultCreateTransaction) GetResponseType() string {
-	if v == nil {
-		return ""
-	}
-	return v.ResponseType
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (v *V2BulkElementResultCreateTransaction) GetLogID() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.LogID
+	_ = "STUB: not implemented"
+	return 0
 }
 
 func (v *V2BulkElementResultCreateTransaction) GetData() V2Transaction {
-	if v == nil {
-		return V2Transaction{}
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return *new(V2Transaction)
 }
 
 // #region class-body-v2bulkelementresultcreatetransaction
@@ -235,147 +175,36 @@ type V2BulkElementResult struct {
 }
 
 func CreateV2BulkElementResultCreateTransaction(createTransaction V2BulkElementResultCreateTransaction) V2BulkElementResult {
-	typ := V2BulkElementResultTypeCreateTransaction
-
-	typStr := string(typ)
-	createTransaction.ResponseType = typStr
-
-	return V2BulkElementResult{
-		V2BulkElementResultCreateTransaction: &createTransaction,
-		Type:                                 typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2BulkElementResult)
 }
 
 func CreateV2BulkElementResultAddMetadata(addMetadata V2BulkElementResultAddMetadata) V2BulkElementResult {
-	typ := V2BulkElementResultTypeAddMetadata
-
-	typStr := string(typ)
-	addMetadata.ResponseType = typStr
-
-	return V2BulkElementResult{
-		V2BulkElementResultAddMetadata: &addMetadata,
-		Type:                           typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2BulkElementResult)
 }
 
 func CreateV2BulkElementResultRevertTransaction(revertTransaction V2BulkElementResultRevertTransaction) V2BulkElementResult {
-	typ := V2BulkElementResultTypeRevertTransaction
-
-	typStr := string(typ)
-	revertTransaction.ResponseType = typStr
-
-	return V2BulkElementResult{
-		V2BulkElementResultRevertTransaction: &revertTransaction,
-		Type:                                 typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2BulkElementResult)
 }
 
 func CreateV2BulkElementResultDeleteMetadata(deleteMetadata V2BulkElementResultDeleteMetadata) V2BulkElementResult {
-	typ := V2BulkElementResultTypeDeleteMetadata
-
-	typStr := string(typ)
-	deleteMetadata.ResponseType = typStr
-
-	return V2BulkElementResult{
-		V2BulkElementResultDeleteMetadata: &deleteMetadata,
-		Type:                              typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2BulkElementResult)
 }
 
 func CreateV2BulkElementResultError(errorT V2BulkElementResultError) V2BulkElementResult {
-	typ := V2BulkElementResultTypeError
-
-	typStr := string(typ)
-	errorT.ResponseType = typStr
-
-	return V2BulkElementResult{
-		V2BulkElementResultError: &errorT,
-		Type:                     typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2BulkElementResult)
 }
 
 func (u *V2BulkElementResult) UnmarshalJSON(data []byte) error {
-
-	type discriminator struct {
-		ResponseType string `json:"responseType"`
-	}
-
-	dis := new(discriminator)
-	if err := json.Unmarshal(data, &dis); err != nil {
-		return fmt.Errorf("could not unmarshal discriminator: %w", err)
-	}
-
-	switch dis.ResponseType {
-	case "CREATE_TRANSACTION":
-		v2BulkElementResultCreateTransaction := new(V2BulkElementResultCreateTransaction)
-		if err := utils.UnmarshalJSON(data, &v2BulkElementResultCreateTransaction, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (ResponseType == CREATE_TRANSACTION) type V2BulkElementResultCreateTransaction within V2BulkElementResult: %w", string(data), err)
-		}
-
-		u.V2BulkElementResultCreateTransaction = v2BulkElementResultCreateTransaction
-		u.Type = V2BulkElementResultTypeCreateTransaction
-		return nil
-	case "ADD_METADATA":
-		v2BulkElementResultAddMetadata := new(V2BulkElementResultAddMetadata)
-		if err := utils.UnmarshalJSON(data, &v2BulkElementResultAddMetadata, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (ResponseType == ADD_METADATA) type V2BulkElementResultAddMetadata within V2BulkElementResult: %w", string(data), err)
-		}
-
-		u.V2BulkElementResultAddMetadata = v2BulkElementResultAddMetadata
-		u.Type = V2BulkElementResultTypeAddMetadata
-		return nil
-	case "REVERT_TRANSACTION":
-		v2BulkElementResultRevertTransaction := new(V2BulkElementResultRevertTransaction)
-		if err := utils.UnmarshalJSON(data, &v2BulkElementResultRevertTransaction, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (ResponseType == REVERT_TRANSACTION) type V2BulkElementResultRevertTransaction within V2BulkElementResult: %w", string(data), err)
-		}
-
-		u.V2BulkElementResultRevertTransaction = v2BulkElementResultRevertTransaction
-		u.Type = V2BulkElementResultTypeRevertTransaction
-		return nil
-	case "DELETE_METADATA":
-		v2BulkElementResultDeleteMetadata := new(V2BulkElementResultDeleteMetadata)
-		if err := utils.UnmarshalJSON(data, &v2BulkElementResultDeleteMetadata, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (ResponseType == DELETE_METADATA) type V2BulkElementResultDeleteMetadata within V2BulkElementResult: %w", string(data), err)
-		}
-
-		u.V2BulkElementResultDeleteMetadata = v2BulkElementResultDeleteMetadata
-		u.Type = V2BulkElementResultTypeDeleteMetadata
-		return nil
-	case "ERROR":
-		v2BulkElementResultError := new(V2BulkElementResultError)
-		if err := utils.UnmarshalJSON(data, &v2BulkElementResultError, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (ResponseType == ERROR) type V2BulkElementResultError within V2BulkElementResult: %w", string(data), err)
-		}
-
-		u.V2BulkElementResultError = v2BulkElementResultError
-		u.Type = V2BulkElementResultTypeError
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for V2BulkElementResult", string(data))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (u V2BulkElementResult) MarshalJSON() ([]byte, error) {
-	if u.V2BulkElementResultCreateTransaction != nil {
-		return utils.MarshalJSON(u.V2BulkElementResultCreateTransaction, "", true)
-	}
-
-	if u.V2BulkElementResultAddMetadata != nil {
-		return utils.MarshalJSON(u.V2BulkElementResultAddMetadata, "", true)
-	}
-
-	if u.V2BulkElementResultRevertTransaction != nil {
-		return utils.MarshalJSON(u.V2BulkElementResultRevertTransaction, "", true)
-	}
-
-	if u.V2BulkElementResultDeleteMetadata != nil {
-		return utils.MarshalJSON(u.V2BulkElementResultDeleteMetadata, "", true)
-	}
-
-	if u.V2BulkElementResultError != nil {
-		return utils.MarshalJSON(u.V2BulkElementResultError, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type V2BulkElementResult: all fields are null")
+	_ = "STUB: not implemented"
+	return nil, nil
 }

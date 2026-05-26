@@ -2,44 +2,18 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type Security struct {
 	ClientID     *string `security:"scheme,type=oauth2,subtype=client_credentials,name=clientID,env=formance_client_id"`
 	ClientSecret *string `security:"scheme,type=oauth2,subtype=client_credentials,name=clientSecret,env=formance_client_secret"`
 	TokenURL     *string `default:"/oauth/token"`
 }
 
-func (s Security) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
-}
+func (s Security) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (s *Security) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (s *Security) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (s *Security) GetClientID() *string {
-	if s == nil {
-		return nil
-	}
-	return s.ClientID
-}
+func (s *Security) GetClientID() *string { _ = "STUB: not implemented"; return nil }
 
-func (s *Security) GetClientSecret() *string {
-	if s == nil {
-		return nil
-	}
-	return s.ClientSecret
-}
+func (s *Security) GetClientSecret() *string { _ = "STUB: not implemented"; return nil }
 
-func (s *Security) GetTokenURL() *string {
-	if s == nil {
-		return nil
-	}
-	return s.TokenURL
-}
+func (s *Security) GetTokenURL() *string { _ = "STUB: not implemented"; return nil }

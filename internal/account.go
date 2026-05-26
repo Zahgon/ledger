@@ -25,9 +25,7 @@ type Account struct {
 	EffectiveVolumes VolumesByAssets   `json:"effectiveVolumes,omitempty" bun:"effective_volumes,scanonly"`
 }
 
-func (a Account) GetAddress() string {
-	return a.Address
-}
+func (a Account) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
 type AccountsVolumes struct {
 	bun.BaseModel `bun:"accounts_volumes"`

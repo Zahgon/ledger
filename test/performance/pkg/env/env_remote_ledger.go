@@ -16,37 +16,28 @@ type RemoteLedgerEnvFactory struct {
 }
 
 func (r *RemoteLedgerEnvFactory) Create(_ context.Context, _ *testing.B) Env {
-	return NewRemoteLedgerEnv(ledgerclient.New(
-		ledgerclient.WithClient(r.httpClient),
-		ledgerclient.WithServerURL(r.ledgerURL),
-	))
+	_ = "STUB: not implemented"
+	return *new(Env)
 }
 
 var _ EnvFactory = (*RemoteLedgerEnvFactory)(nil)
 
 func NewRemoteLedgerEnvFactory(httpClient *http.Client, ledgerURL string) *RemoteLedgerEnvFactory {
-	return &RemoteLedgerEnvFactory{
-		httpClient: httpClient,
-		ledgerURL:  ledgerURL,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type RemoteLedgerEnv struct {
 	client *ledgerclient.Formance
 }
 
-func (r *RemoteLedgerEnv) Client() *ledgerclient.Formance {
-	return r.client
-}
+func (r *RemoteLedgerEnv) Client() *ledgerclient.Formance { _ = "STUB: not implemented"; return nil }
 
-func (r *RemoteLedgerEnv) Stop(_ context.Context) error {
-	return nil
-}
+func (r *RemoteLedgerEnv) Stop(_ context.Context) error { _ = "STUB: not implemented"; return nil }
 
 func NewRemoteLedgerEnv(client *ledgerclient.Formance) *RemoteLedgerEnv {
-	return &RemoteLedgerEnv{
-		client: client,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 var _ Env = (*RemoteLedgerEnv)(nil)

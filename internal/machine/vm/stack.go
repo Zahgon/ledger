@@ -1,26 +1,11 @@
 package vm
 
 import (
-	"fmt"
-
 	"github.com/formancehq/ledger/internal/machine"
 )
 
-func (m *Machine) popValue() machine.Value {
-	l := len(m.Stack)
-	x := m.Stack[l-1]
-	m.Stack = m.Stack[:l-1]
-	return x
-}
+func (m *Machine) popValue() machine.Value { _ = "STUB: not implemented"; return *new(machine.Value) }
 
-func pop[T machine.Value](m *Machine) T {
-	x := m.popValue()
-	if v, ok := x.(T); ok {
-		return v
-	}
-	panic(fmt.Errorf("unexpected type '%T' on stack", x))
-}
+func pop[T machine.Value](m *Machine) T { _ = "STUB: not implemented"; return *new(T) }
 
-func (m *Machine) pushValue(v machine.Value) {
-	m.Stack = append(m.Stack, v)
-}
+func (m *Machine) pushValue(v machine.Value) { _ = "STUB: not implemented"; return }

@@ -6,12 +6,7 @@ type V2AccountResponse struct {
 	Data V2Account `json:"data"`
 }
 
-func (v *V2AccountResponse) GetData() V2Account {
-	if v == nil {
-		return V2Account{}
-	}
-	return v.Data
-}
+func (v *V2AccountResponse) GetData() V2Account { _ = "STUB: not implemented"; return *new(V2Account) }
 
 // #region class-body-v2accountresponse
 // #endregion class-body-v2accountresponse

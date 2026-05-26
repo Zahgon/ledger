@@ -1,7 +1,6 @@
 package bulking
 
 import (
-	"encoding/json"
 	"net/http"
 )
 
@@ -15,72 +14,27 @@ type JSONStreamBulkHandler struct {
 }
 
 func (h *JSONStreamBulkHandler) GetChannels(_ http.ResponseWriter, r *http.Request) (Bulk, chan BulkElementResult, bool) {
-
-	h.channel = make(Bulk)
-	h.receive = make(chan BulkElementResult)
-	h.terminated = make(chan struct{})
-
-	go func() {
-		defer close(h.channel)
-
-		dec := json.NewDecoder(r.Body)
-
-		for {
-			select {
-			case <-r.Context().Done():
-				return
-			default:
-				nextElement := &BulkElement{}
-				err := dec.Decode(nextElement)
-				if err != nil {
-					h.err = err
-					return
-				}
-
-				h.actions = append(h.actions, nextElement.GetAction())
-				h.channel <- *nextElement
-			}
-		}
-	}()
-	go func() {
-		defer close(h.terminated)
-
-		for {
-			select {
-			case <-r.Context().Done():
-				return
-			case res, ok := <-h.receive:
-				if !ok {
-					return
-				}
-				h.results = append(h.results, res)
-			}
-		}
-	}()
-
-	return h.channel, h.receive, true
+	_ = "STUB: not implemented"
+	return *new(Bulk), nil, false
 }
 
 func (h *JSONStreamBulkHandler) Terminate(w http.ResponseWriter, r *http.Request) {
-	select {
-	case <-h.terminated:
-		writeJSONResponse(w, h.actions, h.results, h.err)
-	case <-r.Context().Done():
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
-func NewJSONStreamBulkHandler() *JSONStreamBulkHandler {
-	return &JSONStreamBulkHandler{}
-}
+func NewJSONStreamBulkHandler() *JSONStreamBulkHandler { _ = "STUB: not implemented"; return nil }
 
 type JSONStreamBulkHandlerFactory struct{}
 
 func (j JSONStreamBulkHandlerFactory) CreateBulkHandler() Handler {
-	return NewJSONStreamBulkHandler()
+	_ = "STUB: not implemented"
+	return *new(Handler)
 }
 
 func NewJSONStreamBulkHandlerFactory() HandlerFactory {
-	return &JSONStreamBulkHandlerFactory{}
+	_ = "STUB: not implemented"
+	return *new(HandlerFactory)
 }
 
 var _ HandlerFactory = (*JSONStreamBulkHandlerFactory)(nil)

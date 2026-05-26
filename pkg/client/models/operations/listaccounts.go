@@ -37,61 +37,21 @@ type ListAccountsRequest struct {
 	PaginationToken *string `queryParam:"style=form,explode=true,name=pagination_token"`
 }
 
-func (l *ListAccountsRequest) GetLedger() string {
-	if l == nil {
-		return ""
-	}
-	return l.Ledger
-}
+func (l *ListAccountsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (l *ListAccountsRequest) GetPageSize() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.PageSize
-}
+func (l *ListAccountsRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (l *ListAccountsRequest) GetAfter() *string {
-	if l == nil {
-		return nil
-	}
-	return l.After
-}
+func (l *ListAccountsRequest) GetAfter() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListAccountsRequest) GetAddress() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Address
-}
+func (l *ListAccountsRequest) GetAddress() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListAccountsRequest) GetMetadata() map[string]any {
-	if l == nil {
-		return nil
-	}
-	return l.Metadata
-}
+func (l *ListAccountsRequest) GetMetadata() map[string]any { _ = "STUB: not implemented"; return nil }
 
-func (l *ListAccountsRequest) GetBalance() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.Balance
-}
+func (l *ListAccountsRequest) GetBalance() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (l *ListAccountsRequest) GetCursor() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Cursor
-}
+func (l *ListAccountsRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListAccountsRequest) GetPaginationToken() *string {
-	if l == nil {
-		return nil
-	}
-	return l.PaginationToken
-}
+func (l *ListAccountsRequest) GetPaginationToken() *string { _ = "STUB: not implemented"; return nil }
 
 type ListAccountsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -102,22 +62,16 @@ type ListAccountsResponse struct {
 }
 
 func (l *ListAccountsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if l == nil {
-		return components.HTTPMetadata{}
-	}
-	return l.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (l *ListAccountsResponse) GetAccountsCursorResponse() *components.AccountsCursorResponse {
-	if l == nil {
-		return nil
-	}
-	return l.AccountsCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (l *ListAccountsResponse) GetErrorResponse() *components.ErrorResponse {
-	if l == nil {
-		return nil
-	}
-	return l.ErrorResponse
+	_ = "STUB: not implemented"
+	return nil
 }

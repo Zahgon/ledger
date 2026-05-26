@@ -11,12 +11,7 @@ type V2DeleteBucketRequest struct {
 	Bucket string `pathParam:"style=simple,explode=false,name=bucket"`
 }
 
-func (v *V2DeleteBucketRequest) GetBucket() string {
-	if v == nil {
-		return ""
-	}
-	return v.Bucket
-}
+func (v *V2DeleteBucketRequest) GetBucket() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2deletebucketrequest
 // #endregion class-body-v2deletebucketrequest
@@ -28,17 +23,13 @@ type V2DeleteBucketResponse struct {
 }
 
 func (v *V2DeleteBucketResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2DeleteBucketResponse) GetV2ErrorResponse() *components.V2ErrorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2ErrorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2deletebucketresponse

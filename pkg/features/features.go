@@ -1,13 +1,5 @@
 package features
 
-import (
-	"fmt"
-	"slices"
-	"strings"
-
-	"github.com/formancehq/go-libs/v5/pkg/types/collections"
-)
-
 const (
 	// FeatureMovesHistory is used to define if the ledger has to save funds movements history.
 	// Value is either ON or OFF
@@ -50,61 +42,19 @@ var (
 	}
 )
 
-func ValidateFeatureWithValue(feature, value string) error {
-	possibleConfigurations, ok := FeatureConfigurations[feature]
-	if !ok {
-		return fmt.Errorf("feature %q not exists", feature)
-	}
-	if !slices.Contains(possibleConfigurations, value) {
-		return fmt.Errorf("configuration %s it not possible for feature %s", value, feature)
-	}
-
-	return nil
-}
+func ValidateFeatureWithValue(feature, value string) error { _ = "STUB: not implemented"; return nil }
 
 type FeatureSet map[string]string
 
 func (f FeatureSet) With(feature, value string) FeatureSet {
-	ret := FeatureSet{}
-	for k, v := range f {
-		ret[k] = v
-	}
-	ret[feature] = value
-
-	return ret
+	_ = "STUB: not implemented"
+	return *new(FeatureSet)
 }
 
-func (f FeatureSet) SortedKeys() []string {
-	ret := collections.Keys(f)
-	slices.Sort(ret)
+func (f FeatureSet) SortedKeys() []string { _ = "STUB: not implemented"; return nil }
 
-	return ret
-}
+func (f FeatureSet) String() string { _ = "STUB: not implemented"; return "" }
 
-func (f FeatureSet) String() string {
-	if len(f) == 0 {
-		return ""
-	}
+func (f FeatureSet) Match(features FeatureSet) bool { _ = "STUB: not implemented"; return false }
 
-	ret := ""
-	for _, key := range f.SortedKeys() {
-		ret = ret + "," + shortenFeature(key) + "=" + f[key]
-	}
-
-	return ret[1:]
-}
-
-func (f FeatureSet) Match(features FeatureSet) bool {
-	for k, v := range features {
-		if f[k] != v {
-			return false
-		}
-	}
-	return true
-}
-
-func shortenFeature(feature string) string {
-	return strings.Join(collections.Map(strings.Split(feature, "_"), func(from string) string {
-		return from[:1]
-	}), "")
-}
+func shortenFeature(feature string) string { _ = "STUB: not implemented"; return "" }

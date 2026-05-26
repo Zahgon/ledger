@@ -23,24 +23,11 @@ type DefaultFactory struct {
 }
 
 func NewFactory(db *bun.DB, options ...Option) *DefaultFactory {
-	return &DefaultFactory{
-		db:          db,
-		options:     options,
-		bucketFlags: make(map[string]*atomic.Bool),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultFactory) Create(b bucket.Bucket, l ledger.Ledger) *Store {
-	d.mu.Lock()
-	flag, ok := d.bucketFlags[l.Bucket]
-	if !ok {
-		flag = &atomic.Bool{}
-		d.bucketFlags[l.Bucket] = flag
-	}
-	d.mu.Unlock()
-
-	store := New(d.db, b, l, d.options...)
-	store.aloneInBucket = flag
-
-	return store
+	_ = "STUB: not implemented"
+	return nil
 }

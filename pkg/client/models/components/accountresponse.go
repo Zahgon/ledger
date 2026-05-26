@@ -7,8 +7,6 @@ type AccountResponse struct {
 }
 
 func (a *AccountResponse) GetData() AccountWithVolumesAndBalances {
-	if a == nil {
-		return AccountWithVolumesAndBalances{}
-	}
-	return a.Data
+	_ = "STUB: not implemented"
+	return *new(AccountWithVolumesAndBalances)
 }

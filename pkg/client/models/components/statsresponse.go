@@ -6,9 +6,4 @@ type StatsResponse struct {
 	Data Stats `json:"data"`
 }
 
-func (s *StatsResponse) GetData() Stats {
-	if s == nil {
-		return Stats{}
-	}
-	return s.Data
-}
+func (s *StatsResponse) GetData() Stats { _ = "STUB: not implemented"; return *new(Stats) }

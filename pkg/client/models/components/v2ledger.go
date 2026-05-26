@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -17,65 +16,23 @@ type V2Ledger struct {
 	ID        *int64            `json:"id,omitempty"`
 }
 
-func (v V2Ledger) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Ledger) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Ledger) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Ledger) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Ledger) GetName() string {
-	if v == nil {
-		return ""
-	}
-	return v.Name
-}
+func (v *V2Ledger) GetName() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Ledger) GetAddedAt() time.Time {
-	if v == nil {
-		return time.Time{}
-	}
-	return v.AddedAt
-}
+func (v *V2Ledger) GetAddedAt() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
-func (v *V2Ledger) GetBucket() string {
-	if v == nil {
-		return ""
-	}
-	return v.Bucket
-}
+func (v *V2Ledger) GetBucket() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Ledger) GetDeletedAt() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.DeletedAt
-}
+func (v *V2Ledger) GetDeletedAt() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Ledger) GetMetadata() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Metadata
-}
+func (v *V2Ledger) GetMetadata() map[string]string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Ledger) GetFeatures() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Features
-}
+func (v *V2Ledger) GetFeatures() map[string]string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Ledger) GetID() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.ID
-}
+func (v *V2Ledger) GetID() *int64 { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2ledger
 // #endregion class-body-v2ledger

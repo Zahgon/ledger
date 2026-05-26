@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -14,35 +13,22 @@ type V2PostTransactionScript struct {
 }
 
 func (v V2PostTransactionScript) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2PostTransactionScript) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2PostTransactionScript) GetTemplate() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Template
-}
+func (v *V2PostTransactionScript) GetTemplate() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2PostTransactionScript) GetPlain() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Plain
-}
+func (v *V2PostTransactionScript) GetPlain() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2PostTransactionScript) GetVars() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Vars
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2posttransactionscript
@@ -61,71 +47,33 @@ type V2PostTransaction struct {
 }
 
 func (v V2PostTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (v *V2PostTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"metadata"}); err != nil {
-		return err
-	}
+func (v *V2PostTransaction) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (v *V2PostTransaction) GetTimestamp() *time.Time { _ = "STUB: not implemented"; return nil }
+
+func (v *V2PostTransaction) GetPostings() []V2Posting { _ = "STUB: not implemented"; return nil }
+
+func (v *V2PostTransaction) GetScript() *V2PostTransactionScript {
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2PostTransaction) GetTimestamp() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Timestamp
-}
+func (v *V2PostTransaction) GetRuntime() *Runtime { _ = "STUB: not implemented"; return nil }
 
-func (v *V2PostTransaction) GetPostings() []V2Posting {
-	if v == nil {
-		return nil
-	}
-	return v.Postings
-}
+func (v *V2PostTransaction) GetReference() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2PostTransaction) GetScript() *V2PostTransactionScript {
-	if v == nil {
-		return nil
-	}
-	return v.Script
-}
-
-func (v *V2PostTransaction) GetRuntime() *Runtime {
-	if v == nil {
-		return nil
-	}
-	return v.Runtime
-}
-
-func (v *V2PostTransaction) GetReference() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Reference
-}
-
-func (v *V2PostTransaction) GetMetadata() map[string]string {
-	if v == nil {
-		return map[string]string{}
-	}
-	return v.Metadata
-}
+func (v *V2PostTransaction) GetMetadata() map[string]string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2PostTransaction) GetAccountMetadata() map[string]map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.AccountMetadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2PostTransaction) GetForce() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Force
-}
+func (v *V2PostTransaction) GetForce() *bool { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2posttransaction
 // #endregion class-body-v2posttransaction

@@ -24,46 +24,25 @@ type V2CreateTransactionRequest struct {
 	V2PostTransaction components.V2PostTransaction `request:"mediaType=application/json"`
 }
 
-func (v *V2CreateTransactionRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2CreateTransactionRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2CreateTransactionRequest) GetDryRun() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.DryRun
-}
+func (v *V2CreateTransactionRequest) GetDryRun() *bool { _ = "STUB: not implemented"; return nil }
 
 func (v *V2CreateTransactionRequest) GetIdempotencyKey() *string {
-	if v == nil {
-		return nil
-	}
-	return v.IdempotencyKey
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2CreateTransactionRequest) GetForce() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Force
-}
+func (v *V2CreateTransactionRequest) GetForce() *bool { _ = "STUB: not implemented"; return nil }
 
 func (v *V2CreateTransactionRequest) GetSchemaVersion() *string {
-	if v == nil {
-		return nil
-	}
-	return v.SchemaVersion
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2CreateTransactionRequest) GetV2PostTransaction() components.V2PostTransaction {
-	if v == nil {
-		return components.V2PostTransaction{}
-	}
-	return v.V2PostTransaction
+	_ = "STUB: not implemented"
+	return *new(components.V2PostTransaction)
 }
 
 // #region class-body-v2createtransactionrequest
@@ -77,24 +56,18 @@ type V2CreateTransactionResponse struct {
 }
 
 func (v *V2CreateTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2CreateTransactionResponse) GetV2CreateTransactionResponse() *components.V2CreateTransactionResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2CreateTransactionResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2CreateTransactionResponse) GetHeaders() map[string][]string {
-	if v == nil {
-		return map[string][]string{}
-	}
-	return v.Headers
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2createtransactionresponse

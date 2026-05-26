@@ -13,16 +13,6 @@ type HTTPMetadata struct {
 	Request *http.Request `json:"-"`
 }
 
-func (h *HTTPMetadata) GetResponse() *http.Response {
-	if h == nil {
-		return nil
-	}
-	return h.Response
-}
+func (h *HTTPMetadata) GetResponse() *http.Response { _ = "STUB: not implemented"; return nil }
 
-func (h *HTTPMetadata) GetRequest() *http.Request {
-	if h == nil {
-		return nil
-	}
-	return h.Request
-}
+func (h *HTTPMetadata) GetRequest() *http.Request { _ = "STUB: not implemented"; return nil }

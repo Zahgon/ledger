@@ -12,18 +12,11 @@ type V2CreateLedgerRequest struct {
 	V2CreateLedgerRequest components.V2CreateLedgerRequest `request:"mediaType=application/json"`
 }
 
-func (v *V2CreateLedgerRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2CreateLedgerRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2CreateLedgerRequest) GetV2CreateLedgerRequest() components.V2CreateLedgerRequest {
-	if v == nil {
-		return components.V2CreateLedgerRequest{}
-	}
-	return v.V2CreateLedgerRequest
+	_ = "STUB: not implemented"
+	return *new(components.V2CreateLedgerRequest)
 }
 
 // #region class-body-v2createledgerrequest
@@ -34,10 +27,8 @@ type V2CreateLedgerResponse struct {
 }
 
 func (v *V2CreateLedgerResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 // #region class-body-v2createledgerresponse

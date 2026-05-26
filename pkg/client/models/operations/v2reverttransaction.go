@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"math/big"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2RevertTransactionRequest struct {
@@ -27,70 +27,41 @@ type V2RevertTransactionRequest struct {
 }
 
 func (v V2RevertTransactionRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2RevertTransactionRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2RevertTransactionRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2RevertTransactionRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2RevertTransactionRequest) GetID() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.ID
-}
+func (v *V2RevertTransactionRequest) GetID() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2RevertTransactionRequest) GetForce() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Force
-}
+func (v *V2RevertTransactionRequest) GetForce() *bool { _ = "STUB: not implemented"; return nil }
 
 func (v *V2RevertTransactionRequest) GetAtEffectiveDate() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.AtEffectiveDate
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2RevertTransactionRequest) GetDryRun() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.DryRun
-}
+func (v *V2RevertTransactionRequest) GetDryRun() *bool { _ = "STUB: not implemented"; return nil }
 
 func (v *V2RevertTransactionRequest) GetSchemaVersion() *string {
-	if v == nil {
-		return nil
-	}
-	return v.SchemaVersion
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2RevertTransactionRequest) GetIdempotencyKey() *string {
-	if v == nil {
-		return nil
-	}
-	return v.IdempotencyKey
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2RevertTransactionRequest) GetV2RevertTransactionRequest() *components.V2RevertTransactionRequest {
-	if v == nil {
-		return nil
-	}
-	return v.V2RevertTransactionRequest
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2reverttransactionrequest
@@ -104,24 +75,18 @@ type V2RevertTransactionResponse struct {
 }
 
 func (v *V2RevertTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2RevertTransactionResponse) GetV2RevertTransactionResponse() *components.V2RevertTransactionResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2RevertTransactionResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2RevertTransactionResponse) GetHeaders() map[string][]string {
-	if v == nil {
-		return map[string][]string{}
-	}
-	return v.Headers
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2reverttransactionresponse

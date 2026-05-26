@@ -4,9 +4,10 @@ package config
 
 import (
 	"context"
-	"github.com/formancehq/ledger/pkg/client/retry"
 	"net/http"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/retry"
 )
 
 type HTTPClient interface {
@@ -25,9 +26,6 @@ type SDKConfiguration struct {
 }
 
 func (c *SDKConfiguration) GetServerDetails() (string, map[string]string) {
-	if c.ServerURL != "" {
-		return c.ServerURL, nil
-	}
-
-	return c.ServerList[c.ServerIndex], nil
+	_ = "STUB: not implemented"
+	return "", nil
 }

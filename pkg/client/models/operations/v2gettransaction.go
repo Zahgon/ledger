@@ -3,10 +3,10 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"math/big"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2GetTransactionRequest struct {
@@ -19,43 +19,22 @@ type V2GetTransactionRequest struct {
 }
 
 func (v V2GetTransactionRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2GetTransactionRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2GetTransactionRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2GetTransactionRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2GetTransactionRequest) GetID() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.ID
-}
+func (v *V2GetTransactionRequest) GetID() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2GetTransactionRequest) GetExpand() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Expand
-}
+func (v *V2GetTransactionRequest) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2GetTransactionRequest) GetPit() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Pit
-}
+func (v *V2GetTransactionRequest) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2gettransactionrequest
 // #endregion class-body-v2gettransactionrequest
@@ -67,17 +46,13 @@ type V2GetTransactionResponse struct {
 }
 
 func (v *V2GetTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetTransactionResponse) GetV2GetTransactionResponse() *components.V2GetTransactionResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2GetTransactionResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2gettransactionresponse

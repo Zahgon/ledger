@@ -1,8 +1,6 @@
 package program
 
 import (
-	"fmt"
-
 	"github.com/formancehq/ledger/internal/machine"
 )
 
@@ -14,16 +12,16 @@ type Constant struct {
 	Inner machine.Value
 }
 
-func (c Constant) GetType() machine.Type { return c.Inner.GetType() }
-func (c Constant) String() string        { return fmt.Sprintf("%v", c.Inner) }
+func (c Constant) GetType() machine.Type { _ = "STUB: not implemented"; return *new(machine.Type) }
+func (c Constant) String() string        { _ = "STUB: not implemented"; return "" }
 
 type Variable struct {
 	Typ  machine.Type
 	Name string
 }
 
-func (p Variable) GetType() machine.Type { return p.Typ }
-func (p Variable) String() string        { return fmt.Sprintf("<%v %v>", p.Typ, p.Name) }
+func (p Variable) GetType() machine.Type { _ = "STUB: not implemented"; return *new(machine.Type) }
+func (p Variable) String() string        { _ = "STUB: not implemented"; return "" }
 
 type VariableAccountMetadata struct {
 	Typ     machine.Type
@@ -32,10 +30,11 @@ type VariableAccountMetadata struct {
 	Key     string
 }
 
-func (m VariableAccountMetadata) GetType() machine.Type { return m.Typ }
-func (m VariableAccountMetadata) String() string {
-	return fmt.Sprintf("<%v %v meta(%v, %v)>", m.Typ, m.Name, m.Account, m.Key)
+func (m VariableAccountMetadata) GetType() machine.Type {
+	_ = "STUB: not implemented"
+	return *new(machine.Type)
 }
+func (m VariableAccountMetadata) String() string { _ = "STUB: not implemented"; return "" }
 
 type VariableAccountBalance struct {
 	Name    string
@@ -43,17 +42,16 @@ type VariableAccountBalance struct {
 	Asset   machine.Address
 }
 
-func (a VariableAccountBalance) GetType() machine.Type { return machine.TypeMonetary }
-func (a VariableAccountBalance) String() string {
-	return fmt.Sprintf("<%v %v balance(%v, %v)>", machine.TypeMonetary, a.Name, a.Account, a.Asset)
+func (a VariableAccountBalance) GetType() machine.Type {
+	_ = "STUB: not implemented"
+	return *new(machine.Type)
 }
+func (a VariableAccountBalance) String() string { _ = "STUB: not implemented"; return "" }
 
 type Monetary struct {
 	Asset  machine.Address
 	Amount *machine.MonetaryInt
 }
 
-func (a Monetary) GetType() machine.Type { return machine.TypeMonetary }
-func (a Monetary) String() string {
-	return fmt.Sprintf("<%v [%v %v]>", machine.TypeMonetary, a.Asset, a.Amount)
-}
+func (a Monetary) GetType() machine.Type { _ = "STUB: not implemented"; return *new(machine.Type) }
+func (a Monetary) String() string        { _ = "STUB: not implemented"; return "" }

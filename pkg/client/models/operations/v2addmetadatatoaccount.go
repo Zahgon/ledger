@@ -25,46 +25,25 @@ type V2AddMetadataToAccountRequest struct {
 	RequestBody map[string]string `request:"mediaType=application/json"`
 }
 
-func (v *V2AddMetadataToAccountRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2AddMetadataToAccountRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2AddMetadataToAccountRequest) GetAddress() string {
-	if v == nil {
-		return ""
-	}
-	return v.Address
-}
+func (v *V2AddMetadataToAccountRequest) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2AddMetadataToAccountRequest) GetDryRun() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.DryRun
-}
+func (v *V2AddMetadataToAccountRequest) GetDryRun() *bool { _ = "STUB: not implemented"; return nil }
 
 func (v *V2AddMetadataToAccountRequest) GetIdempotencyKey() *string {
-	if v == nil {
-		return nil
-	}
-	return v.IdempotencyKey
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2AddMetadataToAccountRequest) GetSchemaVersion() *string {
-	if v == nil {
-		return nil
-	}
-	return v.SchemaVersion
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2AddMetadataToAccountRequest) GetRequestBody() map[string]string {
-	if v == nil {
-		return map[string]string{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2addmetadatatoaccountrequest
@@ -76,17 +55,13 @@ type V2AddMetadataToAccountResponse struct {
 }
 
 func (v *V2AddMetadataToAccountResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2AddMetadataToAccountResponse) GetHeaders() map[string][]string {
-	if v == nil {
-		return map[string][]string{}
-	}
-	return v.Headers
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2addmetadatatoaccountresponse

@@ -3,7 +3,6 @@ package events
 import (
 	"github.com/formancehq/go-libs/v5/pkg/messaging/publish"
 	"github.com/formancehq/go-libs/v5/pkg/types/metadata"
-	"github.com/formancehq/go-libs/v5/pkg/types/time"
 
 	ledger "github.com/formancehq/ledger/internal"
 )
@@ -15,13 +14,8 @@ type CommittedTransactions struct {
 }
 
 func NewEventCommittedTransactions(txs CommittedTransactions) publish.EventMessage {
-	return publish.EventMessage{
-		Date:    time.Now().Time,
-		App:     EventApp,
-		Version: EventVersion,
-		Type:    EventTypeCommittedTransactions,
-		Payload: txs,
-	}
+	_ = "STUB: not implemented"
+	return *new(publish.EventMessage)
 }
 
 type SavedMetadata struct {
@@ -32,13 +26,8 @@ type SavedMetadata struct {
 }
 
 func NewEventSavedMetadata(savedMetadata SavedMetadata) publish.EventMessage {
-	return publish.EventMessage{
-		Date:    time.Now().Time,
-		App:     EventApp,
-		Version: EventVersion,
-		Type:    EventTypeSavedMetadata,
-		Payload: savedMetadata,
-	}
+	_ = "STUB: not implemented"
+	return *new(publish.EventMessage)
 }
 
 type RevertedTransaction struct {
@@ -48,13 +37,8 @@ type RevertedTransaction struct {
 }
 
 func NewEventRevertedTransaction(revertedTransaction RevertedTransaction) publish.EventMessage {
-	return publish.EventMessage{
-		Date:    time.Now().Time,
-		App:     EventApp,
-		Version: EventVersion,
-		Type:    EventTypeRevertedTransaction,
-		Payload: revertedTransaction,
-	}
+	_ = "STUB: not implemented"
+	return *new(publish.EventMessage)
 }
 
 type DeletedMetadata struct {
@@ -65,13 +49,8 @@ type DeletedMetadata struct {
 }
 
 func NewEventDeletedMetadata(deletedMetadata DeletedMetadata) publish.EventMessage {
-	return publish.EventMessage{
-		Date:    time.Now().Time,
-		App:     EventApp,
-		Version: EventVersion,
-		Type:    EventTypeDeletedMetadata,
-		Payload: deletedMetadata,
-	}
+	_ = "STUB: not implemented"
+	return *new(publish.EventMessage)
 }
 
 type InsertedSchema struct {
@@ -80,11 +59,6 @@ type InsertedSchema struct {
 }
 
 func NewEventInsertedSchema(insertedSchema InsertedSchema) publish.EventMessage {
-	return publish.EventMessage{
-		Date:    time.Now().Time,
-		App:     EventApp,
-		Version: EventVersion,
-		Type:    EventTypeInsertedSchema,
-		Payload: insertedSchema,
-	}
+	_ = "STUB: not implemented"
+	return *new(publish.EventMessage)
 }

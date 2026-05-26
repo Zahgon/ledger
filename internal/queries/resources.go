@@ -1,9 +1,5 @@
 package queries
 
-import (
-	"fmt"
-)
-
 type ResourceKind string
 
 const (
@@ -81,16 +77,6 @@ var VolumeSchema EntitySchema = EntitySchema{
 }
 
 func GetResourceSchema(kind ResourceKind) (*EntitySchema, error) {
-	switch kind {
-	case ResourceKindAccount:
-		return &AccountSchema, nil
-	case ResourceKindLog:
-		return &LogSchema, nil
-	case ResourceKindTransaction:
-		return &TransactionSchema, nil
-	case ResourceKindVolume:
-		return &VolumeSchema, nil
-	default:
-		return nil, fmt.Errorf("unexpected resources.ResourceKind: %#v", kind)
-	}
+	_ = "STUB: not implemented"
+	return nil, nil
 }

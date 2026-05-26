@@ -6,12 +6,7 @@ type V2GetLedgerResponse struct {
 	Data V2Ledger `json:"data"`
 }
 
-func (v *V2GetLedgerResponse) GetData() V2Ledger {
-	if v == nil {
-		return V2Ledger{}
-	}
-	return v.Data
-}
+func (v *V2GetLedgerResponse) GetData() V2Ledger { _ = "STUB: not implemented"; return *new(V2Ledger) }
 
 // #region class-body-v2getledgerresponse
 // #endregion class-body-v2getledgerresponse

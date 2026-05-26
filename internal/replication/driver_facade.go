@@ -4,8 +4,6 @@ import (
 	"context"
 	"time"
 
-	"github.com/pkg/errors"
-
 	logging "github.com/formancehq/go-libs/v5/pkg/observe/log"
 
 	"github.com/formancehq/ledger/internal/replication/drivers"
@@ -22,78 +20,29 @@ type DriverFacade struct {
 	startingChan chan struct{}
 }
 
-func (c *DriverFacade) Ready() chan struct{} {
-	return c.readyChan
-}
+func (c *DriverFacade) Ready() chan struct{} { _ = "STUB: not implemented"; return nil }
 
-func (c *DriverFacade) Run(ctx context.Context) {
+func (c *DriverFacade) Run(ctx context.Context) { _ = "STUB: not implemented"; return }
 
-	c.startContext, c.cancelStart = context.WithCancel(ctx)
+func (c *DriverFacade) Stop(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
 
-	go func() {
-		defer close(c.startingChan)
-		for {
-			if err := c.Start(c.startContext); err != nil {
-				c.logger.Errorf("unable to start exporter: %s", err)
-				if errors.Is(err, context.Canceled) {
-					return
-				}
-				select {
-				case <-c.startContext.Done():
-					return
-				case <-time.After(c.retryInterval):
-				}
-				continue
-			}
+// running phase
+// not in starting phase
 
-			close(c.readyChan)
-			return
-		}
-	}()
-}
+// Cancel start
 
-func (c *DriverFacade) Stop(ctx context.Context) error {
-	select {
-	case <-c.startingChan: // running phase
-		// not in starting phase
-	default:
-		// Cancel start
-		c.cancelStart()
+// Wait for the termination of the routine starting the driver
 
-		// Wait for the termination of the routine starting the driver
-		select {
-		case <-c.startingChan:
-		case <-ctx.Done():
-			return ctx.Err()
-		}
-	}
-
-	// Check if driver has been started
-	select {
-	case <-c.readyChan:
-		return c.Driver.Stop(ctx)
-	default:
-		return nil
-	}
-}
+// Check if driver has been started
 
 func (c *DriverFacade) Accept(ctx context.Context, logs ...drivers.LogWithLedger) ([]error, error) {
-	select {
-	case <-c.readyChan:
-		return c.Driver.Accept(ctx, logs...)
-	default:
-		return nil, errors.New("not ready exporter")
-	}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var _ drivers.Driver = (*DriverFacade)(nil)
 
 func newDriverFacade(driver drivers.Driver, logger logging.Logger, retryInterval time.Duration) *DriverFacade {
-	return &DriverFacade{
-		Driver:        driver,
-		readyChan:     make(chan struct{}),
-		startingChan:  make(chan struct{}),
-		logger:        logger,
-		retryInterval: retryInterval,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

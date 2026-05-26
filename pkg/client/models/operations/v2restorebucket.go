@@ -11,12 +11,7 @@ type V2RestoreBucketRequest struct {
 	Bucket string `pathParam:"style=simple,explode=false,name=bucket"`
 }
 
-func (v *V2RestoreBucketRequest) GetBucket() string {
-	if v == nil {
-		return ""
-	}
-	return v.Bucket
-}
+func (v *V2RestoreBucketRequest) GetBucket() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2restorebucketrequest
 // #endregion class-body-v2restorebucketrequest
@@ -28,17 +23,13 @@ type V2RestoreBucketResponse struct {
 }
 
 func (v *V2RestoreBucketResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2RestoreBucketResponse) GetV2ErrorResponse() *components.V2ErrorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2ErrorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2restorebucketresponse

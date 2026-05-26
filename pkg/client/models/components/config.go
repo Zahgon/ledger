@@ -6,9 +6,4 @@ type Config struct {
 	Storage LedgerStorage `json:"storage"`
 }
 
-func (c *Config) GetStorage() LedgerStorage {
-	if c == nil {
-		return LedgerStorage{}
-	}
-	return c.Storage
-}
+func (c *Config) GetStorage() LedgerStorage { _ = "STUB: not implemented"; return *new(LedgerStorage) }

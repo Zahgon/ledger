@@ -2,9 +2,7 @@ package system
 
 import (
 	"context"
-	"database/sql"
 	"errors"
-	"fmt"
 	"time"
 
 	"github.com/uptrace/bun"
@@ -13,12 +11,10 @@ import (
 
 	"github.com/formancehq/go-libs/v5/pkg/storage/bun/paginate"
 	"github.com/formancehq/go-libs/v5/pkg/storage/migrations"
-	"github.com/formancehq/go-libs/v5/pkg/storage/postgres"
 	"github.com/formancehq/go-libs/v5/pkg/types/metadata"
 
 	ledger "github.com/formancehq/ledger/internal"
 	"github.com/formancehq/ledger/internal/storage/common"
-	"github.com/formancehq/ledger/internal/tracing"
 )
 
 type Store interface {
@@ -53,363 +49,148 @@ type DefaultStore struct {
 }
 
 func (d *DefaultStore) IsUpToDate(ctx context.Context) (bool, error) {
-	return d.GetMigrator().IsUpToDate(ctx)
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 func (d *DefaultStore) GetDistinctBuckets(ctx context.Context) ([]string, error) {
-	var buckets []string
-	err := d.db.NewSelect().
-		DistinctOn("bucket").
-		Model(&ledger.Ledger{}).
-		Column("bucket").
-		Scan(ctx, &buckets)
-	if err != nil {
-		return nil, fmt.Errorf("getting buckets: %w", postgres.ResolveError(err))
-	}
-
-	return buckets, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) CountLedgersInBucket(ctx context.Context, bucket string) (int, error) {
-	count, err := d.db.NewSelect().
-		Model(&ledger.Ledger{}).
-		Where("bucket = ?", bucket).
-		Count(ctx)
-	if err != nil {
-		return 0, postgres.ResolveError(err)
-	}
-	return count, nil
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
 func (d *DefaultStore) CreateLedger(ctx context.Context, l *ledger.Ledger) error {
-
-	if l.Metadata == nil {
-		l.Metadata = metadata.Metadata{}
-	}
-
-	_, err := d.db.NewInsert().
-		Model(l).
-		Returning("id, added_at").
-		Exec(ctx)
-	if err != nil {
-		if errors.Is(postgres.ResolveError(err), postgres.ErrConstraintsFailed{}) {
-			return ErrLedgerAlreadyExists
-		}
-		return postgres.ResolveError(err)
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (d *DefaultStore) UpdateLedgerMetadata(ctx context.Context, name string, m metadata.Metadata) error {
-	_, err := d.db.NewUpdate().
-		Model(&ledger.Ledger{}).
-		Set("metadata = metadata || ?", m).
-		Where("name = ?", name).
-		Exec(ctx)
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStore) DeleteLedgerMetadata(ctx context.Context, name string, key string) error {
-	_, err := d.db.NewUpdate().
-		Model(&ledger.Ledger{}).
-		Set("metadata = metadata - ?", key).
-		Where("name = ?", name).
-		Exec(ctx)
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStore) Ledgers() common.PaginatedResource[
 	ledger.Ledger,
 	ListLedgersQueryPayload] {
-	return common.NewPaginatedResourceRepository[ledger.Ledger, ListLedgersQueryPayload](&ledgersResourceHandler{store: d}, "id", paginate.OrderAsc)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStore) DeleteBucket(ctx context.Context, bucket string) error {
-	now := time.Now()
-	_, err := d.db.NewUpdate().
-		Model(&ledger.Ledger{}).
-		Set("deleted_at = ?", now).
-		Where("bucket = ?", bucket).
-		Where("deleted_at IS NULL").
-		Exec(ctx)
-	if err != nil {
-		return fmt.Errorf("deleting bucket: %w", postgres.ResolveError(err))
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (d *DefaultStore) RestoreBucket(ctx context.Context, bucket string) error {
-	_, err := d.db.NewUpdate().
-		Model(&ledger.Ledger{}).
-		Set("deleted_at = NULL").
-		Where("bucket = ?", bucket).
-		Where("deleted_at IS NOT NULL").
-		Exec(ctx)
-	if err != nil {
-		return fmt.Errorf("restoring bucket: %w", postgres.ResolveError(err))
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (d *DefaultStore) GetDeletedBucketsOlderThan(ctx context.Context, olderThan time.Time) ([]string, error) {
-	var buckets []string
-	err := d.db.NewSelect().
-		DistinctOn("bucket").
-		Model(&ledger.Ledger{}).
-		Column("bucket").
-		Where("deleted_at IS NOT NULL").
-		Where("deleted_at < ?", olderThan).
-		Scan(ctx, &buckets)
-	if err != nil {
-		return nil, fmt.Errorf("getting deleted buckets: %w", postgres.ResolveError(err))
-	}
-	return buckets, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) HardDeleteBucket(ctx context.Context, bucket string) error {
-	return d.db.RunInTx(ctx, &sql.TxOptions{}, func(ctx context.Context, tx bun.Tx) error {
-		// Drop the schema (CASCADE will drop all objects in the schema)
-		// Use bun.Ident to safely escape the schema name - bun.Ident implements fmt.Stringer
-		_, err := tx.ExecContext(ctx, `DROP SCHEMA IF EXISTS ? CASCADE`, bun.Ident(bucket))
-		if err != nil {
-			return fmt.Errorf("dropping schema: %w", postgres.ResolveError(err))
-		}
-
-		// Delete all ledgers from _system.ledgers for this bucket
-		_, err = tx.NewDelete().
-			Model(&ledger.Ledger{}).
-			Where("bucket = ?", bucket).
-			Exec(ctx)
-		if err != nil {
-			return fmt.Errorf("deleting ledgers: %w", postgres.ResolveError(err))
-		}
-
-		return nil
-	})
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (d *DefaultStore) GetLedger(ctx context.Context, name string) (*ledger.Ledger, error) {
-	ret := &ledger.Ledger{}
-	if err := d.db.NewSelect().
-		Model(ret).
-		Column("*").
-		Where("name = ?", name).
-		Where("deleted_at IS NULL").
-		Scan(ctx); err != nil {
-		return nil, postgres.ResolveError(err)
-	}
+// Drop the schema (CASCADE will drop all objects in the schema)
+// Use bun.Ident to safely escape the schema name - bun.Ident implements fmt.Stringer
 
-	return ret, nil
+// Delete all ledgers from _system.ledgers for this bucket
+
+func (d *DefaultStore) GetLedger(ctx context.Context, name string) (*ledger.Ledger, error) {
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) Migrate(ctx context.Context, options ...migrations.Option) error {
-	_, err := tracing.Trace(ctx, d.tracer, "MigrateSystemStore", func(ctx context.Context) (any, error) {
-		return nil, d.GetMigrator(options...).Up(ctx)
-	})
-	return err
-
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStore) GetMigrator(options ...migrations.Option) *migrations.Migrator {
-	return GetMigrator(d.db, append(options, migrations.WithTracer(d.tracer))...)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func New(db bun.IDB, opts ...Option) *DefaultStore {
-	ret := &DefaultStore{
-		db: db,
-	}
-
-	for _, opt := range append(defaultOptions, opts...) {
-		opt(ret)
-	}
-
-	return ret
-}
+func New(db bun.IDB, opts ...Option) *DefaultStore { _ = "STUB: not implemented"; return nil }
 
 type Option func(*DefaultStore)
 
-func WithTracer(tracer trace.Tracer) Option {
-	return func(d *DefaultStore) {
-		d.tracer = tracer
-	}
-}
+func WithTracer(tracer trace.Tracer) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 var defaultOptions = []Option{
 	WithTracer(noop.Tracer{}),
 }
 
 func (d *DefaultStore) ListExporters(ctx context.Context) (*paginate.Cursor[ledger.Exporter], error) {
-	return paginate.UsingOffset[struct{}, ledger.Exporter](
-		ctx,
-		d.db.NewSelect(),
-		paginate.OffsetPaginatedQuery[struct{}]{},
-	)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) CreateExporter(ctx context.Context, exporter ledger.Exporter) error {
-	_, err := d.db.NewInsert().
-		Model(&exporter).
-		Exec(ctx)
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStore) DeleteExporter(ctx context.Context, id string) error {
-	ret, err := d.db.NewDelete().
-		Model(&ledger.Exporter{}).
-		Where("id = ?", id).
-		Exec(ctx)
-	if err != nil {
-		return postgres.ResolveError(err)
-	}
-
-	rowsAffected, err := ret.RowsAffected()
-	if err != nil {
-		panic(err)
-	}
-	if rowsAffected == 0 {
-		return postgres.ErrNotFound
-	}
-
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStore) GetExporter(ctx context.Context, id string) (*ledger.Exporter, error) {
-	ret := &ledger.Exporter{}
-	err := d.db.NewSelect().
-		Model(ret).
-		Where("id = ?", id).
-		Scan(ctx)
-	if err != nil {
-		return nil, postgres.ResolveError(err)
-	}
-
-	return ret, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) ListPipelines(ctx context.Context) (*paginate.Cursor[ledger.Pipeline], error) {
-	return paginate.UsingOffset[struct{}, ledger.Pipeline](
-		ctx,
-		d.db.NewSelect(),
-		paginate.OffsetPaginatedQuery[struct{}]{},
-	)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) CreatePipeline(ctx context.Context, pipeline ledger.Pipeline) error {
-	_, err := d.db.NewInsert().
-		Model(&pipeline).
-		Exec(ctx)
-	if err != nil {
-		err := postgres.ResolveError(err)
-		if errors.Is(err, postgres.ErrConstraintsFailed{}) {
-			return ledger.NewErrPipelineAlreadyExists(pipeline.PipelineConfiguration)
-		}
-
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (d *DefaultStore) UpdatePipeline(ctx context.Context, id string, o map[string]any) (*ledger.Pipeline, error) {
-	updateQuery := d.db.NewUpdate().
-		Table("_system.pipelines")
-	for k, v := range o {
-		updateQuery = updateQuery.Set(k+" = ?", v)
-	}
-	updateQuery = updateQuery.
-		Set("version = version + 1").
-		Where("id = ?", id).
-		Returning("*")
-
-	ret := &ledger.Pipeline{}
-	_, err := updateQuery.Exec(ctx, ret)
-	if err != nil {
-		return nil, postgres.ResolveError(err)
-	}
-	return ret, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) DeletePipeline(ctx context.Context, id string) error {
-	ret, err := d.db.NewDelete().
-		Model(&ledger.Pipeline{}).
-		Where("id = ?", id).
-		Exec(ctx)
-	if err != nil {
-		return err
-	}
-
-	rowsAffected, err := ret.RowsAffected()
-	if err != nil {
-		panic(err)
-	}
-	if rowsAffected == 0 {
-		return postgres.ErrNotFound
-	}
-
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStore) GetPipeline(ctx context.Context, id string) (*ledger.Pipeline, error) {
-	ret := &ledger.Pipeline{}
-	err := d.db.NewSelect().
-		Model(ret).
-		Where("id = ?", id).
-		Scan(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return ret, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) ListEnabledPipelines(ctx context.Context) ([]ledger.Pipeline, error) {
-	ret := make([]ledger.Pipeline, 0)
-	if err := d.db.NewSelect().
-		Model(&ret).
-		Where("enabled").
-		Scan(ctx); err != nil {
-		return nil, err
-	}
-	return ret, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (d *DefaultStore) StorePipelineState(ctx context.Context, id string, lastLogID uint64) error {
-	ret, err := d.db.NewUpdate().
-		Model(&ledger.Pipeline{}).
-		Where("id = ?", id).
-		Set("last_log_id = ?", lastLogID).
-		Exec(ctx)
-	if err != nil {
-		return fmt.Errorf("updating state in database: %w", err)
-	}
-	rowsAffected, err := ret.RowsAffected()
-	if err != nil {
-		panic(err)
-	}
-	if rowsAffected == 0 {
-		return postgres.ErrNotFound
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (d *DefaultStore) UpdateExporter(ctx context.Context, exporter ledger.Exporter) error {
-	ret, err := d.db.NewUpdate().
-		Model(&exporter).
-		Where("id = ?", exporter.ID).
-		Exec(ctx)
-	if err != nil {
-		return postgres.ResolveError(err)
-	}
-
-	rowsAffected, err := ret.RowsAffected()
-	if err != nil {
-		return err
-	}
-
-	if rowsAffected == 0 {
-		return postgres.ErrNotFound
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }

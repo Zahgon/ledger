@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2GetAccountRequest struct {
@@ -22,43 +22,22 @@ type V2GetAccountRequest struct {
 }
 
 func (v V2GetAccountRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2GetAccountRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2GetAccountRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2GetAccountRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2GetAccountRequest) GetAddress() string {
-	if v == nil {
-		return ""
-	}
-	return v.Address
-}
+func (v *V2GetAccountRequest) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2GetAccountRequest) GetExpand() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Expand
-}
+func (v *V2GetAccountRequest) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2GetAccountRequest) GetPit() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Pit
-}
+func (v *V2GetAccountRequest) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2getaccountrequest
 // #endregion class-body-v2getaccountrequest
@@ -70,17 +49,13 @@ type V2GetAccountResponse struct {
 }
 
 func (v *V2GetAccountResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetAccountResponse) GetV2AccountResponse() *components.V2AccountResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2AccountResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getaccountresponse

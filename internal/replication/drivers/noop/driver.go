@@ -10,24 +10,23 @@ import (
 
 type Driver struct{}
 
-func (driver *Driver) Stop(_ context.Context) error {
-	return nil
-}
+func (driver *Driver) Stop(_ context.Context) error { _ = "STUB: not implemented"; return nil }
 
-func (driver *Driver) Start(_ context.Context) error {
-	return nil
-}
+func (driver *Driver) Start(_ context.Context) error { _ = "STUB: not implemented"; return nil }
 
 func (driver *Driver) ClearData(_ context.Context, _ string) error {
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (driver *Driver) Accept(_ context.Context, logs ...drivers.LogWithLedger) ([]error, error) {
-	return make([]error, len(logs)), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func NewDriver(_ struct{}, _ logging.Logger) (*Driver, error) {
-	return &Driver{}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var _ drivers.Driver = (*Driver)(nil)

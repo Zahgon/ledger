@@ -6,14 +6,13 @@ package client
 
 import (
 	"context"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/config"
-	"github.com/formancehq/ledger/pkg/client/internal/hooks"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
-	"github.com/formancehq/ledger/pkg/client/retry"
 	"net/http"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/internal/config"
+	"github.com/formancehq/ledger/pkg/client/internal/hooks"
+	"github.com/formancehq/ledger/pkg/client/models/components"
+	"github.com/formancehq/ledger/pkg/client/retry"
 )
 
 // ServerList contains the list of servers available to the SDK
@@ -27,25 +26,49 @@ type HTTPClient interface {
 }
 
 // String provides a helper function to return a pointer to a string
-func String(s string) *string { return &s }
+func String(s string) *string {
+	_ = "STUB: not implemented"
 
-// Bool provides a helper function to return a pointer to a bool
-func Bool(b bool) *bool { return &b }
+	// Bool provides a helper function to return a pointer to a bool
+	return nil
+}
 
-// Int provides a helper function to return a pointer to an int
-func Int(i int) *int { return &i }
+func Bool(b bool) *bool {
+	_ = "STUB: not implemented"
 
-// Int64 provides a helper function to return a pointer to an int64
-func Int64(i int64) *int64 { return &i }
+	// Int provides a helper function to return a pointer to an int
+	return nil
+}
 
-// Float32 provides a helper function to return a pointer to a float32
-func Float32(f float32) *float32 { return &f }
+func Int(i int) *int {
+	_ = "STUB: not implemented"
 
-// Float64 provides a helper function to return a pointer to a float64
-func Float64(f float64) *float64 { return &f }
+	// Int64 provides a helper function to return a pointer to an int64
+	return nil
+}
 
-// Pointer provides a helper function to return a pointer to a type
-func Pointer[T any](v T) *T { return &v }
+func Int64(i int64) *int64 {
+	_ = "STUB: not implemented"
+
+	// Float32 provides a helper function to return a pointer to a float32
+	return nil
+}
+
+func Float32(f float32) *float32 {
+	_ = "STUB: not implemented"
+
+	// Float64 provides a helper function to return a pointer to a float64
+	return nil
+}
+
+func Float64(f float64) *float64 {
+	_ = "STUB: not implemented"
+
+	// Pointer provides a helper function to return a pointer to a type
+	return nil
+}
+
+func Pointer[T any](v T) *T { _ = "STUB: not implemented"; return nil }
 
 type Formance struct {
 	SDKVersion string
@@ -58,104 +81,44 @@ type Formance struct {
 type SDKOption func(*Formance)
 
 // WithServerURL allows providing an alternative server URL
-func WithServerURL(serverURL string) SDKOption {
-	return func(sdk *Formance) {
-		sdk.sdkConfiguration.ServerURL = serverURL
-	}
-}
+func WithServerURL(serverURL string) SDKOption { _ = "STUB: not implemented"; return *new(SDKOption) }
 
 // WithTemplatedServerURL allows the overriding of the default server URL with a templated URL populated with the provided parameters
 func WithTemplatedServerURL(serverURL string, params map[string]string) SDKOption {
-	return func(sdk *Formance) {
-		if params != nil {
-			serverURL = utils.ReplaceParameters(serverURL, params)
-		}
-
-		sdk.sdkConfiguration.ServerURL = serverURL
-	}
+	_ = "STUB: not implemented"
+	return *new(SDKOption)
 }
 
 // WithServerIndex allows the overriding of the default server by index
-func WithServerIndex(serverIndex int) SDKOption {
-	return func(sdk *Formance) {
-		if serverIndex < 0 || serverIndex >= len(ServerList) {
-			panic(fmt.Errorf("server index %d out of range", serverIndex))
-		}
-
-		sdk.sdkConfiguration.ServerIndex = serverIndex
-	}
-}
+func WithServerIndex(serverIndex int) SDKOption { _ = "STUB: not implemented"; return *new(SDKOption) }
 
 // WithClient allows the overriding of the default HTTP client used by the SDK
-func WithClient(client HTTPClient) SDKOption {
-	return func(sdk *Formance) {
-		sdk.sdkConfiguration.Client = client
-	}
-}
+func WithClient(client HTTPClient) SDKOption { _ = "STUB: not implemented"; return *new(SDKOption) }
 
 // WithSecurity configures the SDK to use the provided security details
 func WithSecurity(security components.Security) SDKOption {
-	return func(sdk *Formance) {
-		sdk.sdkConfiguration.Security = utils.AsSecuritySource(security)
-	}
+	_ = "STUB: not implemented"
+	return *new(SDKOption)
 }
 
 // WithSecuritySource configures the SDK to invoke the Security Source function on each method call to determine authentication
 func WithSecuritySource(security func(context.Context) (components.Security, error)) SDKOption {
-	return func(sdk *Formance) {
-		sdk.sdkConfiguration.Security = func(ctx context.Context) (interface{}, error) {
-			return security(ctx)
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(SDKOption)
 }
 
 func WithRetryConfig(retryConfig retry.Config) SDKOption {
-	return func(sdk *Formance) {
-		sdk.sdkConfiguration.RetryConfig = &retryConfig
-	}
+	_ = "STUB: not implemented"
+	return *new(SDKOption)
 }
 
 // WithTimeout Optional request timeout applied to each operation
 func WithTimeout(timeout time.Duration) SDKOption {
-	return func(sdk *Formance) {
-		sdk.sdkConfiguration.Timeout = &timeout
-	}
+	_ = "STUB: not implemented"
+	return *new(SDKOption)
 }
 
 // New creates a new instance of the SDK with the provided options
-func New(opts ...SDKOption) *Formance {
-	sdk := &Formance{
-		SDKVersion: "0.10.2",
-		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:  "speakeasy-sdk/go 0.10.2 2.866.2 v2 github.com/formancehq/ledger/pkg/client",
-			ServerList: ServerList,
-		},
-		hooks: hooks.New(),
-	}
-	for _, opt := range opts {
-		opt(sdk)
-	}
+func New(opts ...SDKOption) *Formance { _ = "STUB: not implemented"; return nil }
 
-	if sdk.sdkConfiguration.Security == nil {
-		var envVarSecurity components.Security
-		if utils.PopulateSecurityFromEnv(&envVarSecurity) {
-			sdk.sdkConfiguration.Security = utils.AsSecuritySource(envVarSecurity)
-		}
-	}
-
-	// Use WithClient to override the default client if you would like to customize the timeout
-	if sdk.sdkConfiguration.Client == nil {
-		sdk.sdkConfiguration.Client = &http.Client{Timeout: 60 * time.Second}
-	}
-
-	currentServerURL, _ := sdk.sdkConfiguration.GetServerDetails()
-	serverURL := currentServerURL
-	serverURL, sdk.sdkConfiguration.Client = sdk.hooks.SDKInit(currentServerURL, sdk.sdkConfiguration.Client)
-	if currentServerURL != serverURL {
-		sdk.sdkConfiguration.ServerURL = serverURL
-	}
-
-	sdk.Ledger = newLedger(sdk, sdk.sdkConfiguration, sdk.hooks)
-
-	return sdk
-}
+// Use WithClient to override the default client if you would like to customize the timeout

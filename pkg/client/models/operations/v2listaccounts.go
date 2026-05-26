@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2ListAccountsRequest struct {
@@ -30,63 +30,30 @@ type V2ListAccountsRequest struct {
 }
 
 func (v V2ListAccountsRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2ListAccountsRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2ListAccountsRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2ListAccountsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2ListAccountsRequest) GetPageSize() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.PageSize
-}
+func (v *V2ListAccountsRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListAccountsRequest) GetCursor() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Cursor
-}
+func (v *V2ListAccountsRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListAccountsRequest) GetExpand() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Expand
-}
+func (v *V2ListAccountsRequest) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListAccountsRequest) GetPit() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Pit
-}
+func (v *V2ListAccountsRequest) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListAccountsRequest) GetSort() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Sort
-}
+func (v *V2ListAccountsRequest) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2ListAccountsRequest) GetRequestBody() map[string]any {
-	if v == nil {
-		return map[string]any{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listaccountsrequest
@@ -99,17 +66,13 @@ type V2ListAccountsResponse struct {
 }
 
 func (v *V2ListAccountsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2ListAccountsResponse) GetV2AccountsCursorResponse() *components.V2AccountsCursorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2AccountsCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listaccountsresponse

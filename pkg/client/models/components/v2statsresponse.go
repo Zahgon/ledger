@@ -6,12 +6,7 @@ type V2StatsResponse struct {
 	Data V2Stats `json:"data"`
 }
 
-func (v *V2StatsResponse) GetData() V2Stats {
-	if v == nil {
-		return V2Stats{}
-	}
-	return v.Data
-}
+func (v *V2StatsResponse) GetData() V2Stats { _ = "STUB: not implemented"; return *new(V2Stats) }
 
 // #region class-body-v2statsresponse
 // #endregion class-body-v2statsresponse

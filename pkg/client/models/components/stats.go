@@ -7,16 +7,6 @@ type Stats struct {
 	Transactions int64 `json:"transactions"`
 }
 
-func (s *Stats) GetAccounts() int64 {
-	if s == nil {
-		return 0
-	}
-	return s.Accounts
-}
+func (s *Stats) GetAccounts() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (s *Stats) GetTransactions() int64 {
-	if s == nil {
-		return 0
-	}
-	return s.Transactions
-}
+func (s *Stats) GetTransactions() int64 { _ = "STUB: not implemented"; return 0 }

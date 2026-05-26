@@ -11,9 +11,11 @@ type ledgerKey struct{}
 var _ledgerKey = ledgerKey{}
 
 func ContextWithLedger(ctx context.Context, ledger ledger.Controller) context.Context {
-	return context.WithValue(ctx, _ledgerKey, ledger)
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
 
 func LedgerFromContext(ctx context.Context) ledger.Controller {
-	return ctx.Value(_ledgerKey).(ledger.Controller)
+	_ = "STUB: not implemented"
+	return *new(ledger.Controller)
 }

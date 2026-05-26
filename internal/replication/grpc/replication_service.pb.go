@@ -7,12 +7,11 @@
 package grpc
 
 import (
+	sync "sync"
+
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
 )
 
 const (
@@ -31,56 +30,25 @@ type Cursor struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Cursor) Reset() {
-	*x = Cursor{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *Cursor) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *Cursor) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *Cursor) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*Cursor) ProtoMessage() {}
+func (*Cursor) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *Cursor) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use Cursor.ProtoReflect.Descriptor instead.
-func (*Cursor) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{0}
-}
+func (*Cursor) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *Cursor) GetNext() string {
-	if x != nil {
-		return x.Next
-	}
-	return ""
-}
+func (x *Cursor) GetNext() string { _ = "STUB: not implemented"; return "" }
 
-func (x *Cursor) GetHasMore() bool {
-	if x != nil {
-		return x.HasMore
-	}
-	return false
-}
+func (x *Cursor) GetHasMore() bool { _ = "STUB: not implemented"; return false }
 
-func (x *Cursor) GetPrev() string {
-	if x != nil {
-		return x.Prev
-	}
-	return ""
-}
+func (x *Cursor) GetPrev() string { _ = "STUB: not implemented"; return "" }
 
 type ListExportersRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -89,42 +57,24 @@ type ListExportersRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListExportersRequest) Reset() {
-	*x = ListExportersRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *ListExportersRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *ListExportersRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *ListExportersRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*ListExportersRequest) ProtoMessage() {}
+func (*ListExportersRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *ListExportersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use ListExportersRequest.ProtoReflect.Descriptor instead.
 func (*ListExportersRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{1}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *ListExportersRequest) GetCursor() string {
-	if x != nil {
-		return x.Cursor
-	}
-	return ""
-}
+func (x *ListExportersRequest) GetCursor() string { _ = "STUB: not implemented"; return "" }
 
 type ListExportersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -134,49 +84,26 @@ type ListExportersResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListExportersResponse) Reset() {
-	*x = ListExportersResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *ListExportersResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *ListExportersResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *ListExportersResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*ListExportersResponse) ProtoMessage() {}
+func (*ListExportersResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *ListExportersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use ListExportersResponse.ProtoReflect.Descriptor instead.
 func (*ListExportersResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{2}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *ListExportersResponse) GetData() []*Exporter {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
+func (x *ListExportersResponse) GetData() []*Exporter { _ = "STUB: not implemented"; return nil }
 
-func (x *ListExportersResponse) GetCursor() *Cursor {
-	if x != nil {
-		return x.Cursor
-	}
-	return nil
-}
+func (x *ListExportersResponse) GetCursor() *Cursor { _ = "STUB: not implemented"; return nil }
 
 type Exporter struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -187,56 +114,25 @@ type Exporter struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Exporter) Reset() {
-	*x = Exporter{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *Exporter) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *Exporter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *Exporter) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*Exporter) ProtoMessage() {}
+func (*Exporter) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *Exporter) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use Exporter.ProtoReflect.Descriptor instead.
-func (*Exporter) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{3}
-}
+func (*Exporter) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *Exporter) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *Exporter) GetId() string { _ = "STUB: not implemented"; return "" }
 
-func (x *Exporter) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
+func (x *Exporter) GetCreatedAt() *timestamppb.Timestamp { _ = "STUB: not implemented"; return nil }
 
-func (x *Exporter) GetConfig() *ExporterConfiguration {
-	if x != nil {
-		return x.Config
-	}
-	return nil
-}
+func (x *Exporter) GetConfig() *ExporterConfiguration { _ = "STUB: not implemented"; return nil }
 
 type GetExporterRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -245,42 +141,21 @@ type GetExporterRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetExporterRequest) Reset() {
-	*x = GetExporterRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *GetExporterRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *GetExporterRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *GetExporterRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*GetExporterRequest) ProtoMessage() {}
+func (*GetExporterRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *GetExporterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use GetExporterRequest.ProtoReflect.Descriptor instead.
-func (*GetExporterRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{4}
-}
+func (*GetExporterRequest) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *GetExporterRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *GetExporterRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 type GetExporterResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -289,42 +164,24 @@ type GetExporterResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetExporterResponse) Reset() {
-	*x = GetExporterResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *GetExporterResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *GetExporterResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *GetExporterResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*GetExporterResponse) ProtoMessage() {}
+func (*GetExporterResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *GetExporterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use GetExporterResponse.ProtoReflect.Descriptor instead.
 func (*GetExporterResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{5}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *GetExporterResponse) GetExporter() *Exporter {
-	if x != nil {
-		return x.Exporter
-	}
-	return nil
-}
+func (x *GetExporterResponse) GetExporter() *Exporter { _ = "STUB: not implemented"; return nil }
 
 type DeleteExporterRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -333,42 +190,24 @@ type DeleteExporterRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeleteExporterRequest) Reset() {
-	*x = DeleteExporterRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *DeleteExporterRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *DeleteExporterRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *DeleteExporterRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*DeleteExporterRequest) ProtoMessage() {}
+func (*DeleteExporterRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *DeleteExporterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use DeleteExporterRequest.ProtoReflect.Descriptor instead.
 func (*DeleteExporterRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{6}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *DeleteExporterRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *DeleteExporterRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 type DeleteExporterResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -376,34 +215,21 @@ type DeleteExporterResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeleteExporterResponse) Reset() {
-	*x = DeleteExporterResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *DeleteExporterResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *DeleteExporterResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *DeleteExporterResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*DeleteExporterResponse) ProtoMessage() {}
+func (*DeleteExporterResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *DeleteExporterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use DeleteExporterResponse.ProtoReflect.Descriptor instead.
 func (*DeleteExporterResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{7}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type ExporterConfiguration struct {
@@ -414,49 +240,26 @@ type ExporterConfiguration struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ExporterConfiguration) Reset() {
-	*x = ExporterConfiguration{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *ExporterConfiguration) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *ExporterConfiguration) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *ExporterConfiguration) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*ExporterConfiguration) ProtoMessage() {}
+func (*ExporterConfiguration) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *ExporterConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use ExporterConfiguration.ProtoReflect.Descriptor instead.
 func (*ExporterConfiguration) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{8}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *ExporterConfiguration) GetDriver() string {
-	if x != nil {
-		return x.Driver
-	}
-	return ""
-}
+func (x *ExporterConfiguration) GetDriver() string { _ = "STUB: not implemented"; return "" }
 
-func (x *ExporterConfiguration) GetConfig() string {
-	if x != nil {
-		return x.Config
-	}
-	return ""
-}
+func (x *ExporterConfiguration) GetConfig() string { _ = "STUB: not implemented"; return "" }
 
 type CreateExporterRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -465,40 +268,25 @@ type CreateExporterRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreateExporterRequest) Reset() {
-	*x = CreateExporterRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *CreateExporterRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *CreateExporterRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *CreateExporterRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*CreateExporterRequest) ProtoMessage() {}
+func (*CreateExporterRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *CreateExporterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use CreateExporterRequest.ProtoReflect.Descriptor instead.
 func (*CreateExporterRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{9}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (x *CreateExporterRequest) GetConfig() *ExporterConfiguration {
-	if x != nil {
-		return x.Config
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -509,42 +297,24 @@ type CreateExporterResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreateExporterResponse) Reset() {
-	*x = CreateExporterResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *CreateExporterResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *CreateExporterResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *CreateExporterResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*CreateExporterResponse) ProtoMessage() {}
+func (*CreateExporterResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *CreateExporterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use CreateExporterResponse.ProtoReflect.Descriptor instead.
 func (*CreateExporterResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{10}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *CreateExporterResponse) GetExporter() *Exporter {
-	if x != nil {
-		return x.Exporter
-	}
-	return nil
-}
+func (x *CreateExporterResponse) GetExporter() *Exporter { _ = "STUB: not implemented"; return nil }
 
 type UpdateExporterRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -554,47 +324,27 @@ type UpdateExporterRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UpdateExporterRequest) Reset() {
-	*x = UpdateExporterRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *UpdateExporterRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *UpdateExporterRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *UpdateExporterRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*UpdateExporterRequest) ProtoMessage() {}
+func (*UpdateExporterRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *UpdateExporterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use UpdateExporterRequest.ProtoReflect.Descriptor instead.
 func (*UpdateExporterRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{11}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *UpdateExporterRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *UpdateExporterRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 func (x *UpdateExporterRequest) GetConfig() *ExporterConfiguration {
-	if x != nil {
-		return x.Config
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -604,34 +354,21 @@ type UpdateExporterResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UpdateExporterResponse) Reset() {
-	*x = UpdateExporterResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *UpdateExporterResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *UpdateExporterResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *UpdateExporterResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*UpdateExporterResponse) ProtoMessage() {}
+func (*UpdateExporterResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *UpdateExporterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use UpdateExporterResponse.ProtoReflect.Descriptor instead.
 func (*UpdateExporterResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{12}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type ListPipelinesRequest struct {
@@ -641,42 +378,24 @@ type ListPipelinesRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListPipelinesRequest) Reset() {
-	*x = ListPipelinesRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *ListPipelinesRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *ListPipelinesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *ListPipelinesRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*ListPipelinesRequest) ProtoMessage() {}
+func (*ListPipelinesRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *ListPipelinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use ListPipelinesRequest.ProtoReflect.Descriptor instead.
 func (*ListPipelinesRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{13}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *ListPipelinesRequest) GetCursor() string {
-	if x != nil {
-		return x.Cursor
-	}
-	return ""
-}
+func (x *ListPipelinesRequest) GetCursor() string { _ = "STUB: not implemented"; return "" }
 
 type ListPipelinesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -686,49 +405,26 @@ type ListPipelinesResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListPipelinesResponse) Reset() {
-	*x = ListPipelinesResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *ListPipelinesResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *ListPipelinesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *ListPipelinesResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*ListPipelinesResponse) ProtoMessage() {}
+func (*ListPipelinesResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *ListPipelinesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use ListPipelinesResponse.ProtoReflect.Descriptor instead.
 func (*ListPipelinesResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{14}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *ListPipelinesResponse) GetData() []*Pipeline {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
+func (x *ListPipelinesResponse) GetData() []*Pipeline { _ = "STUB: not implemented"; return nil }
 
-func (x *ListPipelinesResponse) GetCursor() *Cursor {
-	if x != nil {
-		return x.Cursor
-	}
-	return nil
-}
+func (x *ListPipelinesResponse) GetCursor() *Cursor { _ = "STUB: not implemented"; return nil }
 
 type PipelineConfiguration struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -738,49 +434,26 @@ type PipelineConfiguration struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *PipelineConfiguration) Reset() {
-	*x = PipelineConfiguration{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *PipelineConfiguration) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *PipelineConfiguration) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *PipelineConfiguration) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*PipelineConfiguration) ProtoMessage() {}
+func (*PipelineConfiguration) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *PipelineConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use PipelineConfiguration.ProtoReflect.Descriptor instead.
 func (*PipelineConfiguration) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{15}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *PipelineConfiguration) GetExporterId() string {
-	if x != nil {
-		return x.ExporterId
-	}
-	return ""
-}
+func (x *PipelineConfiguration) GetExporterId() string { _ = "STUB: not implemented"; return "" }
 
-func (x *PipelineConfiguration) GetLedger() string {
-	if x != nil {
-		return x.Ledger
-	}
-	return ""
-}
+func (x *PipelineConfiguration) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 type Pipeline struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -794,77 +467,31 @@ type Pipeline struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Pipeline) Reset() {
-	*x = Pipeline{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *Pipeline) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *Pipeline) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *Pipeline) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*Pipeline) ProtoMessage() {}
+func (*Pipeline) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *Pipeline) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use Pipeline.ProtoReflect.Descriptor instead.
-func (*Pipeline) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{16}
-}
+func (*Pipeline) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *Pipeline) GetConfig() *PipelineConfiguration {
-	if x != nil {
-		return x.Config
-	}
-	return nil
-}
+func (x *Pipeline) GetConfig() *PipelineConfiguration { _ = "STUB: not implemented"; return nil }
 
-func (x *Pipeline) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
+func (x *Pipeline) GetCreatedAt() *timestamppb.Timestamp { _ = "STUB: not implemented"; return nil }
 
-func (x *Pipeline) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *Pipeline) GetId() string { _ = "STUB: not implemented"; return "" }
 
-func (x *Pipeline) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
+func (x *Pipeline) GetEnabled() bool { _ = "STUB: not implemented"; return false }
 
-func (x *Pipeline) GetLastLogID() uint64 {
-	if x != nil && x.LastLogID != nil {
-		return *x.LastLogID
-	}
-	return 0
-}
+func (x *Pipeline) GetLastLogID() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (x *Pipeline) GetError() string {
-	if x != nil {
-		return x.Error
-	}
-	return ""
-}
+func (x *Pipeline) GetError() string { _ = "STUB: not implemented"; return "" }
 
 type GetPipelineRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -873,42 +500,21 @@ type GetPipelineRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetPipelineRequest) Reset() {
-	*x = GetPipelineRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *GetPipelineRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *GetPipelineRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *GetPipelineRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*GetPipelineRequest) ProtoMessage() {}
+func (*GetPipelineRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *GetPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use GetPipelineRequest.ProtoReflect.Descriptor instead.
-func (*GetPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{17}
-}
+func (*GetPipelineRequest) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *GetPipelineRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *GetPipelineRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 type GetPipelineResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -917,42 +523,24 @@ type GetPipelineResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetPipelineResponse) Reset() {
-	*x = GetPipelineResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *GetPipelineResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *GetPipelineResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *GetPipelineResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*GetPipelineResponse) ProtoMessage() {}
+func (*GetPipelineResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *GetPipelineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use GetPipelineResponse.ProtoReflect.Descriptor instead.
 func (*GetPipelineResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{18}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *GetPipelineResponse) GetPipeline() *Pipeline {
-	if x != nil {
-		return x.Pipeline
-	}
-	return nil
-}
+func (x *GetPipelineResponse) GetPipeline() *Pipeline { _ = "STUB: not implemented"; return nil }
 
 type CreatePipelineRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -961,40 +549,25 @@ type CreatePipelineRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreatePipelineRequest) Reset() {
-	*x = CreatePipelineRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *CreatePipelineRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *CreatePipelineRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *CreatePipelineRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*CreatePipelineRequest) ProtoMessage() {}
+func (*CreatePipelineRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *CreatePipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use CreatePipelineRequest.ProtoReflect.Descriptor instead.
 func (*CreatePipelineRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{19}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (x *CreatePipelineRequest) GetConfig() *PipelineConfiguration {
-	if x != nil {
-		return x.Config
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -1005,42 +578,24 @@ type CreatePipelineResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreatePipelineResponse) Reset() {
-	*x = CreatePipelineResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[20]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *CreatePipelineResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *CreatePipelineResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *CreatePipelineResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*CreatePipelineResponse) ProtoMessage() {}
+func (*CreatePipelineResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *CreatePipelineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[20]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use CreatePipelineResponse.ProtoReflect.Descriptor instead.
 func (*CreatePipelineResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{20}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *CreatePipelineResponse) GetPipeline() *Pipeline {
-	if x != nil {
-		return x.Pipeline
-	}
-	return nil
-}
+func (x *CreatePipelineResponse) GetPipeline() *Pipeline { _ = "STUB: not implemented"; return nil }
 
 type DeletePipelineRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1049,42 +604,24 @@ type DeletePipelineRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeletePipelineRequest) Reset() {
-	*x = DeletePipelineRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *DeletePipelineRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *DeletePipelineRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *DeletePipelineRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*DeletePipelineRequest) ProtoMessage() {}
+func (*DeletePipelineRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *DeletePipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[21]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use DeletePipelineRequest.ProtoReflect.Descriptor instead.
 func (*DeletePipelineRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{21}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *DeletePipelineRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *DeletePipelineRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 type DeletePipelineResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1092,34 +629,21 @@ type DeletePipelineResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeletePipelineResponse) Reset() {
-	*x = DeletePipelineResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *DeletePipelineResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *DeletePipelineResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *DeletePipelineResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*DeletePipelineResponse) ProtoMessage() {}
+func (*DeletePipelineResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *DeletePipelineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use DeletePipelineResponse.ProtoReflect.Descriptor instead.
 func (*DeletePipelineResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{22}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type StartPipelineRequest struct {
@@ -1129,42 +653,24 @@ type StartPipelineRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StartPipelineRequest) Reset() {
-	*x = StartPipelineRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *StartPipelineRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *StartPipelineRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *StartPipelineRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*StartPipelineRequest) ProtoMessage() {}
+func (*StartPipelineRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *StartPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use StartPipelineRequest.ProtoReflect.Descriptor instead.
 func (*StartPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{23}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *StartPipelineRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *StartPipelineRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 type StartPipelineResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1172,34 +678,21 @@ type StartPipelineResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StartPipelineResponse) Reset() {
-	*x = StartPipelineResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *StartPipelineResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *StartPipelineResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *StartPipelineResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*StartPipelineResponse) ProtoMessage() {}
+func (*StartPipelineResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *StartPipelineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[24]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use StartPipelineResponse.ProtoReflect.Descriptor instead.
 func (*StartPipelineResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{24}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type StopPipelineRequest struct {
@@ -1209,42 +702,24 @@ type StopPipelineRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StopPipelineRequest) Reset() {
-	*x = StopPipelineRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[25]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *StopPipelineRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *StopPipelineRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *StopPipelineRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*StopPipelineRequest) ProtoMessage() {}
+func (*StopPipelineRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *StopPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[25]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use StopPipelineRequest.ProtoReflect.Descriptor instead.
 func (*StopPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{25}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *StopPipelineRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *StopPipelineRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 type StopPipelineResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1252,34 +727,21 @@ type StopPipelineResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StopPipelineResponse) Reset() {
-	*x = StopPipelineResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *StopPipelineResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *StopPipelineResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *StopPipelineResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*StopPipelineResponse) ProtoMessage() {}
+func (*StopPipelineResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *StopPipelineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use StopPipelineResponse.ProtoReflect.Descriptor instead.
 func (*StopPipelineResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{26}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type ResetPipelineRequest struct {
@@ -1289,42 +751,24 @@ type ResetPipelineRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ResetPipelineRequest) Reset() {
-	*x = ResetPipelineRequest{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *ResetPipelineRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *ResetPipelineRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *ResetPipelineRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*ResetPipelineRequest) ProtoMessage() {}
+func (*ResetPipelineRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *ResetPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[27]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use ResetPipelineRequest.ProtoReflect.Descriptor instead.
 func (*ResetPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{27}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *ResetPipelineRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
+func (x *ResetPipelineRequest) GetId() string { _ = "STUB: not implemented"; return "" }
 
 type ResetPipelineResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1332,34 +776,21 @@ type ResetPipelineResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ResetPipelineResponse) Reset() {
-	*x = ResetPipelineResponse{}
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+func (x *ResetPipelineResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *ResetPipelineResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *ResetPipelineResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*ResetPipelineResponse) ProtoMessage() {}
+func (*ResetPipelineResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *ResetPipelineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_replication_grpc_replication_service_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use ResetPipelineResponse.ProtoReflect.Descriptor instead.
 func (*ResetPipelineResponse) Descriptor() ([]byte, []int) {
-	return file_internal_replication_grpc_replication_service_proto_rawDescGZIP(), []int{28}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var File_internal_replication_grpc_replication_service_proto protoreflect.FileDescriptor
@@ -1457,10 +888,8 @@ var (
 )
 
 func file_internal_replication_grpc_replication_service_proto_rawDescGZIP() []byte {
-	file_internal_replication_grpc_replication_service_proto_rawDescOnce.Do(func() {
-		file_internal_replication_grpc_replication_service_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_internal_replication_grpc_replication_service_proto_rawDesc), len(file_internal_replication_grpc_replication_service_proto_rawDesc)))
-	})
-	return file_internal_replication_grpc_replication_service_proto_rawDescData
+	_ = "STUB: not implemented"
+	return nil
 }
 
 var file_internal_replication_grpc_replication_service_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
@@ -1545,25 +974,6 @@ var file_internal_replication_grpc_replication_service_proto_depIdxs = []int32{
 
 func init() { file_internal_replication_grpc_replication_service_proto_init() }
 func file_internal_replication_grpc_replication_service_proto_init() {
-	if File_internal_replication_grpc_replication_service_proto != nil {
-		return
-	}
-	file_internal_replication_grpc_replication_service_proto_msgTypes[16].OneofWrappers = []any{}
-	type x struct{}
-	out := protoimpl.TypeBuilder{
-		File: protoimpl.DescBuilder{
-			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_internal_replication_grpc_replication_service_proto_rawDesc), len(file_internal_replication_grpc_replication_service_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   29,
-			NumExtensions: 0,
-			NumServices:   1,
-		},
-		GoTypes:           file_internal_replication_grpc_replication_service_proto_goTypes,
-		DependencyIndexes: file_internal_replication_grpc_replication_service_proto_depIdxs,
-		MessageInfos:      file_internal_replication_grpc_replication_service_proto_msgTypes,
-	}.Build()
-	File_internal_replication_grpc_replication_service_proto = out.File
-	file_internal_replication_grpc_replication_service_proto_goTypes = nil
-	file_internal_replication_grpc_replication_service_proto_depIdxs = nil
+	_ = "STUB: not implemented"
+	return
 }

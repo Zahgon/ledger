@@ -16,40 +16,10 @@ type StateRegistry struct {
 	ledgers map[string]*State
 }
 
-func (r *StateRegistry) Upsert(l ledger.Ledger) bool {
-	r.mu.Lock()
-	defer r.mu.Unlock()
+func (r *StateRegistry) Upsert(l ledger.Ledger) bool { _ = "STUB: not implemented"; return false }
 
-	if _, ok := r.ledgers[l.Name]; !ok {
-		r.ledgers[l.Name] = &State{
-			bucket: l.Bucket,
-		}
-		return true
-	}
-	return false
-}
+func (r *StateRegistry) SetUpToDate(name string) { _ = "STUB: not implemented"; return }
 
-func (r *StateRegistry) SetUpToDate(name string) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
+func (r *StateRegistry) IsUpToDate(name string) bool { _ = "STUB: not implemented"; return false }
 
-	r.ledgers[name].upToDate = true
-}
-
-func (r *StateRegistry) IsUpToDate(name string) bool {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-
-	l, ok := r.ledgers[name]
-	if !ok {
-		return false
-	}
-
-	return l.upToDate
-}
-
-func NewStateRegistry() *StateRegistry {
-	return &StateRegistry{
-		ledgers: make(map[string]*State),
-	}
-}
+func NewStateRegistry() *StateRegistry { _ = "STUB: not implemented"; return nil }

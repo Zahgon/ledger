@@ -2,16 +2,10 @@ package config
 
 import (
 	"encoding/json"
-	"errors"
-	"fmt"
-	"reflect"
 	"time"
 
 	"github.com/formancehq/ledger/deployments/pulumi/pkg/utils"
-	"github.com/pulumi/pulumi-aws/sdk/v6/go/aws/rds"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumix"
 	"gopkg.in/yaml.v3"
 
 	. "github.com/formancehq/go-libs/v5/pkg/types/collections"
@@ -35,16 +29,7 @@ type Ingress struct {
 	Secret string `json:"secret"`
 }
 
-func (i Ingress) toInput() *api.IngressArgs {
-	if i.Host == "" {
-		return nil
-	}
-
-	return &api.IngressArgs{
-		Host:   pulumix.Val(i.Host),
-		Secret: pulumix.Val(&i.Secret),
-	}
-}
+func (i Ingress) toInput() *api.IngressArgs { _ = "STUB: not implemented"; return nil }
 
 type RDSUseExistingCluster struct {
 	// ClusterName is the name of the existing RDS cluster to use
@@ -55,13 +40,8 @@ type RDSUseExistingCluster struct {
 }
 
 func (a *RDSUseExistingCluster) toInput() *storage.RDSUseExistingClusterArgs {
-	if a == nil {
-		return nil
-	}
-	return &storage.RDSUseExistingClusterArgs{
-		ClusterName:    pulumi.String(a.ClusterName),
-		MasterPassword: pulumi.String(a.MasterPassword),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type RDSPostMigrateSnapshot struct {
@@ -73,13 +53,8 @@ type RDSPostMigrateSnapshot struct {
 }
 
 func (a *RDSPostMigrateSnapshot) toInput() *storage.RDSPostMigrateSnapshotArgs {
-	if a == nil {
-		return nil
-	}
-	return &storage.RDSPostMigrateSnapshotArgs{
-		SnapshotIdentifier: pulumi.String(a.SnapshotIdentifier),
-		RetainsOnDelete:    a.RetainsOnDelete,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type RDSDatabase struct {
@@ -96,18 +71,7 @@ type RDSDatabase struct {
 	UseDBName string `json:"use-db-name" yaml:"use-db-name"`
 }
 
-func (a *RDSDatabase) toInput() *storage.RDSDatabaseArgs {
-	if a == nil {
-		return nil
-	}
-
-	return &storage.RDSDatabaseArgs{
-		CreateCluster:       a.CreateCluster.toInput(),
-		UseCluster:          a.UseCluster.toInput(),
-		PostMigrateSnapshot: a.PostMigrateSnapshot.toInput(),
-		UseDBName:           pulumi.String(a.UseDBName),
-	}
-}
+func (a *RDSDatabase) toInput() *storage.RDSDatabaseArgs { _ = "STUB: not implemented"; return nil }
 
 type RDSClusterCreate struct {
 	// UseSubnetGroupName is the name of the subnet group to use for the RDS cluster
@@ -139,17 +103,8 @@ type RDSClusterCreate struct {
 }
 
 func (a RDSClusterCreate) toInput() *storage.RDSClusterCreateArgs {
-	return &storage.RDSClusterCreateArgs{
-		UseSubnetGroupName:         pulumi.String(a.UseSubnetGroupName),
-		MasterUsername:             pulumi.String(a.MasterUsername),
-		MasterPassword:             pulumi.String(a.MasterPassword),
-		SnapshotIdentifier:         pulumix.Val(&a.SnapshotIdentifier),
-		PerformanceInsightsEnabled: pulumi.Bool(a.PerformanceInsightsEnabled),
-		InstanceClass:              pulumix.Val(rds.InstanceType(a.InstanceClass)),
-		Engine:                     pulumi.String(a.Engine),
-		EngineVersion:              pulumi.String(a.EngineVersion),
-		RetainsOnDelete:            a.RetainsOnDelete,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type PostgresInstall struct {
@@ -172,26 +127,8 @@ type PostgresDatabase struct {
 }
 
 func (a *PostgresDatabase) toInput() *storage.PostgresDatabaseArgs {
-	if a == nil {
-		return nil
-	}
-	if a.URI != "" {
-		return &storage.PostgresDatabaseArgs{
-			URI: pulumi.String(a.URI),
-		}
-	}
-
-	if a.Install == nil {
-		panic("uri must be provided if install is false")
-	}
-
-	return &storage.PostgresDatabaseArgs{
-		Install: &storage.PostgresInstallArgs{
-			Username:     pulumix.Val(a.Install.Username),
-			Password:     pulumix.Val(a.Install.Password),
-			ChartVersion: pulumix.Val(a.Install.ChartVersion),
-		},
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ConnectivityDatabase struct {
@@ -212,13 +149,8 @@ type ConnectivityDatabase struct {
 }
 
 func (d ConnectivityDatabase) toInput() storage.ConnectivityDatabaseArgs {
-	return storage.ConnectivityDatabaseArgs{
-		AWSEnableIAM:    pulumi.Bool(d.AWSEnableIAM),
-		MaxIdleConns:    pulumix.Val(d.MaxIdleConns),
-		MaxOpenConns:    pulumix.Val(d.MaxOpenConns),
-		ConnMaxIdleTime: pulumix.Val((*time.Duration)(d.ConnMaxIdleTime)),
-		Options:         pulumix.Val(d.Options),
-	}
+	_ = "STUB: not implemented"
+	return *new(storage.ConnectivityDatabaseArgs)
 }
 
 type StorageSource struct {
@@ -235,9 +167,8 @@ type StorageService struct {
 }
 
 func (s StorageService) toInput() storage.Service {
-	return storage.Service{
-		Annotations: pulumix.Val(s.Annotations),
-	}
+	_ = "STUB: not implemented"
+	return *new(storage.Service)
 }
 
 type Storage struct {
@@ -253,15 +184,7 @@ type Storage struct {
 	Service StorageService `json:"service" yaml:"service"`
 }
 
-func (s Storage) toInput() storage.Args {
-	return storage.Args{
-		Postgres:                 s.Postgres.toInput(),
-		RDS:                      s.RDS.toInput(),
-		ConnectivityDatabaseArgs: s.Connectivity.toInput(),
-		DisableUpgrade:           pulumix.Val(s.DisableUpgrade),
-		Service:                  s.Service.toInput(),
-	}
-}
+func (s Storage) toInput() storage.Args { _ = "STUB: not implemented"; return *new(storage.Args) }
 
 type Duration time.Duration
 
@@ -270,41 +193,13 @@ var _ json.Unmarshaler = (*Duration)(nil)
 var _ yaml.Marshaler = Duration(0)
 var _ yaml.Unmarshaler = (*Duration)(nil)
 
-func (d *Duration) UnmarshalJSON(data []byte) error {
+func (d *Duration) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-	fmt.Println(string(data))
+func (d Duration) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	var str string
-	if err := json.Unmarshal(data, &str); err != nil {
-		return err
-	}
-	duration, err := time.ParseDuration(str)
-	if err != nil {
-		return err
-	}
-	*d = Duration(duration)
-	return nil
-}
+func (d Duration) MarshalYAML() (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (d Duration) MarshalJSON() ([]byte, error) {
-	duration := time.Duration(d)
-	return json.Marshal(duration.String())
-}
-
-func (d Duration) MarshalYAML() (interface{}, error) {
-	duration := time.Duration(d)
-	return duration.String(), nil
-}
-
-func (d *Duration) UnmarshalYAML(value *yaml.Node) error {
-	v, err := time.ParseDuration(value.Value)
-	if err != nil {
-		return err
-	}
-	*d = Duration(v)
-
-	return nil
-}
+func (d *Duration) UnmarshalYAML(value *yaml.Node) error { _ = "STUB: not implemented"; return nil }
 
 type API struct {
 	// ReplicaCount is the number of replicas for the API
@@ -338,20 +233,7 @@ type API struct {
 	ExperimentalExporters bool `json:"experimental-exporters" yaml:"experimental-exporters"`
 }
 
-func (d API) toInput() api.Args {
-	return api.Args{
-		ReplicaCount:                     pulumix.Val(d.ReplicaCount),
-		GracePeriod:                      pulumix.Val(time.Duration(d.GracePeriod)),
-		BallastSizeInBytes:               pulumix.Val(d.BallastSizeInBytes),
-		NumscriptCacheMaxCount:           pulumix.Val(d.NumscriptCacheMaxCount),
-		BulkMaxSize:                      pulumix.Val(d.BulkMaxSize),
-		BulkParallel:                     pulumix.Val(d.BulkParallel),
-		TerminationGracePeriodSeconds:    pulumix.Val(d.TerminationGracePeriodSeconds),
-		ExperimentalFeatures:             pulumix.Val(d.ExperimentalFeatures),
-		ExperimentalNumscriptInterpreter: pulumix.Val(d.ExperimentalNumscriptInterpreter),
-		ExperimentalExporters:            pulumix.Val(d.ExperimentalExporters),
-	}
-}
+func (d API) toInput() api.Args { _ = "STUB: not implemented"; return *new(api.Args) }
 
 type Exporter struct {
 	// Driver is the driver for the exporter
@@ -362,59 +244,22 @@ type Exporter struct {
 }
 
 func (c Exporter) toInput() exporters.ExporterArgs {
-	return exporters.ExporterArgs{
-		Driver: c.Driver,
-		Config: c.Config,
-	}
+	_ = "STUB: not implemented"
+	return *new(exporters.ExporterArgs)
 }
 
 type Exporters map[string]Exporter
 
-func (c *Exporters) UnmarshalJSON(data []byte) error {
-	asMap := make(map[string]json.RawMessage, 0)
-	if err := json.Unmarshal(data, &asMap); err != nil {
-		return fmt.Errorf("error unmarshalling exporters into an array: %w", err)
-	}
-
-	*c = make(map[string]Exporter)
-	for id, elem := range asMap {
-		type def struct {
-			Driver string `json:"driver" yaml:"driver"`
-		}
-		d := def{}
-		if err := json.Unmarshal(elem, &d); err != nil {
-			return fmt.Errorf("error unmarshalling exporter definition %s: %w", id, err)
-		}
-
-		cfg, err := exporters.GetExporterConfig(d.Driver)
-		if err != nil {
-			return err
-		}
-
-		if err := json.Unmarshal(elem, cfg); err != nil {
-			return fmt.Errorf("error unmarshalling exporter config %s: %w", id, err)
-		}
-
-		(*c)[id] = Exporter{
-			Driver: d.Driver,
-			Config: reflect.ValueOf(cfg).Elem().Interface(),
-		}
-	}
-
-	return nil
-}
+func (c *Exporters) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 func (c *Exporters) toInput() exporters.Args {
-	return exporters.Args{
-		Exporters: ConvertMap(*c, Exporter.toInput),
-	}
+	_ = "STUB: not implemented"
+	return *new(exporters.Args)
 }
 
 type Worker struct{}
 
-func (w Worker) toInput() worker.Args {
-	return worker.Args{}
-}
+func (w Worker) toInput() worker.Args { _ = "STUB: not implemented"; return *new(worker.Args) }
 
 type Monitoring struct {
 	// ResourceAttributes is the resource attributes for OpenTelemetry
@@ -430,17 +275,7 @@ type Monitoring struct {
 	Metrics *MonitoringMetrics `json:"metrics" yaml:"metrics"`
 }
 
-func (o *Monitoring) ToInput() *monitoring.Args {
-	if o == nil {
-		return nil
-	}
-	return &monitoring.Args{
-		ResourceAttributes: pulumix.Val(o.ResourceAttributes),
-		ServiceName:        pulumix.Val(o.ServiceName),
-		Traces:             o.Traces.toInput(),
-		Metrics:            o.Metrics.toInput(),
-	}
-}
+func (o *Monitoring) ToInput() *monitoring.Args { _ = "STUB: not implemented"; return nil }
 
 type MonitoringTracesJaeger struct {
 	// Endpoint is the endpoint for the Jaeger exporter
@@ -454,14 +289,8 @@ type MonitoringTracesJaeger struct {
 }
 
 func (j *MonitoringTracesJaeger) toInput() *monitoring.JaegerExporterArgs {
-	if j == nil {
-		return nil
-	}
-	return &monitoring.JaegerExporterArgs{
-		Endpoint: pulumi.String(j.Endpoint),
-		User:     pulumi.String(j.User),
-		Password: pulumi.String(j.Password),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type MonitoringTracesOTLP struct {
@@ -476,14 +305,8 @@ type MonitoringTracesOTLP struct {
 }
 
 func (o *MonitoringTracesOTLP) toInput() *monitoring.EndpointArgs {
-	if o == nil {
-		return nil
-	}
-	return &monitoring.EndpointArgs{
-		Mode:     pulumi.String(o.Mode),
-		Endpoint: pulumi.String(o.Endpoint),
-		Insecure: pulumi.Bool(o.Insecure),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type MonitoringTraces struct {
@@ -500,17 +323,7 @@ type MonitoringTraces struct {
 	OTLP *MonitoringTracesOTLP `json:"otlp" yaml:"otlp"`
 }
 
-func (t *MonitoringTraces) toInput() *monitoring.TracesArgs {
-	if t == nil {
-		return nil
-	}
-	return &monitoring.TracesArgs{
-		Batch:    pulumix.Val(t.Batch),
-		Exporter: pulumix.Val(t.Exporter),
-		OTLP:     t.OTLP.toInput(),
-		Jaeger:   t.Jaeger.toInput(),
-	}
-}
+func (t *MonitoringTraces) toInput() *monitoring.TracesArgs { _ = "STUB: not implemented"; return nil }
 
 type MonitoringMetricsOTLP struct {
 	// Mode is the mode for the OTLP metrics exporter
@@ -524,14 +337,8 @@ type MonitoringMetricsOTLP struct {
 }
 
 func (o *MonitoringMetricsOTLP) toInput() *monitoring.EndpointArgs {
-	if o == nil {
-		return nil
-	}
-	return &monitoring.EndpointArgs{
-		Mode:     pulumi.String(o.Mode),
-		Endpoint: pulumi.String(o.Endpoint),
-		Insecure: pulumi.Bool(o.Insecure),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type MonitoringMetrics struct {
@@ -555,17 +362,8 @@ type MonitoringMetrics struct {
 }
 
 func (m *MonitoringMetrics) toInput() *monitoring.MetricsArgs {
-	if m == nil {
-		return nil
-	}
-	return &monitoring.MetricsArgs{
-		PushInterval:                pulumix.Val((*time.Duration)(m.PushInterval)),
-		Runtime:                     pulumix.Val(m.Runtime),
-		MinimumReadMemStatsInterval: pulumix.Val((*time.Duration)(m.RuntimeMinimumReadMemStatsInterval)),
-		Exporter:                    pulumix.Val(m.Exporter),
-		KeepInMemory:                pulumix.Val(m.KeepInMemory),
-		OTLP:                        m.MonitoringMetricsOTLP.toInput(),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type Common struct {
@@ -590,13 +388,8 @@ type Common struct {
 }
 
 func (c Common) toInput() common.CommonArgs {
-	return common.CommonArgs{
-		Namespace:          pulumix.Val(c.Namespace),
-		Monitoring:         c.Monitoring.ToInput(),
-		ImageConfiguration: imageConfigurationOrTag(c.Image, c.Tag),
-		ImagePullPolicy:    pulumix.Val(c.ImagePullPolicy),
-		Debug:              pulumix.Val(c.Debug),
-	}
+	_ = "STUB: not implemented"
+	return *new(common.CommonArgs)
 }
 
 type LedgerConfig struct {
@@ -614,12 +407,8 @@ type LedgerConfig struct {
 }
 
 func (c LedgerConfig) toInput() provision.LedgerConfigArgs {
-	return provision.LedgerConfigArgs{
-		Bucket:    c.Bucket,
-		Metadata:  c.Metadata,
-		Features:  c.Features,
-		Exporters: c.Exporters,
-	}
+	_ = "STUB: not implemented"
+	return *new(provision.LedgerConfigArgs)
 }
 
 type Provision struct {
@@ -630,12 +419,7 @@ type Provision struct {
 	Ledgers map[string]LedgerConfig `json:"ledgers" yaml:"ledgers"`
 }
 
-func (i Provision) toInput() provision.Args {
-	return provision.Args{
-		ProvisionerVersion: pulumi.String(i.ProvisionerVersion),
-		Ledgers:            ConvertMap(i.Ledgers, LedgerConfig.toInput),
-	}
-}
+func (i Provision) toInput() provision.Args { _ = "STUB: not implemented"; return *new(provision.Args) }
 
 type GeneratorLedgerConfiguration struct {
 	// UntilLogID is the log ID to run the generator until
@@ -658,14 +442,8 @@ type GeneratorLedgerConfiguration struct {
 }
 
 func (g GeneratorLedgerConfiguration) toInput() generator.LedgerConfiguration {
-	return generator.LedgerConfiguration{
-		UntilLogID:        pulumix.Val(g.UntilLogID),
-		Script:            pulumix.Val(g.Script),
-		ScriptFromFile:    pulumix.Val(g.ScriptFromFile),
-		VUs:               pulumix.Val(g.VUs),
-		HTTPClientTimeout: pulumix.Val((time.Duration)(g.HTTPClientTimeout)),
-		SkipAwait:         pulumix.Val(g.SkipAwait),
-	}
+	_ = "STUB: not implemented"
+	return *new(generator.LedgerConfiguration)
 }
 
 type Generator struct {
@@ -677,16 +455,7 @@ type Generator struct {
 	Ledgers map[string]GeneratorLedgerConfiguration `json:"ledgers" yaml:"ledgers"`
 }
 
-func (g *Generator) toInput() *generator.Args {
-	if g == nil {
-		return nil
-	}
-
-	return &generator.Args{
-		GeneratorVersion: pulumix.Val(g.GeneratorVersion),
-		Ledgers:          ConvertMap(g.Ledgers, GeneratorLedgerConfiguration.toInput),
-	}
-}
+func (g *Generator) toInput() *generator.Args { _ = "STUB: not implemented"; return nil }
 
 type Config struct {
 	Common `yaml:",inline"`
@@ -720,18 +489,8 @@ type Config struct {
 }
 
 func (cfg Config) ToInput() pulumi_ledger.ComponentArgs {
-	return pulumi_ledger.ComponentArgs{
-		CommonArgs:    cfg.toInput(),
-		Storage:       cfg.Storage.toInput(),
-		API:           cfg.API.toInput(),
-		Worker:        cfg.Worker.toInput(),
-		Timeout:       pulumix.Val(cfg.Timeout),
-		Ingress:       cfg.Ingress.toInput(),
-		InstallDevBox: pulumix.Val(cfg.InstallDevBox),
-		Provision:     cfg.Provision.toInput(),
-		Exporters:     cfg.Exporters.toInput(),
-		Generator:     cfg.Generator.toInput(),
-	}
+	_ = "STUB: not implemented"
+	return *new(pulumi_ledger.ComponentArgs)
 }
 
 type ImageConfiguration struct {
@@ -740,123 +499,9 @@ type ImageConfiguration struct {
 	Tag        string `json:"version" yaml:"version"`
 }
 
-func Load(ctx *pulumi.Context) (*Config, error) {
-	cfg := config.New(ctx, "")
-
-	ingress := &Ingress{}
-	if err := cfg.TryObject("ingress", ingress); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading ingress config: %w", err)
-		}
-	}
-
-	timeout, err := cfg.TryInt("timeout")
-	if err != nil {
-		if errors.Is(err, config.ErrMissingVar) {
-			timeout = 60
-		} else {
-			return nil, fmt.Errorf("error reading timeout: %w", err)
-		}
-	}
-
-	storage := &Storage{}
-	if err := cfg.GetObject("storage", storage); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading storage config: %w", err)
-		}
-		return nil, errors.New("storage not defined")
-	}
-
-	api := &API{}
-	if err := cfg.GetObject("api", api); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading api config: %w", err)
-		}
-	}
-
-	worker := &Worker{}
-	if err := cfg.GetObject("worker", worker); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading worker config: %w", err)
-		}
-	}
-
-	exporters := Exporters{}
-	if err := config.GetObject(ctx, "exporters", &exporters); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, err
-		}
-	}
-
-	monitoring := &Monitoring{}
-	if err := cfg.GetObject("monitoring", monitoring); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading monitoring config: %w", err)
-		}
-	}
-
-	provision := &Provision{}
-	if err := cfg.TryObject("provision", provision); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading provision config: %w", err)
-		}
-	}
-
-	generator := &Generator{}
-	if err := cfg.TryObject("generator", generator); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading generator config: %w", err)
-		}
-		generator = nil
-	}
-
-	image := &ImageConfiguration{}
-	if err := cfg.TryObject("image", image); err != nil {
-		if !errors.Is(err, config.ErrMissingVar) {
-			return nil, fmt.Errorf("error reading generator config: %w", err)
-		}
-	}
-
-	namespace := cfg.Get("namespace")
-	if namespace == "" {
-		namespace = ctx.Stack()
-	}
-
-	return &Config{
-		Timeout: timeout,
-		Common: Common{
-			Debug:           cfg.GetBool("debug"),
-			Namespace:       namespace,
-			Tag:             cfg.Get("version"),
-			Monitoring:      monitoring,
-			Image:           image,
-			ImagePullPolicy: cfg.Get("image-pull-policy"),
-		},
-		InstallDevBox: cfg.GetBool("install-dev-box"),
-		Storage:       storage,
-		API:           api,
-		Worker:        worker,
-		Ingress:       ingress,
-		Exporters:     exporters,
-		Provision:     provision,
-		Generator:     generator,
-	}, nil
-}
+func Load(ctx *pulumi.Context) (*Config, error) { _ = "STUB: not implemented"; return nil, nil }
 
 func imageConfigurationOrTag(configuration *ImageConfiguration, tag string) utils.ImageConfiguration {
-	if configuration == nil {
-		return utils.ImageConfiguration{
-			Tag: pulumix.Val(tag),
-		}
-	}
-
-	if configuration.Tag != "" {
-		tag = configuration.Tag
-	}
-
-	return utils.ImageConfiguration{
-		Registry:   pulumix.Val(configuration.Registry),
-		Repository: pulumix.Val(configuration.Repository),
-		Tag:        pulumix.Val(tag),
-	}
+	_ = "STUB: not implemented"
+	return *new(utils.ImageConfiguration)
 }

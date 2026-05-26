@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"math/big"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2AddMetadataOnTransactionRequest struct {
@@ -24,56 +24,40 @@ type V2AddMetadataOnTransactionRequest struct {
 }
 
 func (v V2AddMetadataOnTransactionRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2AddMetadataOnTransactionRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2AddMetadataOnTransactionRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
+	_ = "STUB: not implemented"
+	return ""
 }
 
-func (v *V2AddMetadataOnTransactionRequest) GetID() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.ID
-}
+func (v *V2AddMetadataOnTransactionRequest) GetID() *big.Int { _ = "STUB: not implemented"; return nil }
 
 func (v *V2AddMetadataOnTransactionRequest) GetDryRun() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.DryRun
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2AddMetadataOnTransactionRequest) GetIdempotencyKey() *string {
-	if v == nil {
-		return nil
-	}
-	return v.IdempotencyKey
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2AddMetadataOnTransactionRequest) GetSchemaVersion() *string {
-	if v == nil {
-		return nil
-	}
-	return v.SchemaVersion
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2AddMetadataOnTransactionRequest) GetRequestBody() map[string]string {
-	if v == nil {
-		return map[string]string{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2addmetadataontransactionrequest
@@ -85,17 +69,13 @@ type V2AddMetadataOnTransactionResponse struct {
 }
 
 func (v *V2AddMetadataOnTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2AddMetadataOnTransactionResponse) GetHeaders() map[string][]string {
-	if v == nil {
-		return map[string][]string{}
-	}
-	return v.Headers
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2addmetadataontransactionresponse

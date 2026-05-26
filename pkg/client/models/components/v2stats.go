@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -12,30 +11,13 @@ type V2Stats struct {
 	Transactions *big.Int `json:"transactions"`
 }
 
-func (v V2Stats) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Stats) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Stats) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Stats) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Stats) GetAccounts() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.Accounts
-}
+func (v *V2Stats) GetAccounts() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (v *V2Stats) GetTransactions() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Transactions
-}
+func (v *V2Stats) GetTransactions() *big.Int { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2stats
 // #endregion class-body-v2stats

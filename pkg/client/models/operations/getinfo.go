@@ -13,15 +13,11 @@ type GetInfoResponse struct {
 }
 
 func (g *GetInfoResponse) GetHTTPMeta() components.HTTPMetadata {
-	if g == nil {
-		return components.HTTPMetadata{}
-	}
-	return g.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (g *GetInfoResponse) GetConfigInfoResponse() *components.ConfigInfoResponse {
-	if g == nil {
-		return nil
-	}
-	return g.ConfigInfoResponse
+	_ = "STUB: not implemented"
+	return nil
 }

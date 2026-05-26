@@ -15,8 +15,8 @@ type LedgerState struct {
 }
 
 func (state *LedgerState) removeExporterBinding(exporterName string) {
-	delete(state.Exporters, exporterName)
-	state.Config.Exporters = Filter(state.Config.Exporters, FilterNot(FilterEq(exporterName)))
+	_ = "STUB: not implemented"
+	return
 }
 
 type State struct {
@@ -24,25 +24,8 @@ type State struct {
 	Exporters map[string]*ExporterState `yaml:"exporters"`
 }
 
-func (s *State) setDefaults() {
-	if s.Ledgers == nil {
-		s.Ledgers = make(map[string]*LedgerState)
-	}
-	if s.Exporters == nil {
-		s.Exporters = make(map[string]*ExporterState)
-	}
-}
+func (s *State) setDefaults() { _ = "STUB: not implemented"; return }
 
-func (s *State) removeExporter(name string) {
-	delete(s.Exporters, name)
-	for _, ledger := range s.Ledgers {
-		ledger.removeExporterBinding(name)
-	}
-}
+func (s *State) removeExporter(name string) { _ = "STUB: not implemented"; return }
 
-func newState() State {
-	return State{
-		Ledgers:   make(map[string]*LedgerState),
-		Exporters: make(map[string]*ExporterState),
-	}
-}
+func newState() State { _ = "STUB: not implemented"; return *new(State) }

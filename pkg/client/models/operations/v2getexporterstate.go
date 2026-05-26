@@ -11,12 +11,7 @@ type V2GetExporterStateRequest struct {
 	ExporterID string `pathParam:"style=simple,explode=false,name=exporterID"`
 }
 
-func (v *V2GetExporterStateRequest) GetExporterID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ExporterID
-}
+func (v *V2GetExporterStateRequest) GetExporterID() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2getexporterstaterequest
 // #endregion class-body-v2getexporterstaterequest
@@ -28,17 +23,13 @@ type V2GetExporterStateResponse struct {
 }
 
 func (v *V2GetExporterStateResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetExporterStateResponse) GetV2GetExporterStateResponse() *components.V2GetExporterStateResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2GetExporterStateResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getexporterstateresponse

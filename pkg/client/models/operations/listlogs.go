@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type ListLogsRequest struct {
@@ -32,58 +32,21 @@ type ListLogsRequest struct {
 	Cursor *string `queryParam:"style=form,explode=true,name=cursor"`
 }
 
-func (l ListLogsRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
-}
+func (l ListLogsRequest) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (l *ListLogsRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (l *ListLogsRequest) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (l *ListLogsRequest) GetLedger() string {
-	if l == nil {
-		return ""
-	}
-	return l.Ledger
-}
+func (l *ListLogsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (l *ListLogsRequest) GetPageSize() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.PageSize
-}
+func (l *ListLogsRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (l *ListLogsRequest) GetAfter() *string {
-	if l == nil {
-		return nil
-	}
-	return l.After
-}
+func (l *ListLogsRequest) GetAfter() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListLogsRequest) GetStartTime() *time.Time {
-	if l == nil {
-		return nil
-	}
-	return l.StartTime
-}
+func (l *ListLogsRequest) GetStartTime() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (l *ListLogsRequest) GetEndTime() *time.Time {
-	if l == nil {
-		return nil
-	}
-	return l.EndTime
-}
+func (l *ListLogsRequest) GetEndTime() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (l *ListLogsRequest) GetCursor() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Cursor
-}
+func (l *ListLogsRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
 type ListLogsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -92,15 +55,11 @@ type ListLogsResponse struct {
 }
 
 func (l *ListLogsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if l == nil {
-		return components.HTTPMetadata{}
-	}
-	return l.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (l *ListLogsResponse) GetLogsCursorResponse() *components.LogsCursorResponse {
-	if l == nil {
-		return nil
-	}
-	return l.LogsCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }

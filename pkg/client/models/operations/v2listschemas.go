@@ -3,9 +3,6 @@
 package operations
 
 import (
-	"encoding/json"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
@@ -16,22 +13,9 @@ const (
 	SortCreatedAt Sort = "created_at"
 )
 
-func (e Sort) ToPointer() *Sort {
-	return &e
-}
-func (e *Sort) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "created_at":
-		*e = Sort(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Sort: %v", v)
-	}
-}
+func (e Sort) ToPointer() *Sort { _ = "STUB: not implemented"; return nil }
+
+func (e *Sort) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 // Order - The sort order
 type Order string
@@ -41,24 +25,9 @@ const (
 	OrderDesc Order = "desc"
 )
 
-func (e Order) ToPointer() *Order {
-	return &e
-}
-func (e *Order) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "asc":
-		fallthrough
-	case "desc":
-		*e = Order(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Order: %v", v)
-	}
-}
+func (e Order) ToPointer() *Order { _ = "STUB: not implemented"; return nil }
+
+func (e *Order) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 type V2ListSchemasRequest struct {
 	// Name of the ledger.
@@ -74,50 +43,24 @@ type V2ListSchemasRequest struct {
 }
 
 func (v V2ListSchemasRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2ListSchemasRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2ListSchemasRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2ListSchemasRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2ListSchemasRequest) GetCursor() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Cursor
-}
+func (v *V2ListSchemasRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListSchemasRequest) GetPageSize() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.PageSize
-}
+func (v *V2ListSchemasRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListSchemasRequest) GetSort() *Sort {
-	if v == nil {
-		return nil
-	}
-	return v.Sort
-}
+func (v *V2ListSchemasRequest) GetSort() *Sort { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListSchemasRequest) GetOrder() *Order {
-	if v == nil {
-		return nil
-	}
-	return v.Order
-}
+func (v *V2ListSchemasRequest) GetOrder() *Order { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2listschemasrequest
 // #endregion class-body-v2listschemasrequest
@@ -129,17 +72,13 @@ type V2ListSchemasResponse struct {
 }
 
 func (v *V2ListSchemasResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2ListSchemasResponse) GetV2SchemasCursorResponse() *components.V2SchemasCursorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2SchemasCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listschemasresponse

@@ -1,8 +1,6 @@
 package storage
 
 import (
-	"fmt"
-
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumix"
 )
@@ -19,27 +17,33 @@ type externalDatabaseComponent struct {
 }
 
 func (cmp *externalDatabaseComponent) GetEndpoint() pulumix.Input[string] {
-	return cmp.Endpoint
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (cmp *externalDatabaseComponent) GetUsername() pulumix.Input[string] {
-	return cmp.Username
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (cmp *externalDatabaseComponent) GetPassword() pulumix.Input[string] {
-	return cmp.Password
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (cmp *externalDatabaseComponent) GetPort() pulumix.Input[int] {
-	return cmp.Port
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (cmp *externalDatabaseComponent) GetOptions() pulumix.Input[map[string]string] {
-	return cmp.Options
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (cmp *externalDatabaseComponent) GetDatabase() pulumix.Input[string] {
-	return cmp.Database
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ExternalDatabaseComponentArgs struct {
@@ -52,24 +56,8 @@ type ExternalDatabaseComponentArgs struct {
 }
 
 func newExternalDatabaseComponent(ctx *pulumi.Context, name string, args ExternalDatabaseComponentArgs, opts ...pulumi.ResourceOption) (*externalDatabaseComponent, error) {
-	cmp := &externalDatabaseComponent{}
-	err := ctx.RegisterComponentResource("Formance:Ledger:ExternalPostgres", name, cmp, opts...)
-	if err != nil {
-		return nil, err
-	}
-
-	cmp.Endpoint = args.Endpoint
-	cmp.Username = args.Username
-	cmp.Password = args.Password
-	cmp.Port = args.Port
-	cmp.Options = args.Options
-	cmp.Database = args.Database
-
-	if err := ctx.RegisterResourceOutputs(cmp, pulumi.Map{}); err != nil {
-		return nil, fmt.Errorf("registering outputs: %w", err)
-	}
-
-	return cmp, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var _ databaseComponent = (*externalDatabaseComponent)(nil)

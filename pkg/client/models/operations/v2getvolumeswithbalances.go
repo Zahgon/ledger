@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2GetVolumesWithBalancesRequest struct {
@@ -34,77 +34,52 @@ type V2GetVolumesWithBalancesRequest struct {
 }
 
 func (v V2GetVolumesWithBalancesRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2GetVolumesWithBalancesRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2GetVolumesWithBalancesRequest) GetPageSize() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.PageSize
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2GetVolumesWithBalancesRequest) GetCursor() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Cursor
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2GetVolumesWithBalancesRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2GetVolumesWithBalancesRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2GetVolumesWithBalancesRequest) GetEndTime() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.EndTime
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2GetVolumesWithBalancesRequest) GetStartTime() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.StartTime
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2GetVolumesWithBalancesRequest) GetInsertionDate() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.InsertionDate
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2GetVolumesWithBalancesRequest) GetGroupBy() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.GroupBy
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2GetVolumesWithBalancesRequest) GetSort() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Sort
-}
+func (v *V2GetVolumesWithBalancesRequest) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2GetVolumesWithBalancesRequest) GetRequestBody() map[string]any {
-	if v == nil {
-		return map[string]any{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getvolumeswithbalancesrequest
@@ -117,17 +92,13 @@ type V2GetVolumesWithBalancesResponse struct {
 }
 
 func (v *V2GetVolumesWithBalancesResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetVolumesWithBalancesResponse) GetV2VolumesWithBalanceCursorResponse() *components.V2VolumesWithBalanceCursorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2VolumesWithBalanceCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getvolumeswithbalancesresponse

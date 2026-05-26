@@ -3,11 +3,9 @@
 package operations
 
 import (
-	"encoding/json"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 // QueryParamOrder - Deprecated: Use sort param
@@ -17,22 +15,9 @@ const (
 	QueryParamOrderEffective QueryParamOrder = "effective"
 )
 
-func (e QueryParamOrder) ToPointer() *QueryParamOrder {
-	return &e
-}
-func (e *QueryParamOrder) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "effective":
-		*e = QueryParamOrder(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for QueryParamOrder: %v", v)
-	}
-}
+func (e QueryParamOrder) ToPointer() *QueryParamOrder { _ = "STUB: not implemented"; return nil }
+
+func (e *QueryParamOrder) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 type V2ListTransactionsRequest struct {
 	// Name of the ledger.
@@ -61,77 +46,37 @@ type V2ListTransactionsRequest struct {
 }
 
 func (v V2ListTransactionsRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2ListTransactionsRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2ListTransactionsRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2ListTransactionsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2ListTransactionsRequest) GetPageSize() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.PageSize
-}
+func (v *V2ListTransactionsRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListTransactionsRequest) GetCursor() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Cursor
-}
+func (v *V2ListTransactionsRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListTransactionsRequest) GetExpand() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Expand
-}
+func (v *V2ListTransactionsRequest) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListTransactionsRequest) GetPit() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Pit
-}
+func (v *V2ListTransactionsRequest) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
 func (v *V2ListTransactionsRequest) GetOrder() *QueryParamOrder {
-	if v == nil {
-		return nil
-	}
-	return v.Order
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2ListTransactionsRequest) GetReverse() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Reverse
-}
+func (v *V2ListTransactionsRequest) GetReverse() *bool { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListTransactionsRequest) GetSort() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Sort
-}
+func (v *V2ListTransactionsRequest) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2ListTransactionsRequest) GetRequestBody() map[string]any {
-	if v == nil {
-		return map[string]any{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listtransactionsrequest
@@ -144,17 +89,13 @@ type V2ListTransactionsResponse struct {
 }
 
 func (v *V2ListTransactionsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2ListTransactionsResponse) GetV2TransactionsCursorResponse() *components.V2TransactionsCursorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2TransactionsCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listtransactionsresponse

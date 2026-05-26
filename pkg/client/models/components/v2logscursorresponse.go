@@ -2,12 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2LogsCursorResponseResource string
 
 const (
@@ -15,20 +9,13 @@ const (
 )
 
 func (e V2LogsCursorResponseResource) ToPointer() *V2LogsCursorResponseResource {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2LogsCursorResponseResource) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "logs":
-		*e = V2LogsCursorResponseResource(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2LogsCursorResponseResource: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type V2LogsCursorResponseCursor struct {
@@ -40,50 +27,24 @@ type V2LogsCursorResponseCursor struct {
 }
 
 func (v V2LogsCursorResponseCursor) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2LogsCursorResponseCursor) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"pageSize", "hasMore", "data"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2LogsCursorResponseCursor) GetPageSize() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.PageSize
-}
+func (v *V2LogsCursorResponseCursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (v *V2LogsCursorResponseCursor) GetHasMore() bool {
-	if v == nil {
-		return false
-	}
-	return v.HasMore
-}
+func (v *V2LogsCursorResponseCursor) GetHasMore() bool { _ = "STUB: not implemented"; return false }
 
-func (v *V2LogsCursorResponseCursor) GetPrevious() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Previous
-}
+func (v *V2LogsCursorResponseCursor) GetPrevious() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2LogsCursorResponseCursor) GetNext() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Next
-}
+func (v *V2LogsCursorResponseCursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2LogsCursorResponseCursor) GetData() []V2Log {
-	if v == nil {
-		return []V2Log{}
-	}
-	return v.Data
-}
+func (v *V2LogsCursorResponseCursor) GetData() []V2Log { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2logscursorresponsecursor
 // #endregion class-body-v2logscursorresponsecursor
@@ -94,28 +55,23 @@ type V2LogsCursorResponse struct {
 }
 
 func (v V2LogsCursorResponse) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2LogsCursorResponse) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"cursor"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2LogsCursorResponse) GetResource() *V2LogsCursorResponseResource {
-	if v == nil {
-		return nil
-	}
-	return v.Resource
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2LogsCursorResponse) GetCursor() V2LogsCursorResponseCursor {
-	if v == nil {
-		return V2LogsCursorResponseCursor{}
-	}
-	return v.Cursor
+	_ = "STUB: not implemented"
+	return *new(V2LogsCursorResponseCursor)
 }
 
 // #region class-body-v2logscursorresponse

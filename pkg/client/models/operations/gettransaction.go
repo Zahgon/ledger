@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"math/big"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type GetTransactionRequest struct {
@@ -16,29 +16,18 @@ type GetTransactionRequest struct {
 }
 
 func (g GetTransactionRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (g *GetTransactionRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (g *GetTransactionRequest) GetLedger() string {
-	if g == nil {
-		return ""
-	}
-	return g.Ledger
-}
+func (g *GetTransactionRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (g *GetTransactionRequest) GetTxid() *big.Int {
-	if g == nil {
-		return big.NewInt(0)
-	}
-	return g.Txid
-}
+func (g *GetTransactionRequest) GetTxid() *big.Int { _ = "STUB: not implemented"; return nil }
 
 type GetTransactionResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -47,15 +36,11 @@ type GetTransactionResponse struct {
 }
 
 func (g *GetTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if g == nil {
-		return components.HTTPMetadata{}
-	}
-	return g.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (g *GetTransactionResponse) GetTransactionResponse() *components.TransactionResponse {
-	if g == nil {
-		return nil
-	}
-	return g.TransactionResponse
+	_ = "STUB: not implemented"
+	return nil
 }

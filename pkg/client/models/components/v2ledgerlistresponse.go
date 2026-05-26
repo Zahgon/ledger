@@ -10,40 +10,15 @@ type V2LedgerListResponseCursor struct {
 	Data     []V2Ledger `json:"data"`
 }
 
-func (v *V2LedgerListResponseCursor) GetPageSize() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.PageSize
-}
+func (v *V2LedgerListResponseCursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (v *V2LedgerListResponseCursor) GetHasMore() bool {
-	if v == nil {
-		return false
-	}
-	return v.HasMore
-}
+func (v *V2LedgerListResponseCursor) GetHasMore() bool { _ = "STUB: not implemented"; return false }
 
-func (v *V2LedgerListResponseCursor) GetPrevious() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Previous
-}
+func (v *V2LedgerListResponseCursor) GetPrevious() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2LedgerListResponseCursor) GetNext() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Next
-}
+func (v *V2LedgerListResponseCursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2LedgerListResponseCursor) GetData() []V2Ledger {
-	if v == nil {
-		return []V2Ledger{}
-	}
-	return v.Data
-}
+func (v *V2LedgerListResponseCursor) GetData() []V2Ledger { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2ledgerlistresponsecursor
 // #endregion class-body-v2ledgerlistresponsecursor
@@ -53,10 +28,8 @@ type V2LedgerListResponse struct {
 }
 
 func (v *V2LedgerListResponse) GetCursor() V2LedgerListResponseCursor {
-	if v == nil {
-		return V2LedgerListResponseCursor{}
-	}
-	return v.Cursor
+	_ = "STUB: not implemented"
+	return *new(V2LedgerListResponseCursor)
 }
 
 // #region class-body-v2ledgerlistresponse

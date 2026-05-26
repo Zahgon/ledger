@@ -9,10 +9,12 @@ package hooks
  */
 
 func initHooks(h *Hooks) {
+	_ = "STUB: not implemented"
 	// exampleHook := &ExampleHook{}
-
-	// h.registerSDKInitHook(exampleHook)
-	// h.registerBeforeRequestHook(exampleHook)
-	// h.registerAfterErrorHook(exampleHook)
-	// h.registerAfterSuccessHook(exampleHook)
+	return
 }
+
+// h.registerSDKInitHook(exampleHook)
+// h.registerBeforeRequestHook(exampleHook)
+// h.registerAfterErrorHook(exampleHook)
+// h.registerAfterSuccessHook(exampleHook)

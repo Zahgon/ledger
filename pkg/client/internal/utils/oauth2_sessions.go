@@ -4,12 +4,7 @@ package utils
 
 import (
 	"context"
-	"errors"
-	"fmt"
-	"slices"
-	"strings"
 	"sync"
-	"time"
 
 	"golang.org/x/sync/singleflight"
 )
@@ -36,37 +31,15 @@ type oAuth2Session struct {
 // Returns true if the session was authenticated with at least the given OAuth2
 // scopes.
 func (s oAuth2Session) containsScopes(scopes []string) bool {
-	if len(scopes) > len(s.scopes) {
-		return false
-	}
-
-	for _, scope := range scopes {
-		if _, ok := s.scopes[scope]; !ok {
-			return false
-		}
-	}
-
-	return true
+	_ = "STUB: not implemented"
+	return false
 }
 
 // Returns true if the session is expired or within one minute of expiring.
-func (s oAuth2Session) isExpired() bool {
-	if s.expiresAt == nil {
-		return false
-	}
-
-	return time.Now().Unix()+60 >= *s.expiresAt
-}
+func (s oAuth2Session) isExpired() bool { _ = "STUB: not implemented"; return false }
 
 // Returns the sorted, space-separated scope for the set of scopes.
-func (s oAuth2Session) scope() string {
-	keys := make([]string, 0, len(s.scopes))
-	for k := range s.scopes {
-		keys = append(keys, k)
-	}
-	slices.Sort(keys)
-	return strings.Join(keys, " ")
-}
+func (s oAuth2Session) scope() string { _ = "STUB: not implemented"; return "" }
 
 // Describes a collection of OAuth2 sessions.
 type oauth2Sessions struct {
@@ -86,82 +59,30 @@ type oauth2Sessions struct {
 
 // Returns a new OAuth2 session collection with an empty session map.
 func newOAuth2Sessions(authorizationGrantor OAuth2AuthorizationGrantor) oauth2Sessions {
-	return oauth2Sessions{
-		authorizationGrantor: authorizationGrantor,
-		sessions:             make(map[string]*oAuth2Session),
-		sessionsGroup:        new(singleflight.Group),
-		sessionsMutex:        new(sync.Mutex),
-	}
+	_ = "STUB: not implemented"
+	return *new(oauth2Sessions)
 }
 
 // Concurrency safe session creation.
 func (s oauth2Sessions) create(ctx context.Context, httpClient HTTPClient, scopes []string) (*oAuth2Session, error) {
-	scope := s.scope(scopes)
-
-	rawSession, err, _ := s.sessionsGroup.Do(scope, func() (any, error) {
-		session, err := s.authorizationGrantor.NewSession(ctx, httpClient, scopes)
-
-		if err != nil {
-			return nil, fmt.Errorf("failed to get access token: %w", err)
-		}
-
-		s.sessionsMutex.Lock()
-		s.sessions[session.AccessToken] = session
-		s.sessionsMutex.Unlock()
-
-		return session, nil
-	})
-
-	if err != nil {
-		return nil, err
-	}
-
-	return rawSession.(*oAuth2Session), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Concurrency safe session deletion.
-func (s oauth2Sessions) delete(accessToken string) {
-	s.sessionsMutex.Lock()
-	if session, ok := s.sessions[accessToken]; ok {
-		s.sessionsGroup.Forget(session.scope())
-	}
-	delete(s.sessions, accessToken)
-	s.sessionsMutex.Unlock()
-}
+func (s oauth2Sessions) delete(accessToken string) { _ = "STUB: not implemented"; return }
 
 // Returns a non-expired session that contains the given scopes, if found, or
 // creates a new session.
 func (s oauth2Sessions) getSessionContainingScopes(ctx context.Context, httpClient HTTPClient, scopes []string) (*oAuth2Session, error) {
-	for accessToken, session := range s.sessions {
-		if session == nil {
-			continue
-		}
-
-		if session.isExpired() {
-			go s.delete(accessToken)
-
-			continue
-		}
-
-		if session.containsScopes(scopes) {
-			return session, nil
-		}
-	}
-
-	return s.create(ctx, httpClient, scopes)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Returns a consistent key for a set of scopes.
-func (s oauth2Sessions) scope(scopes []string) string {
-	if len(scopes) == 0 {
-		return ""
-	}
+func (s oauth2Sessions) scope(scopes []string) string { _ = "STUB: not implemented"; return "" }
 
-	// Sort the scopes to ensure consistent ordering.
-	slices.Sort(scopes)
-
-	return strings.Join(scopes, " ")
-}
+// Sort the scopes to ensure consistent ordering.
 
 // Describes an OAuth2 token endpoint, including credential-based sessions.
 type oAuth2TokenEndpoint struct {
@@ -173,42 +94,18 @@ type oAuth2TokenEndpoint struct {
 }
 
 // Returns a new OAuth2 token endpoint with an empty credential session map.
-func newOAuth2TokenEndpoint() *oAuth2TokenEndpoint {
-	return &oAuth2TokenEndpoint{
-		credentialSessions:      make(map[string]oauth2Sessions),
-		credentialSessionsMutex: new(sync.Mutex),
-	}
-}
+func newOAuth2TokenEndpoint() *oAuth2TokenEndpoint { _ = "STUB: not implemented"; return nil }
 
 // Empties a stored credentials session.
 func (e oAuth2TokenEndpoint) deleteCredentialsSession(authorizationGrantor OAuth2AuthorizationGrantor) {
-	if authorizationGrantor == nil {
-		return
-	}
-
-	e.credentialSessionsMutex.Lock()
-	e.credentialSessions[authorizationGrantor.Hash()] = newOAuth2Sessions(authorizationGrantor)
-	e.credentialSessionsMutex.Unlock()
+	_ = "STUB: not implemented"
+	return
 }
 
 // Returns a stored session, or creates a new session, for the given scopes.
 func (e oAuth2TokenEndpoint) getSessionContainingScopes(ctx context.Context, httpClient HTTPClient, authorizationGrantor OAuth2AuthorizationGrantor, scopes []string) (*oAuth2Session, error) {
-	if authorizationGrantor == nil {
-		return nil, errors.New("missing authorization grantor")
-	}
-
-	e.credentialSessionsMutex.Lock()
-
-	sessions, ok := e.credentialSessions[authorizationGrantor.Hash()]
-
-	if !ok {
-		sessions = newOAuth2Sessions(authorizationGrantor)
-		e.credentialSessions[authorizationGrantor.Hash()] = sessions
-	}
-
-	e.credentialSessionsMutex.Unlock()
-
-	return sessions.getSessionContainingScopes(ctx, httpClient, scopes)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Describes storage for OAuth2Session.
@@ -221,50 +118,16 @@ type OAuth2SessionStore struct {
 }
 
 // Creates an initialized OAuth2 session store.
-func NewOAuth2SessionStore() *OAuth2SessionStore {
-	return &OAuth2SessionStore{
-		tokenEndpoints:      make(map[string]*oAuth2TokenEndpoint),
-		tokenEndpointsMutex: new(sync.Mutex),
-	}
-}
+func NewOAuth2SessionStore() *OAuth2SessionStore { _ = "STUB: not implemented"; return nil }
 
 // Deletes a stored credentials session.
 func (s OAuth2SessionStore) DeleteCredentialsSession(authorizationGrantor OAuth2AuthorizationGrantor) {
-	if authorizationGrantor == nil {
-		return
-	}
-
-	endpoint, ok := s.tokenEndpoints[authorizationGrantor.TokenEndpoint()]
-
-	if !ok {
-		return
-	}
-
-	endpoint.deleteCredentialsSession(authorizationGrantor)
+	_ = "STUB: not implemented"
+	return
 }
 
 // Returns a stored session, or creates a new session, for the given scopes.
 func (s OAuth2SessionStore) GetSession(ctx context.Context, httpClient HTTPClient, authorizationGrantor OAuth2AuthorizationGrantor, scopes []string) (*oAuth2Session, error) {
-	if httpClient == nil {
-		return nil, errors.New("missing HTTP client")
-	}
-
-	if authorizationGrantor == nil {
-		return nil, errors.New("missing authorization grantor")
-	}
-
-	tokenEndpoint := authorizationGrantor.TokenEndpoint()
-
-	s.tokenEndpointsMutex.Lock()
-
-	endpoint, ok := s.tokenEndpoints[tokenEndpoint]
-
-	if !ok {
-		endpoint = newOAuth2TokenEndpoint()
-		s.tokenEndpoints[tokenEndpoint] = endpoint
-	}
-
-	s.tokenEndpointsMutex.Unlock()
-
-	return endpoint.getSessionContainingScopes(ctx, httpClient, authorizationGrantor, scopes)
+	_ = "STUB: not implemented"
+	return nil, nil
 }

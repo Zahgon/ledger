@@ -12,18 +12,11 @@ type UpdateMappingRequest struct {
 	Mapping *components.Mapping `request:"mediaType=application/json"`
 }
 
-func (u *UpdateMappingRequest) GetLedger() string {
-	if u == nil {
-		return ""
-	}
-	return u.Ledger
-}
+func (u *UpdateMappingRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 func (u *UpdateMappingRequest) GetMapping() *components.Mapping {
-	if u == nil {
-		return nil
-	}
-	return u.Mapping
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type UpdateMappingResponse struct {
@@ -33,15 +26,11 @@ type UpdateMappingResponse struct {
 }
 
 func (u *UpdateMappingResponse) GetHTTPMeta() components.HTTPMetadata {
-	if u == nil {
-		return components.HTTPMetadata{}
-	}
-	return u.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (u *UpdateMappingResponse) GetMappingResponse() *components.MappingResponse {
-	if u == nil {
-		return nil
-	}
-	return u.MappingResponse
+	_ = "STUB: not implemented"
+	return nil
 }

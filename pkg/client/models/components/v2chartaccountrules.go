@@ -2,21 +2,16 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2ChartAccountRules struct {
 }
 
 func (v V2ChartAccountRules) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2ChartAccountRules) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 

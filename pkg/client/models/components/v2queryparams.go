@@ -3,10 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"errors"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -17,20 +13,13 @@ const (
 )
 
 func (e V2QueryParams4Resource) ToPointer() *V2QueryParams4Resource {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2QueryParams4Resource) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "volumes":
-		*e = V2QueryParams4Resource(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2QueryParams4Resource: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type QueryTemplateVolumeParams struct {
@@ -55,71 +44,33 @@ type QueryTemplateVolumeParams struct {
 }
 
 func (q QueryTemplateVolumeParams) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(q, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (q *QueryTemplateVolumeParams) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (q *QueryTemplateVolumeParams) GetResource() *V2QueryParams4Resource {
-	if q == nil {
-		return nil
-	}
-	return q.Resource
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (q *QueryTemplateVolumeParams) GetInsertionDate() *bool {
-	if q == nil {
-		return nil
-	}
-	return q.InsertionDate
-}
+func (q *QueryTemplateVolumeParams) GetInsertionDate() *bool { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateVolumeParams) GetGroupBy() *int64 {
-	if q == nil {
-		return nil
-	}
-	return q.GroupBy
-}
+func (q *QueryTemplateVolumeParams) GetGroupBy() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateVolumeParams) GetPageSize() *int64 {
-	if q == nil {
-		return nil
-	}
-	return q.PageSize
-}
+func (q *QueryTemplateVolumeParams) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateVolumeParams) GetCursor() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Cursor
-}
+func (q *QueryTemplateVolumeParams) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateVolumeParams) GetExpand() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Expand
-}
+func (q *QueryTemplateVolumeParams) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateVolumeParams) GetPit() *time.Time {
-	if q == nil {
-		return nil
-	}
-	return q.Pit
-}
+func (q *QueryTemplateVolumeParams) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateVolumeParams) GetSort() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Sort
-}
+func (q *QueryTemplateVolumeParams) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 type V2QueryParams3Resource string
 
@@ -128,20 +79,13 @@ const (
 )
 
 func (e V2QueryParams3Resource) ToPointer() *V2QueryParams3Resource {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2QueryParams3Resource) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "logs":
-		*e = V2QueryParams3Resource(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2QueryParams3Resource: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type QueryTemplateLogParams struct {
@@ -164,57 +108,29 @@ type QueryTemplateLogParams struct {
 }
 
 func (q QueryTemplateLogParams) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(q, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (q *QueryTemplateLogParams) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (q *QueryTemplateLogParams) GetResource() *V2QueryParams3Resource {
-	if q == nil {
-		return nil
-	}
-	return q.Resource
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (q *QueryTemplateLogParams) GetPageSize() *int64 {
-	if q == nil {
-		return nil
-	}
-	return q.PageSize
-}
+func (q *QueryTemplateLogParams) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateLogParams) GetCursor() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Cursor
-}
+func (q *QueryTemplateLogParams) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateLogParams) GetExpand() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Expand
-}
+func (q *QueryTemplateLogParams) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateLogParams) GetPit() *time.Time {
-	if q == nil {
-		return nil
-	}
-	return q.Pit
-}
+func (q *QueryTemplateLogParams) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateLogParams) GetSort() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Sort
-}
+func (q *QueryTemplateLogParams) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 type V2QueryParamsResource string
 
@@ -223,20 +139,13 @@ const (
 )
 
 func (e V2QueryParamsResource) ToPointer() *V2QueryParamsResource {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2QueryParamsResource) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "transactions":
-		*e = V2QueryParamsResource(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2QueryParamsResource: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type QueryTemplateTransactionParams struct {
@@ -259,57 +168,32 @@ type QueryTemplateTransactionParams struct {
 }
 
 func (q QueryTemplateTransactionParams) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(q, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (q *QueryTemplateTransactionParams) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (q *QueryTemplateTransactionParams) GetResource() *V2QueryParamsResource {
-	if q == nil {
-		return nil
-	}
-	return q.Resource
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (q *QueryTemplateTransactionParams) GetPageSize() *int64 {
-	if q == nil {
-		return nil
-	}
-	return q.PageSize
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (q *QueryTemplateTransactionParams) GetCursor() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Cursor
-}
+func (q *QueryTemplateTransactionParams) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateTransactionParams) GetExpand() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Expand
-}
+func (q *QueryTemplateTransactionParams) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateTransactionParams) GetPit() *time.Time {
-	if q == nil {
-		return nil
-	}
-	return q.Pit
-}
+func (q *QueryTemplateTransactionParams) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateTransactionParams) GetSort() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Sort
-}
+func (q *QueryTemplateTransactionParams) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 type V2QueryParams1Resource string
 
@@ -318,20 +202,13 @@ const (
 )
 
 func (e V2QueryParams1Resource) ToPointer() *V2QueryParams1Resource {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2QueryParams1Resource) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "accounts":
-		*e = V2QueryParams1Resource(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2QueryParams1Resource: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type QueryTemplateAccountParams struct {
@@ -354,57 +231,29 @@ type QueryTemplateAccountParams struct {
 }
 
 func (q QueryTemplateAccountParams) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(q, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (q *QueryTemplateAccountParams) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (q *QueryTemplateAccountParams) GetResource() *V2QueryParams1Resource {
-	if q == nil {
-		return nil
-	}
-	return q.Resource
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (q *QueryTemplateAccountParams) GetPageSize() *int64 {
-	if q == nil {
-		return nil
-	}
-	return q.PageSize
-}
+func (q *QueryTemplateAccountParams) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateAccountParams) GetCursor() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Cursor
-}
+func (q *QueryTemplateAccountParams) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateAccountParams) GetExpand() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Expand
-}
+func (q *QueryTemplateAccountParams) GetExpand() *string { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateAccountParams) GetPit() *time.Time {
-	if q == nil {
-		return nil
-	}
-	return q.Pit
-}
+func (q *QueryTemplateAccountParams) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (q *QueryTemplateAccountParams) GetSort() *string {
-	if q == nil {
-		return nil
-	}
-	return q.Sort
-}
+func (q *QueryTemplateAccountParams) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 type V2QueryParamsType string
 
@@ -425,90 +274,25 @@ type V2QueryParams struct {
 }
 
 func CreateV2QueryParamsQueryTemplateAccountParams(queryTemplateAccountParams QueryTemplateAccountParams) V2QueryParams {
-	typ := V2QueryParamsTypeQueryTemplateAccountParams
-
-	return V2QueryParams{
-		QueryTemplateAccountParams: &queryTemplateAccountParams,
-		Type:                       typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2QueryParams)
 }
 
 func CreateV2QueryParamsQueryTemplateTransactionParams(queryTemplateTransactionParams QueryTemplateTransactionParams) V2QueryParams {
-	typ := V2QueryParamsTypeQueryTemplateTransactionParams
-
-	return V2QueryParams{
-		QueryTemplateTransactionParams: &queryTemplateTransactionParams,
-		Type:                           typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2QueryParams)
 }
 
 func CreateV2QueryParamsQueryTemplateLogParams(queryTemplateLogParams QueryTemplateLogParams) V2QueryParams {
-	typ := V2QueryParamsTypeQueryTemplateLogParams
-
-	return V2QueryParams{
-		QueryTemplateLogParams: &queryTemplateLogParams,
-		Type:                   typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2QueryParams)
 }
 
 func CreateV2QueryParamsQueryTemplateVolumeParams(queryTemplateVolumeParams QueryTemplateVolumeParams) V2QueryParams {
-	typ := V2QueryParamsTypeQueryTemplateVolumeParams
-
-	return V2QueryParams{
-		QueryTemplateVolumeParams: &queryTemplateVolumeParams,
-		Type:                      typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2QueryParams)
 }
 
-func (u *V2QueryParams) UnmarshalJSON(data []byte) error {
+func (u *V2QueryParams) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-	var queryTemplateAccountParams QueryTemplateAccountParams = QueryTemplateAccountParams{}
-	if err := utils.UnmarshalJSON(data, &queryTemplateAccountParams, "", true, nil); err == nil {
-		u.QueryTemplateAccountParams = &queryTemplateAccountParams
-		u.Type = V2QueryParamsTypeQueryTemplateAccountParams
-		return nil
-	}
-
-	var queryTemplateTransactionParams QueryTemplateTransactionParams = QueryTemplateTransactionParams{}
-	if err := utils.UnmarshalJSON(data, &queryTemplateTransactionParams, "", true, nil); err == nil {
-		u.QueryTemplateTransactionParams = &queryTemplateTransactionParams
-		u.Type = V2QueryParamsTypeQueryTemplateTransactionParams
-		return nil
-	}
-
-	var queryTemplateLogParams QueryTemplateLogParams = QueryTemplateLogParams{}
-	if err := utils.UnmarshalJSON(data, &queryTemplateLogParams, "", true, nil); err == nil {
-		u.QueryTemplateLogParams = &queryTemplateLogParams
-		u.Type = V2QueryParamsTypeQueryTemplateLogParams
-		return nil
-	}
-
-	var queryTemplateVolumeParams QueryTemplateVolumeParams = QueryTemplateVolumeParams{}
-	if err := utils.UnmarshalJSON(data, &queryTemplateVolumeParams, "", true, nil); err == nil {
-		u.QueryTemplateVolumeParams = &queryTemplateVolumeParams
-		u.Type = V2QueryParamsTypeQueryTemplateVolumeParams
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for V2QueryParams", string(data))
-}
-
-func (u V2QueryParams) MarshalJSON() ([]byte, error) {
-	if u.QueryTemplateAccountParams != nil {
-		return utils.MarshalJSON(u.QueryTemplateAccountParams, "", true)
-	}
-
-	if u.QueryTemplateTransactionParams != nil {
-		return utils.MarshalJSON(u.QueryTemplateTransactionParams, "", true)
-	}
-
-	if u.QueryTemplateLogParams != nil {
-		return utils.MarshalJSON(u.QueryTemplateLogParams, "", true)
-	}
-
-	if u.QueryTemplateVolumeParams != nil {
-		return utils.MarshalJSON(u.QueryTemplateVolumeParams, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type V2QueryParams: all fields are null")
-}
+func (u V2QueryParams) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }

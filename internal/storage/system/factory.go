@@ -13,11 +13,13 @@ type DefaultStoreFactory struct {
 }
 
 func (s DefaultStoreFactory) Create(db bun.IDB) Store {
-	return New(db, s.options...)
+	_ = "STUB: not implemented"
+	return *new(Store)
 }
 
 var _ StoreFactory = DefaultStoreFactory{}
 
 func NewStoreFactory(opts ...Option) DefaultStoreFactory {
-	return DefaultStoreFactory{options: opts}
+	_ = "STUB: not implemented"
+	return *new(DefaultStoreFactory)
 }

@@ -7,12 +7,7 @@ type V2SchemaResponse struct {
 	Data V2Schema `json:"data"`
 }
 
-func (v *V2SchemaResponse) GetData() V2Schema {
-	if v == nil {
-		return V2Schema{}
-	}
-	return v.Data
-}
+func (v *V2SchemaResponse) GetData() V2Schema { _ = "STUB: not implemented"; return *new(V2Schema) }
 
 // #region class-body-v2schemaresponse
 // #endregion class-body-v2schemaresponse

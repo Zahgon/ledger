@@ -15,26 +15,11 @@ type CountAccountsRequest struct {
 	Metadata map[string]any `queryParam:"style=deepObject,explode=true,name=metadata"`
 }
 
-func (c *CountAccountsRequest) GetLedger() string {
-	if c == nil {
-		return ""
-	}
-	return c.Ledger
-}
+func (c *CountAccountsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (c *CountAccountsRequest) GetAddress() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Address
-}
+func (c *CountAccountsRequest) GetAddress() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *CountAccountsRequest) GetMetadata() map[string]any {
-	if c == nil {
-		return nil
-	}
-	return c.Metadata
-}
+func (c *CountAccountsRequest) GetMetadata() map[string]any { _ = "STUB: not implemented"; return nil }
 
 type CountAccountsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -42,15 +27,11 @@ type CountAccountsResponse struct {
 }
 
 func (c *CountAccountsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if c == nil {
-		return components.HTTPMetadata{}
-	}
-	return c.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (c *CountAccountsResponse) GetHeaders() map[string][]string {
-	if c == nil {
-		return map[string][]string{}
-	}
-	return c.Headers
+	_ = "STUB: not implemented"
+	return nil
 }

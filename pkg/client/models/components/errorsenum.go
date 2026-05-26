@@ -2,11 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type ErrorsEnum string
 
 const (
@@ -21,35 +16,6 @@ const (
 	ErrorsEnumTimeout           ErrorsEnum = "TIMEOUT"
 )
 
-func (e ErrorsEnum) ToPointer() *ErrorsEnum {
-	return &e
-}
-func (e *ErrorsEnum) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "INTERNAL":
-		fallthrough
-	case "INSUFFICIENT_FUND":
-		fallthrough
-	case "VALIDATION":
-		fallthrough
-	case "CONFLICT":
-		fallthrough
-	case "NO_SCRIPT":
-		fallthrough
-	case "COMPILATION_FAILED":
-		fallthrough
-	case "METADATA_OVERRIDE":
-		fallthrough
-	case "NOT_FOUND":
-		fallthrough
-	case "TIMEOUT":
-		*e = ErrorsEnum(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ErrorsEnum: %v", v)
-	}
-}
+func (e ErrorsEnum) ToPointer() *ErrorsEnum { _ = "STUB: not implemented"; return nil }
+
+func (e *ErrorsEnum) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }

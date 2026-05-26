@@ -2,10 +2,6 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2BulkElementDeleteMetadataData struct {
 	TargetID   V2TargetID   `json:"targetId"`
 	TargetType V2TargetType `json:"targetType"`
@@ -13,36 +9,26 @@ type V2BulkElementDeleteMetadataData struct {
 }
 
 func (v V2BulkElementDeleteMetadataData) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementDeleteMetadataData) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"targetId", "targetType", "key"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2BulkElementDeleteMetadataData) GetTargetID() V2TargetID {
-	if v == nil {
-		return V2TargetID{}
-	}
-	return v.TargetID
+	_ = "STUB: not implemented"
+	return *new(V2TargetID)
 }
 
 func (v *V2BulkElementDeleteMetadataData) GetTargetType() V2TargetType {
-	if v == nil {
-		return V2TargetType("")
-	}
-	return v.TargetType
+	_ = "STUB: not implemented"
+	return *new(V2TargetType)
 }
 
-func (v *V2BulkElementDeleteMetadataData) GetKey() string {
-	if v == nil {
-		return ""
-	}
-	return v.Key
-}
+func (v *V2BulkElementDeleteMetadataData) GetKey() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2bulkelementdeletemetadatadata
 // #endregion class-body-v2bulkelementdeletemetadatadata
@@ -54,35 +40,22 @@ type V2BulkElementDeleteMetadata struct {
 }
 
 func (v V2BulkElementDeleteMetadata) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementDeleteMetadata) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"action"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2BulkElementDeleteMetadata) GetAction() string {
-	if v == nil {
-		return ""
-	}
-	return v.Action
-}
+func (v *V2BulkElementDeleteMetadata) GetAction() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2BulkElementDeleteMetadata) GetIk() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Ik
-}
+func (v *V2BulkElementDeleteMetadata) GetIk() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2BulkElementDeleteMetadata) GetData() *V2BulkElementDeleteMetadataData {
-	if v == nil {
-		return nil
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2bulkelementdeletemetadata

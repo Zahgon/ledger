@@ -3,9 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -18,24 +15,13 @@ const (
 )
 
 func (e V2MigrationInfoState) ToPointer() *V2MigrationInfoState {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2MigrationInfoState) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "TO DO":
-		fallthrough
-	case "DONE":
-		fallthrough
-	case "PROGRESS":
-		*e = V2MigrationInfoState(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2MigrationInfoState: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type V2MigrationInfo struct {
@@ -45,44 +31,17 @@ type V2MigrationInfo struct {
 	State   *V2MigrationInfoState `json:"state,omitempty"`
 }
 
-func (v V2MigrationInfo) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2MigrationInfo) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2MigrationInfo) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2MigrationInfo) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2MigrationInfo) GetVersion() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Version
-}
+func (v *V2MigrationInfo) GetVersion() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2MigrationInfo) GetName() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Name
-}
+func (v *V2MigrationInfo) GetName() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2MigrationInfo) GetDate() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Date
-}
+func (v *V2MigrationInfo) GetDate() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (v *V2MigrationInfo) GetState() *V2MigrationInfoState {
-	if v == nil {
-		return nil
-	}
-	return v.State
-}
+func (v *V2MigrationInfo) GetState() *V2MigrationInfoState { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2migrationinfo
 // #endregion class-body-v2migrationinfo

@@ -10,39 +10,17 @@ type BalancesCursorResponseCursor struct {
 	Data     []map[string]map[string]int64 `json:"data"`
 }
 
-func (b *BalancesCursorResponseCursor) GetPageSize() int64 {
-	if b == nil {
-		return 0
-	}
-	return b.PageSize
-}
+func (b *BalancesCursorResponseCursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (b *BalancesCursorResponseCursor) GetHasMore() bool {
-	if b == nil {
-		return false
-	}
-	return b.HasMore
-}
+func (b *BalancesCursorResponseCursor) GetHasMore() bool { _ = "STUB: not implemented"; return false }
 
-func (b *BalancesCursorResponseCursor) GetPrevious() *string {
-	if b == nil {
-		return nil
-	}
-	return b.Previous
-}
+func (b *BalancesCursorResponseCursor) GetPrevious() *string { _ = "STUB: not implemented"; return nil }
 
-func (b *BalancesCursorResponseCursor) GetNext() *string {
-	if b == nil {
-		return nil
-	}
-	return b.Next
-}
+func (b *BalancesCursorResponseCursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
 func (b *BalancesCursorResponseCursor) GetData() []map[string]map[string]int64 {
-	if b == nil {
-		return []map[string]map[string]int64{}
-	}
-	return b.Data
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type BalancesCursorResponse struct {
@@ -50,8 +28,6 @@ type BalancesCursorResponse struct {
 }
 
 func (b *BalancesCursorResponse) GetCursor() BalancesCursorResponseCursor {
-	if b == nil {
-		return BalancesCursorResponseCursor{}
-	}
-	return b.Cursor
+	_ = "STUB: not implemented"
+	return *new(BalancesCursorResponseCursor)
 }

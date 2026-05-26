@@ -7,7 +7,6 @@ import (
 
 	"github.com/uptrace/bun"
 
-	"github.com/formancehq/go-libs/v5/pkg/query"
 	"github.com/formancehq/go-libs/v5/pkg/storage/bun/paginate"
 	"github.com/formancehq/go-libs/v5/pkg/storage/migrations"
 	"github.com/formancehq/go-libs/v5/pkg/types/metadata"
@@ -71,35 +70,26 @@ type vmStoreAdapter struct {
 }
 
 func (v *vmStoreAdapter) GetBalances(ctx context.Context, query vm.BalanceQuery) (vm.Balances, error) {
-	return v.Store.GetBalances(ctx, query)
+	_ = "STUB: not implemented"
+	return *new(vm.Balances), nil
 }
 
 func (v *vmStoreAdapter) GetAccount(ctx context.Context, address string) (*ledger.Account, error) {
-	account, err := v.Store.Accounts().GetOne(ctx, common.ResourceQuery[any]{
-		Builder: query.Match("address", address),
-	})
-	if err != nil {
-		return nil, err
-	}
-	return account, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var _ vm.Store = (*vmStoreAdapter)(nil)
 
-func newVmStoreAdapter(tx Store) *vmStoreAdapter {
-	return &vmStoreAdapter{
-		Store: tx,
-	}
-}
+func newVmStoreAdapter(tx Store) *vmStoreAdapter { _ = "STUB: not implemented"; return nil }
 
 // numscript rewrite implementation
 
 var _ numscript.Store = (*numscriptRewriteAdapter)(nil)
 
 func newNumscriptRewriteAdapter(store Store) *numscriptRewriteAdapter {
-	return &numscriptRewriteAdapter{
-		Store: store,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type numscriptRewriteAdapter struct {
@@ -107,27 +97,13 @@ type numscriptRewriteAdapter struct {
 }
 
 func (s *numscriptRewriteAdapter) GetBalances(ctx context.Context, q numscript.BalanceQuery) (numscript.Balances, error) {
-	vmBalances, err := s.Store.GetBalances(ctx, q)
-	if err != nil {
-		return nil, err
-	}
-
-	return vmBalances, nil
+	_ = "STUB: not implemented"
+	return *new(numscript.Balances), nil
 }
 
 func (s *numscriptRewriteAdapter) GetAccountsMetadata(ctx context.Context, q numscript.MetadataQuery) (numscript.AccountsMetadata, error) {
-	m := numscript.AccountsMetadata{}
-
-	// we ignore the needed metadata values and just return all of them
-	for address := range q {
-		v, err := s.Store.Accounts().GetOne(ctx, common.ResourceQuery[any]{
-			Builder: query.Match("address", address),
-		})
-		if err != nil {
-			return nil, err
-		}
-		m[v.Address] = v.Metadata
-	}
-
-	return m, nil
+	_ = "STUB: not implemented"
+	return *new(numscript.AccountsMetadata), nil
 }
+
+// we ignore the needed metadata values and just return all of them

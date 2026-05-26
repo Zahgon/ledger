@@ -12,7 +12,6 @@ package drivers
 import (
 	context "context"
 	json "encoding/json"
-	reflect "reflect"
 
 	gomock "go.uber.org/mock/gomock"
 )
@@ -30,29 +29,23 @@ type MockFactoryMockRecorder struct {
 }
 
 // NewMockFactory creates a new mock instance.
-func NewMockFactory(ctrl *gomock.Controller) *MockFactory {
-	mock := &MockFactory{ctrl: ctrl}
-	mock.recorder = &MockFactoryMockRecorder{mock}
-	return mock
-}
+func NewMockFactory(ctrl *gomock.Controller) *MockFactory { _ = "STUB: not implemented"; return nil }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockFactory) EXPECT() *MockFactoryMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// Create mocks base method.
+	return nil
 }
 
-// Create mocks base method.
 func (m *MockFactory) Create(ctx context.Context, id string) (Driver, json.RawMessage, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "Create", ctx, id)
-	ret0, _ := ret[0].(Driver)
-	ret1, _ := ret[1].(json.RawMessage)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return *new(Driver), *new(json.RawMessage), nil
 }
 
 // Create indicates an expected call of Create.
 func (mr *MockFactoryMockRecorder) Create(ctx, id any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Create", reflect.TypeOf((*MockFactory)(nil).Create), ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }

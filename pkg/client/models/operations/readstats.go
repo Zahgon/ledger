@@ -11,12 +11,7 @@ type ReadStatsRequest struct {
 	Ledger string `pathParam:"style=simple,explode=false,name=ledger"`
 }
 
-func (r *ReadStatsRequest) GetLedger() string {
-	if r == nil {
-		return ""
-	}
-	return r.Ledger
-}
+func (r *ReadStatsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 type ReadStatsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -25,15 +20,11 @@ type ReadStatsResponse struct {
 }
 
 func (r *ReadStatsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if r == nil {
-		return components.HTTPMetadata{}
-	}
-	return r.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (r *ReadStatsResponse) GetStatsResponse() *components.StatsResponse {
-	if r == nil {
-		return nil
-	}
-	return r.StatsResponse
+	_ = "STUB: not implemented"
+	return nil
 }

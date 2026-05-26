@@ -2,11 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 // Runtime - The numscript runtime used to execute the script. Uses "machine" by default, unless the "--experimental-numscript-interpreter" feature flag is passed.
 type Runtime string
 
@@ -15,21 +10,6 @@ const (
 	RuntimeMachine                 Runtime = "machine"
 )
 
-func (e Runtime) ToPointer() *Runtime {
-	return &e
-}
-func (e *Runtime) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "experimental-interpreter":
-		fallthrough
-	case "machine":
-		*e = Runtime(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Runtime: %v", v)
-	}
-}
+func (e Runtime) ToPointer() *Runtime { _ = "STUB: not implemented"; return nil }
+
+func (e *Runtime) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }

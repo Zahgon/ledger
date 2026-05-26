@@ -1,21 +1,8 @@
 package machine
 
-import (
-	"fmt"
-
-	"github.com/formancehq/ledger/pkg/accounts"
-)
-
 type AccountAddress string
 
-func (AccountAddress) GetType() Type { return TypeAccount }
-func (a AccountAddress) String() string {
-	return fmt.Sprintf("@%v", string(a))
-}
+func (AccountAddress) GetType() Type    { _ = "STUB: not implemented"; return *new(Type) }
+func (a AccountAddress) String() string { _ = "STUB: not implemented"; return "" }
 
-func ValidateAccountAddress(acc AccountAddress) error {
-	if !accounts.Regexp.MatchString(string(acc)) {
-		return fmt.Errorf("accounts should respect pattern %s", accounts.Pattern)
-	}
-	return nil
-}
+func ValidateAccountAddress(acc AccountAddress) error { _ = "STUB: not implemented"; return nil }

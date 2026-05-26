@@ -3,7 +3,6 @@
 package sdkerrors
 
 import (
-	"encoding/json"
 	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
@@ -15,7 +14,4 @@ type ErrorResponse struct {
 
 var _ error = &ErrorResponse{}
 
-func (e *ErrorResponse) Error() string {
-	data, _ := json.Marshal(e)
-	return string(data)
-}
+func (e *ErrorResponse) Error() string { _ = "STUB: not implemented"; return "" }

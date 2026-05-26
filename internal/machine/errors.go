@@ -2,7 +2,6 @@ package machine
 
 import (
 	"errors"
-	"fmt"
 )
 
 var (
@@ -16,124 +15,79 @@ type ErrInvalidScript struct {
 	msg string
 }
 
-func (e *ErrInvalidScript) Error() string {
-	return e.msg
-}
+func (e *ErrInvalidScript) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrInvalidScript) Is(err error) bool {
-	_, ok := err.(*ErrInvalidScript)
-	return ok
-}
+func (e *ErrInvalidScript) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func NewErrInvalidScript(f string, args ...any) *ErrInvalidScript {
-	return &ErrInvalidScript{
-		msg: fmt.Sprintf(f, args...),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ErrInsufficientFund struct {
 	msg string
 }
 
-func (e *ErrInsufficientFund) Error() string {
-	return e.msg
-}
+func (e *ErrInsufficientFund) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrInsufficientFund) Is(err error) bool {
-	_, ok := err.(*ErrInsufficientFund)
-	return ok
-}
+func (e *ErrInsufficientFund) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func NewErrInsufficientFund(f string, args ...any) *ErrInsufficientFund {
-	return &ErrInsufficientFund{
-		msg: fmt.Sprintf(f, args...),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func IsInsufficientFundError(err error) bool {
-	return errors.Is(err, &ErrInsufficientFund{})
-}
+func IsInsufficientFundError(err error) bool { _ = "STUB: not implemented"; return false }
 
 type ErrNegativeAmount struct {
 	msg string
 }
 
-func (e *ErrNegativeAmount) Error() string {
-	return e.msg
-}
+func (e *ErrNegativeAmount) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrNegativeAmount) Is(err error) bool {
-	_, ok := err.(*ErrNegativeAmount)
-	return ok
-}
+func (e *ErrNegativeAmount) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func NewErrNegativeAmount(f string, args ...any) *ErrNegativeAmount {
-	return &ErrNegativeAmount{
-		msg: fmt.Sprintf(f, args...),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ErrMissingMetadata struct {
 	msg string
 }
 
-func (e *ErrMissingMetadata) Error() string {
-	return e.msg
-}
+func (e *ErrMissingMetadata) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrMissingMetadata) Is(err error) bool {
-	_, ok := err.(*ErrMissingMetadata)
-	return ok
-}
+func (e *ErrMissingMetadata) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func NewErrMissingMetadata(f string, args ...any) *ErrMissingMetadata {
-	return &ErrMissingMetadata{
-		msg: fmt.Sprintf(f, args...),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ErrInvalidVars struct {
 	msg string
 }
 
-func (e *ErrInvalidVars) Error() string {
-	return e.msg
-}
+func (e *ErrInvalidVars) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrInvalidVars) Is(err error) bool {
-	_, ok := err.(*ErrInvalidVars)
-	return ok
-}
+func (e *ErrInvalidVars) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func NewErrInvalidVars(f string, args ...any) *ErrInvalidVars {
-	return &ErrInvalidVars{
-		msg: fmt.Sprintf(f, args...),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ErrMetadataOverride struct {
 	key string
 }
 
-func (e *ErrMetadataOverride) Key() string {
-	return e.key
-}
+func (e *ErrMetadataOverride) Key() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrMetadataOverride) Error() string {
-	return fmt.Sprintf("cannot override metadata '%s'", e.key)
-}
+func (e *ErrMetadataOverride) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrMetadataOverride) Is(err error) bool {
-	_, ok := err.(*ErrMetadataOverride)
-	return ok
-}
+func (e *ErrMetadataOverride) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
-func NewErrMetadataOverride(key string) *ErrMetadataOverride {
-	return &ErrMetadataOverride{
-		key: key,
-	}
-}
+func NewErrMetadataOverride(key string) *ErrMetadataOverride { _ = "STUB: not implemented"; return nil }
 
-func IsMetadataOverride(err error) bool {
-	return errors.Is(err, &ErrMetadataOverride{})
-}
+func IsMetadataOverride(err error) bool { _ = "STUB: not implemented"; return false }

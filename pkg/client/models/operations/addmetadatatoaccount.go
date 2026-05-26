@@ -19,25 +19,13 @@ type AddMetadataToAccountRequest struct {
 	RequestBody map[string]any `request:"mediaType=application/json"`
 }
 
-func (a *AddMetadataToAccountRequest) GetLedger() string {
-	if a == nil {
-		return ""
-	}
-	return a.Ledger
-}
+func (a *AddMetadataToAccountRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (a *AddMetadataToAccountRequest) GetAddress() string {
-	if a == nil {
-		return ""
-	}
-	return a.Address
-}
+func (a *AddMetadataToAccountRequest) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
 func (a *AddMetadataToAccountRequest) GetRequestBody() map[string]any {
-	if a == nil {
-		return nil
-	}
-	return a.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type AddMetadataToAccountResponse struct {
@@ -46,15 +34,11 @@ type AddMetadataToAccountResponse struct {
 }
 
 func (a *AddMetadataToAccountResponse) GetHTTPMeta() components.HTTPMetadata {
-	if a == nil {
-		return components.HTTPMetadata{}
-	}
-	return a.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (a *AddMetadataToAccountResponse) GetHeaders() map[string][]string {
-	if a == nil {
-		return map[string][]string{}
-	}
-	return a.Headers
+	_ = "STUB: not implemented"
+	return nil
 }

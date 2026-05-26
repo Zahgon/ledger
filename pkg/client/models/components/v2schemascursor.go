@@ -10,40 +10,15 @@ type V2SchemasCursor struct {
 	PageSize int64      `json:"pageSize"`
 }
 
-func (v *V2SchemasCursor) GetData() []V2Schema {
-	if v == nil {
-		return []V2Schema{}
-	}
-	return v.Data
-}
+func (v *V2SchemasCursor) GetData() []V2Schema { _ = "STUB: not implemented"; return nil }
 
-func (v *V2SchemasCursor) GetHasMore() bool {
-	if v == nil {
-		return false
-	}
-	return v.HasMore
-}
+func (v *V2SchemasCursor) GetHasMore() bool { _ = "STUB: not implemented"; return false }
 
-func (v *V2SchemasCursor) GetPrevious() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Previous
-}
+func (v *V2SchemasCursor) GetPrevious() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2SchemasCursor) GetNext() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Next
-}
+func (v *V2SchemasCursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2SchemasCursor) GetPageSize() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.PageSize
-}
+func (v *V2SchemasCursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
 // #region class-body-v2schemascursor
 // #endregion class-body-v2schemascursor

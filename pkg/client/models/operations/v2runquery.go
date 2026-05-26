@@ -3,12 +3,9 @@
 package operations
 
 import (
-	"encoding/json"
-	"errors"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 // V2RunQueryQueryParamOrder - Deprecated: Use sort param
@@ -19,20 +16,13 @@ const (
 )
 
 func (e V2RunQueryQueryParamOrder) ToPointer() *V2RunQueryQueryParamOrder {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2RunQueryQueryParamOrder) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "effective":
-		*e = V2RunQueryQueryParamOrder(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2RunQueryQueryParamOrder: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type V2RunQueryRequestBody struct {
@@ -41,26 +31,14 @@ type V2RunQueryRequestBody struct {
 	Vars   map[string]string         `json:"vars,omitempty"`
 }
 
-func (v *V2RunQueryRequestBody) GetCursor() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Cursor
-}
+func (v *V2RunQueryRequestBody) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2RunQueryRequestBody) GetParams() *components.V2QueryParams {
-	if v == nil {
-		return nil
-	}
-	return v.Params
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2RunQueryRequestBody) GetVars() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Vars
-}
+func (v *V2RunQueryRequestBody) GetVars() map[string]string { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2runqueryrequestbody
 // #endregion class-body-v2runqueryrequestbody
@@ -96,91 +74,38 @@ type V2RunQueryRequest struct {
 }
 
 func (v V2RunQueryRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (v *V2RunQueryRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+func (v *V2RunQueryRequest) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (v *V2RunQueryRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
+
+func (v *V2RunQueryRequest) GetSchemaVersion() string { _ = "STUB: not implemented"; return "" }
+
+func (v *V2RunQueryRequest) GetID() string { _ = "STUB: not implemented"; return "" }
+
+func (v *V2RunQueryRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
+
+func (v *V2RunQueryRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
+
+func (v *V2RunQueryRequest) GetExpand() *string { _ = "STUB: not implemented"; return nil }
+
+func (v *V2RunQueryRequest) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
+
+func (v *V2RunQueryRequest) GetOrder() *V2RunQueryQueryParamOrder {
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2RunQueryRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2RunQueryRequest) GetReverse() *bool { _ = "STUB: not implemented"; return nil }
 
-func (v *V2RunQueryRequest) GetSchemaVersion() string {
-	if v == nil {
-		return ""
-	}
-	return v.SchemaVersion
-}
-
-func (v *V2RunQueryRequest) GetID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ID
-}
-
-func (v *V2RunQueryRequest) GetPageSize() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.PageSize
-}
-
-func (v *V2RunQueryRequest) GetCursor() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Cursor
-}
-
-func (v *V2RunQueryRequest) GetExpand() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Expand
-}
-
-func (v *V2RunQueryRequest) GetPit() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Pit
-}
-
-func (v *V2RunQueryRequest) GetOrder() *V2RunQueryQueryParamOrder {
-	if v == nil {
-		return nil
-	}
-	return v.Order
-}
-
-func (v *V2RunQueryRequest) GetReverse() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Reverse
-}
-
-func (v *V2RunQueryRequest) GetSort() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Sort
-}
+func (v *V2RunQueryRequest) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2RunQueryRequest) GetRequestBody() V2RunQueryRequestBody {
-	if v == nil {
-		return V2RunQueryRequestBody{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return *new(V2RunQueryRequestBody)
 }
 
 // #region class-body-v2runqueryrequest
@@ -206,92 +131,33 @@ type V2RunQueryResponseBody struct {
 }
 
 func CreateV2RunQueryResponseBodyV2TransactionsCursorResponse(v2TransactionsCursorResponse components.V2TransactionsCursorResponse) V2RunQueryResponseBody {
-	typ := V2RunQueryResponseBodyTypeV2TransactionsCursorResponse
-
-	return V2RunQueryResponseBody{
-		V2TransactionsCursorResponse: &v2TransactionsCursorResponse,
-		Type:                         typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2RunQueryResponseBody)
 }
 
 func CreateV2RunQueryResponseBodyV2AccountsCursorResponse(v2AccountsCursorResponse components.V2AccountsCursorResponse) V2RunQueryResponseBody {
-	typ := V2RunQueryResponseBodyTypeV2AccountsCursorResponse
-
-	return V2RunQueryResponseBody{
-		V2AccountsCursorResponse: &v2AccountsCursorResponse,
-		Type:                     typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2RunQueryResponseBody)
 }
 
 func CreateV2RunQueryResponseBodyV2LogsCursorResponse(v2LogsCursorResponse components.V2LogsCursorResponse) V2RunQueryResponseBody {
-	typ := V2RunQueryResponseBodyTypeV2LogsCursorResponse
-
-	return V2RunQueryResponseBody{
-		V2LogsCursorResponse: &v2LogsCursorResponse,
-		Type:                 typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2RunQueryResponseBody)
 }
 
 func CreateV2RunQueryResponseBodyV2VolumesWithBalanceCursorResponse(v2VolumesWithBalanceCursorResponse components.V2VolumesWithBalanceCursorResponse) V2RunQueryResponseBody {
-	typ := V2RunQueryResponseBodyTypeV2VolumesWithBalanceCursorResponse
-
-	return V2RunQueryResponseBody{
-		V2VolumesWithBalanceCursorResponse: &v2VolumesWithBalanceCursorResponse,
-		Type:                               typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2RunQueryResponseBody)
 }
 
 func (u *V2RunQueryResponseBody) UnmarshalJSON(data []byte) error {
-
-	var v2TransactionsCursorResponse components.V2TransactionsCursorResponse = components.V2TransactionsCursorResponse{}
-	if err := utils.UnmarshalJSON(data, &v2TransactionsCursorResponse, "", true, nil); err == nil {
-		u.V2TransactionsCursorResponse = &v2TransactionsCursorResponse
-		u.Type = V2RunQueryResponseBodyTypeV2TransactionsCursorResponse
-		return nil
-	}
-
-	var v2AccountsCursorResponse components.V2AccountsCursorResponse = components.V2AccountsCursorResponse{}
-	if err := utils.UnmarshalJSON(data, &v2AccountsCursorResponse, "", true, nil); err == nil {
-		u.V2AccountsCursorResponse = &v2AccountsCursorResponse
-		u.Type = V2RunQueryResponseBodyTypeV2AccountsCursorResponse
-		return nil
-	}
-
-	var v2LogsCursorResponse components.V2LogsCursorResponse = components.V2LogsCursorResponse{}
-	if err := utils.UnmarshalJSON(data, &v2LogsCursorResponse, "", true, nil); err == nil {
-		u.V2LogsCursorResponse = &v2LogsCursorResponse
-		u.Type = V2RunQueryResponseBodyTypeV2LogsCursorResponse
-		return nil
-	}
-
-	var v2VolumesWithBalanceCursorResponse components.V2VolumesWithBalanceCursorResponse = components.V2VolumesWithBalanceCursorResponse{}
-	if err := utils.UnmarshalJSON(data, &v2VolumesWithBalanceCursorResponse, "", true, nil); err == nil {
-		u.V2VolumesWithBalanceCursorResponse = &v2VolumesWithBalanceCursorResponse
-		u.Type = V2RunQueryResponseBodyTypeV2VolumesWithBalanceCursorResponse
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for V2RunQueryResponseBody", string(data))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (u V2RunQueryResponseBody) MarshalJSON() ([]byte, error) {
-	if u.V2TransactionsCursorResponse != nil {
-		return utils.MarshalJSON(u.V2TransactionsCursorResponse, "", true)
-	}
-
-	if u.V2AccountsCursorResponse != nil {
-		return utils.MarshalJSON(u.V2AccountsCursorResponse, "", true)
-	}
-
-	if u.V2LogsCursorResponse != nil {
-		return utils.MarshalJSON(u.V2LogsCursorResponse, "", true)
-	}
-
-	if u.V2VolumesWithBalanceCursorResponse != nil {
-		return utils.MarshalJSON(u.V2VolumesWithBalanceCursorResponse, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type V2RunQueryResponseBody: all fields are null")
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type V2RunQueryResponse struct {
@@ -301,17 +167,13 @@ type V2RunQueryResponse struct {
 }
 
 func (v *V2RunQueryResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2RunQueryResponse) GetOneOf() *V2RunQueryResponseBody {
-	if v == nil {
-		return nil
-	}
-	return v.OneOf
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2runqueryresponse

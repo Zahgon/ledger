@@ -2,11 +2,7 @@ package system
 
 import (
 	"context"
-	"fmt"
-	"reflect"
-	"time"
 
-	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
 	noopmetrics "go.opentelemetry.io/otel/metric/noop"
 	"go.opentelemetry.io/otel/trace"
@@ -18,8 +14,6 @@ import (
 	ledgercontroller "github.com/formancehq/ledger/internal/controller/ledger"
 	"github.com/formancehq/ledger/internal/storage/common"
 	systemstore "github.com/formancehq/ledger/internal/storage/system"
-	"github.com/formancehq/ledger/internal/tracing"
-	"github.com/formancehq/ledger/pkg/features"
 )
 
 type ReplicationBackend interface {
@@ -77,179 +71,125 @@ type DefaultController struct {
 }
 
 func (ctrl *DefaultController) ListExporters(ctx context.Context) (*paginate.Cursor[ledger.Exporter], error) {
-	return ctrl.replicationBackend.ListExporters(ctx)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // CreateExporter can return following errors:
 // * ErrInvalidDriverConfiguration
 func (ctrl *DefaultController) CreateExporter(ctx context.Context, configuration ledger.ExporterConfiguration) (*ledger.Exporter, error) {
-	ret, err := ctrl.replicationBackend.CreateExporter(ctx, configuration)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create exporter: %w", err)
-	}
-	return ret, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // UpdateExporter can return following errors:
 // * ErrInvalidDriverConfiguration
 // * ErrExporterNotFound
 func (ctrl *DefaultController) UpdateExporter(ctx context.Context, id string, configuration ledger.ExporterConfiguration) error {
-	return ctrl.replicationBackend.UpdateExporter(ctx, id, configuration)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DeleteExporter can return following errors:
 // ErrExporterNotFound
 func (ctrl *DefaultController) DeleteExporter(ctx context.Context, id string) error {
-	return ctrl.replicationBackend.DeleteExporter(ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetExporter can return following errors:
 // ErrExporterNotFound
 func (ctrl *DefaultController) GetExporter(ctx context.Context, id string) (*ledger.Exporter, error) {
-	return ctrl.replicationBackend.GetExporter(ctx, id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (ctrl *DefaultController) ListPipelines(ctx context.Context) (*paginate.Cursor[ledger.Pipeline], error) {
-	return ctrl.replicationBackend.ListPipelines(ctx)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (ctrl *DefaultController) GetPipeline(ctx context.Context, id string) (*ledger.Pipeline, error) {
-	return ctrl.replicationBackend.GetPipeline(ctx, id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (ctrl *DefaultController) CreatePipeline(ctx context.Context, pipelineConfiguration ledger.PipelineConfiguration) (*ledger.Pipeline, error) {
-	return ctrl.replicationBackend.CreatePipeline(ctx, pipelineConfiguration)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (ctrl *DefaultController) DeletePipeline(ctx context.Context, id string) error {
-	return ctrl.replicationBackend.DeletePipeline(ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) StartPipeline(ctx context.Context, id string) error {
-	return ctrl.replicationBackend.StartPipeline(ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) ResetPipeline(ctx context.Context, id string) error {
-	return ctrl.replicationBackend.ResetPipeline(ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) StopPipeline(ctx context.Context, id string) error {
-	return ctrl.replicationBackend.StopPipeline(ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) GetLedgerController(ctx context.Context, name string) (ledgercontroller.Controller, error) {
-	return tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "GetLedgerController", func(ctx context.Context) (ledgercontroller.Controller, error) {
-		store, l, err := ctrl.driver.OpenLedger(ctx, name)
-		if err != nil {
-			return nil, err
-		}
-
-		instrumentationAttributes := []attribute.KeyValue{
-			attribute.String("ledger", name),
-		}
-
-		meter := ctrl.meterProvider.Meter("ledger", metric.WithInstrumentationAttributes(
-			instrumentationAttributes...,
-		))
-		tracer := ctrl.tracerProvider.Tracer("ledger", trace.WithInstrumentationAttributes(
-			instrumentationAttributes...,
-		))
-
-		var ledgerController ledgercontroller.Controller = ledgercontroller.NewDefaultController(
-			*l,
-			store,
-			ctrl.defaultParser,
-			ctrl.machineParser,
-			ctrl.interpreterParser,
-			ledgercontroller.WithSchemaEnforcementMode(ctrl.schemaEnforcementMode),
-			ledgercontroller.WithMeter(meter),
-		)
-
-		// Add too many client error handling
-		ledgerController = ledgercontroller.NewControllerWithTooManyClientHandling(
-			ledgerController,
-			tracer,
-			ledgercontroller.DelayCalculatorFn(func(i int) time.Duration {
-				if i < ctrl.databaseRetryConfiguration.MaxRetry {
-					return time.Duration(i+1) * ctrl.databaseRetryConfiguration.Delay
-				}
-
-				return 0
-			}),
-		)
-
-		// Add cache regarding database state
-		ledgerController = ledgercontroller.NewControllerWithCache(*l, ledgerController, ctrl.registry)
-
-		// Add traces
-		ledgerController = ledgercontroller.NewControllerWithTraces(ledgerController, tracer, meter)
-
-		// Add events listener
-		if ctrl.listener != nil {
-			ledgerController = ledgercontroller.NewControllerWithEvents(*l, ledgerController, ctrl.listener)
-		}
-
-		return newLedgerStateTracker(ledgerController, *l), nil
-	})
+	_ = "STUB: not implemented"
+	return *new(ledgercontroller.Controller), nil
 }
 
+// Add too many client error handling
+
+// Add cache regarding database state
+
+// Add traces
+
+// Add events listener
+
 func (ctrl *DefaultController) CreateLedger(ctx context.Context, name string, configuration ledger.Configuration) error {
-	return tracing.SkipResult(tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "CreateLedger", tracing.NoResult(func(ctx context.Context) error {
-		configuration.SetDefaults()
-
-		if !ctrl.enableFeatures {
-			if !reflect.DeepEqual(configuration.Features, features.DefaultFeatures) {
-				return ErrExperimentalFeaturesDisabled
-			}
-		}
-
-		l, err := ledger.New(name, configuration)
-		if err != nil {
-			return newErrInvalidLedgerConfiguration(err)
-		}
-
-		return ctrl.driver.CreateLedger(ctx, l)
-	})))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) GetLedger(ctx context.Context, name string) (*ledger.Ledger, error) {
-	return tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "GetLedger", func(ctx context.Context) (*ledger.Ledger, error) {
-		return ctrl.driver.GetSystemStore().GetLedger(ctx, name)
-	})
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (ctrl *DefaultController) ListLedgers(ctx context.Context, query common.PaginatedQuery[systemstore.ListLedgersQueryPayload]) (*paginate.Cursor[ledger.Ledger], error) {
-	return tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "ListLedgers", func(ctx context.Context) (*paginate.Cursor[ledger.Ledger], error) {
-		return ctrl.driver.GetSystemStore().Ledgers().Paginate(ctx, query)
-	})
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (ctrl *DefaultController) UpdateLedgerMetadata(ctx context.Context, name string, m map[string]string) error {
-	return tracing.SkipResult(tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "UpdateLedgerMetadata", tracing.NoResult(func(ctx context.Context) error {
-		return ctrl.driver.GetSystemStore().UpdateLedgerMetadata(ctx, name, m)
-	})))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) DeleteLedgerMetadata(ctx context.Context, param string, key string) error {
-	return tracing.SkipResult(tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "DeleteLedgerMetadata", tracing.NoResult(func(ctx context.Context) error {
-		return ctrl.driver.GetSystemStore().DeleteLedgerMetadata(ctx, param, key)
-	})))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) DeleteBucket(ctx context.Context, bucket string) error {
-	return tracing.SkipResult(tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "DeleteBucket", tracing.NoResult(func(ctx context.Context) error {
-		return ctrl.driver.GetSystemStore().DeleteBucket(ctx, bucket)
-	})))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) RestoreBucket(ctx context.Context, bucket string) error {
-	return tracing.SkipResult(tracing.Trace(ctx, ctrl.tracerProvider.Tracer("system"), "RestoreBucket", tracing.NoResult(func(ctx context.Context) error {
-		return ctrl.driver.GetSystemStore().RestoreBucket(ctx, bucket)
-	})))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (ctrl *DefaultController) GetSchemaEnforcementMode(ctx context.Context) ledgercontroller.SchemaEnforcementMode {
-	return ctrl.schemaEnforcementMode
+	_ = "STUB: not implemented"
+	return *new(ledgercontroller.SchemaEnforcementMode)
 }
 
 // NewDefaultController creates a DefaultController configured with the provided
@@ -264,18 +204,8 @@ func NewDefaultController(
 	replicationBackend ReplicationBackend,
 	opts ...Option,
 ) *DefaultController {
-	ret := &DefaultController{
-		driver:                store,
-		listener:              listener,
-		registry:              ledgercontroller.NewStateRegistry(),
-		defaultParser:         ledgercontroller.NewDefaultNumscriptParser(),
-		replicationBackend:    replicationBackend,
-		schemaEnforcementMode: ledgercontroller.SchemaEnforcementAudit,
-	}
-	for _, opt := range append(defaultOptions, opts...) {
-		opt(ret)
-	}
-	return ret
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type Option func(ctrl *DefaultController)
@@ -285,41 +215,30 @@ func WithParser(
 	machineParser ledgercontroller.NumscriptParser,
 	interpreterParser ledgercontroller.NumscriptParser,
 ) Option {
-	return func(ctrl *DefaultController) {
-		ctrl.defaultParser = defaultParser
-		ctrl.machineParser = machineParser
-		ctrl.interpreterParser = interpreterParser
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 func WithDatabaseRetryConfiguration(configuration DatabaseRetryConfiguration) Option {
-	return func(ctrl *DefaultController) {
-		ctrl.databaseRetryConfiguration = configuration
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 func WithMeterProvider(mp metric.MeterProvider) Option {
-	return func(ctrl *DefaultController) {
-		ctrl.meterProvider = mp
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 func WithTracerProvider(t trace.TracerProvider) Option {
-	return func(ctrl *DefaultController) {
-		ctrl.tracerProvider = t
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-func WithEnableFeatures(v bool) Option {
-	return func(ctrl *DefaultController) {
-		ctrl.enableFeatures = v
-	}
-}
+func WithEnableFeatures(v bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 func WithSchemaEnforcementMode(mode ledgercontroller.SchemaEnforcementMode) Option {
-	return func(ctrl *DefaultController) {
-		ctrl.schemaEnforcementMode = mode
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 var defaultOptions = []Option{

@@ -8,10 +8,8 @@ type V2CreateExporterResponse struct {
 }
 
 func (v *V2CreateExporterResponse) GetData() V2Exporter {
-	if v == nil {
-		return V2Exporter{}
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return *new(V2Exporter)
 }
 
 // #region class-body-v2createexporterresponse

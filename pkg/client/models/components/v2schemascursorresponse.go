@@ -7,10 +7,8 @@ type V2SchemasCursorResponse struct {
 }
 
 func (v *V2SchemasCursorResponse) GetCursor() V2SchemasCursor {
-	if v == nil {
-		return V2SchemasCursor{}
-	}
-	return v.Cursor
+	_ = "STUB: not implemented"
+	return *new(V2SchemasCursor)
 }
 
 // #region class-body-v2schemascursorresponse

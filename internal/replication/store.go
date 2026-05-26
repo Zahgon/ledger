@@ -20,10 +20,12 @@ type LogFetcher interface {
 type LogFetcherFn func(ctx context.Context, query common.PaginatedQuery[any]) (*paginate.Cursor[ledger.Log], error)
 
 func (fn LogFetcherFn) ListLogs(ctx context.Context, query common.PaginatedQuery[any]) (*paginate.Cursor[ledger.Log], error) {
-	return fn(ctx, query)
-}
+	_ = "STUB: not implemented"
+	return nil,
 
-//go:generate mockgen -write_source_comment=false -write_package_comment=false -source store.go -destination store_generated_test.go -package replication . StorageDriver
+		//go:generate mockgen -write_source_comment=false -write_package_comment=false -source store.go -destination store_generated_test.go -package replication . StorageDriver
+		nil
+}
 
 type Storage interface {
 	OpenLedger(context.Context, string) (LogFetcher, *ledger.Ledger, error)
@@ -49,34 +51,33 @@ type storageAdapter struct {
 }
 
 func (s *storageAdapter) UpdateExporter(ctx context.Context, exporter ledger.Exporter) error {
-	return s.DefaultStore.UpdateExporter(ctx, exporter)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *storageAdapter) GetPipeline(ctx context.Context, id string) (*ledger.Pipeline, error) {
-	return s.DefaultStore.GetPipeline(ctx, id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (s *storageAdapter) OpenLedger(ctx context.Context, name string) (LogFetcher, *ledger.Ledger, error) {
-	store, l, err := s.storageDriver.OpenLedger(ctx, name)
-
-	return LogFetcherFn(func(ctx context.Context, query common.PaginatedQuery[any]) (*paginate.Cursor[ledger.Log], error) {
-		return store.Logs().Paginate(ctx, query)
-	}), l, err
+	_ = "STUB: not implemented"
+	return *new(LogFetcher), nil, nil
 }
 
 func (s *storageAdapter) StorePipelineState(ctx context.Context, id string, lastLogID uint64) error {
-	return s.DefaultStore.StorePipelineState(ctx, id, lastLogID)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *storageAdapter) ListEnabledPipelines(ctx context.Context) ([]ledger.Pipeline, error) {
-	return s.DefaultStore.ListEnabledPipelines(ctx)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func NewStorageAdapter(storageDriver *driver.Driver, systemStore *systemstore.DefaultStore) Storage {
-	return &storageAdapter{
-		storageDriver: storageDriver,
-		DefaultStore:  systemStore,
-	}
+	_ = "STUB: not implemented"
+	return *new(Storage)
 }
 
 var _ Storage = (*storageAdapter)(nil)

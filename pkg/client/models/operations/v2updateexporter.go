@@ -12,18 +12,11 @@ type V2UpdateExporterRequest struct {
 	V2CreateExporterRequest components.V2CreateExporterRequest `request:"mediaType=application/json"`
 }
 
-func (v *V2UpdateExporterRequest) GetExporterID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ExporterID
-}
+func (v *V2UpdateExporterRequest) GetExporterID() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2UpdateExporterRequest) GetV2CreateExporterRequest() components.V2CreateExporterRequest {
-	if v == nil {
-		return components.V2CreateExporterRequest{}
-	}
-	return v.V2CreateExporterRequest
+	_ = "STUB: not implemented"
+	return *new(components.V2CreateExporterRequest)
 }
 
 // #region class-body-v2updateexporterrequest
@@ -34,10 +27,8 @@ type V2UpdateExporterResponse struct {
 }
 
 func (v *V2UpdateExporterResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 // #region class-body-v2updateexporterresponse

@@ -1,27 +1,14 @@
 package machine
 
-import (
-	"fmt"
-
-	"github.com/formancehq/ledger/pkg/assets"
-)
-
 type Asset string
 
-func (Asset) GetType() Type { return TypeAsset }
-func (a Asset) String() string {
-	return fmt.Sprintf("%v", string(a))
-}
+func (Asset) GetType() Type    { _ = "STUB: not implemented"; return *new(Type) }
+func (a Asset) String() string { _ = "STUB: not implemented"; return "" }
 
 type HasAsset interface {
 	GetAsset() Asset
 }
 
-func (a Asset) GetAsset() Asset { return a }
+func (a Asset) GetAsset() Asset { _ = "STUB: not implemented"; return *new(Asset) }
 
-func ValidateAsset(ass Asset) error {
-	if !assets.Regexp.MatchString(string(ass)) {
-		return fmt.Errorf("asset should respect pattern '%s'", assets.Pattern)
-	}
-	return nil
-}
+func ValidateAsset(ass Asset) error { _ = "STUB: not implemented"; return nil }

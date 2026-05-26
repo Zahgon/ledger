@@ -1,8 +1,6 @@
 package ledger
 
 import (
-	"fmt"
-
 	"github.com/formancehq/go-libs/v5/pkg/types/metadata"
 )
 
@@ -14,24 +12,21 @@ const (
 	MetaTargetTypeTransaction = "TRANSACTION"
 )
 
-func SpecMetadata(name string) string {
-	return formanceNamespace + name
-}
+func SpecMetadata(name string) string { _ = "STUB: not implemented"; return "" }
 
 func MarkReverts(m metadata.Metadata, txID uint64) metadata.Metadata {
-	return m.Merge(RevertMetadata(txID))
+	_ = "STUB: not implemented"
+	return *new(metadata.Metadata)
 }
 
-func RevertMetadataSpecKey() string {
-	return SpecMetadata(revertKey)
-}
+func RevertMetadataSpecKey() string { _ = "STUB: not implemented"; return "" }
 
 func ComputeMetadata(key, value string) metadata.Metadata {
-	return metadata.Metadata{
-		key: value,
-	}
+	_ = "STUB: not implemented"
+	return *new(metadata.Metadata)
 }
 
 func RevertMetadata(txID uint64) metadata.Metadata {
-	return ComputeMetadata(RevertMetadataSpecKey(), fmt.Sprint(txID))
+	_ = "STUB: not implemented"
+	return *new(metadata.Metadata)
 }

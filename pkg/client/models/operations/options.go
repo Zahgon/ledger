@@ -4,9 +4,9 @@ package operations
 
 import (
 	"errors"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/retry"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/retry"
 )
 
 var ErrUnsupportedOption = errors.New("unsupported option")
@@ -25,9 +25,7 @@ const (
 	AcceptHeaderEnumApplicationOctetStream AcceptHeaderEnum = "application/octet-stream"
 )
 
-func (e AcceptHeaderEnum) ToPointer() *AcceptHeaderEnum {
-	return &e
-}
+func (e AcceptHeaderEnum) ToPointer() *AcceptHeaderEnum { _ = "STUB: not implemented"; return nil }
 
 type Options struct {
 	ServerURL            *string
@@ -41,77 +39,31 @@ type Options struct {
 type Option func(*Options, ...string) error
 
 // WithServerURL allows providing an alternative server URL.
-func WithServerURL(serverURL string) Option {
-	return func(opts *Options, supportedOptions ...string) error {
-		opts.ServerURL = &serverURL
-		return nil
-	}
-}
+func WithServerURL(serverURL string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithTemplatedServerURL allows providing an alternative server URL with templated parameters.
 func WithTemplatedServerURL(serverURL string, params map[string]string) Option {
-	return func(opts *Options, supportedOptions ...string) error {
-		if params != nil {
-			serverURL = utils.ReplaceParameters(serverURL, params)
-		}
-
-		opts.ServerURL = &serverURL
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 // WithRetries allows customizing the default retry configuration.
-func WithRetries(config retry.Config) Option {
-	return func(opts *Options, supportedOptions ...string) error {
-		if !utils.Contains(supportedOptions, SupportedOptionRetries) {
-			return ErrUnsupportedOption
-		}
-
-		opts.Retries = &config
-		return nil
-	}
-}
+func WithRetries(config retry.Config) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithOperationTimeout allows setting the request timeout applied for an operation.
 func WithOperationTimeout(timeout time.Duration) Option {
-	return func(opts *Options, supportedOptions ...string) error {
-		if !utils.Contains(supportedOptions, SupportedOptionRetries) {
-			return ErrUnsupportedOption
-		}
-
-		opts.Timeout = &timeout
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 func WithAcceptHeaderOverride(acceptHeaderOverride AcceptHeaderEnum) Option {
-	return func(opts *Options, supportedOptions ...string) error {
-		if !utils.Contains(supportedOptions, SupportedOptionAcceptHeaderOverride) {
-			return ErrUnsupportedOption
-		}
-
-		opts.AcceptHeaderOverride = &acceptHeaderOverride
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 // WithURLOverride allows overriding the URL.
-func WithURLOverride(urlOverride string) Option {
-	return func(opts *Options, supportedOptions ...string) error {
-		if !utils.Contains(supportedOptions, SupportedOptionURLOverride) {
-			return ErrUnsupportedOption
-		}
-
-		opts.URLOverride = &urlOverride
-		return nil
-	}
-}
+func WithURLOverride(urlOverride string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithSetHeaders takes a map of headers that will applied to a request. If the
 // request contains headers that are in the map then they will be overwritten.
-func WithSetHeaders(hdrs map[string]string) Option {
-	return func(opts *Options, supportedOptions ...string) error {
-		opts.SetHeaders = hdrs
-		return nil
-	}
-}
+func WithSetHeaders(hdrs map[string]string) Option { _ = "STUB: not implemented"; return *new(Option) }

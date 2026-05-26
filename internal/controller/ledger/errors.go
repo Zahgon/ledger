@@ -1,9 +1,7 @@
 package ledger
 
 import (
-	"encoding/base64"
 	"errors"
-	"fmt"
 
 	"github.com/formancehq/go-libs/v5/pkg/storage/postgres"
 	"github.com/formancehq/numscript"
@@ -19,39 +17,26 @@ type ErrTooManyClient = postgres.ErrTooManyClient
 // The client has to retry later if still relevant
 type ErrInUsePipeline string
 
-func (e ErrInUsePipeline) Error() string {
-	return fmt.Sprintf("pipeline '%s' already in use", string(e))
-}
+func (e ErrInUsePipeline) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrInUsePipeline) Is(err error) bool {
-	_, ok := err.(ErrInUsePipeline)
-	return ok
-}
+func (e ErrInUsePipeline) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func NewErrInUsePipeline(id string) ErrInUsePipeline {
-	return ErrInUsePipeline(id)
+	_ = "STUB: not implemented"
+	return *new(ErrInUsePipeline)
 }
 
 type ErrImport struct {
 	err error
 }
 
-func (i ErrImport) Error() string {
-	return i.err.Error()
-}
+func (i ErrImport) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (i ErrImport) Is(err error) bool {
-	_, ok := err.(ErrImport)
-	return ok
-}
+func (i ErrImport) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 var _ error = (*ErrImport)(nil)
 
-func NewErrImport(err error) ErrImport {
-	return ErrImport{
-		err: err,
-	}
-}
+func NewErrImport(err error) ErrImport { _ = "STUB: not implemented"; return *new(ErrImport) }
 
 var _ error = (*ErrInvalidHash)(nil)
 
@@ -61,23 +46,13 @@ type ErrInvalidHash struct {
 	got      []byte
 }
 
-func (i ErrInvalidHash) Error() string {
-	return fmt.Sprintf(
-		"invalid hash, expected %s got %s for log %d",
-		base64.StdEncoding.EncodeToString(i.expected),
-		base64.StdEncoding.EncodeToString(i.got),
-		i.logID,
-	)
-}
+func (i ErrInvalidHash) Error() string { _ = "STUB: not implemented"; return "" }
 
 var _ error = (*ErrInvalidHash)(nil)
 
 func newErrInvalidHash(logID uint64, got, expected []byte) ErrImport {
-	return NewErrImport(ErrInvalidHash{
-		expected: expected,
-		got:      got,
-		logID:    logID,
-	})
+	_ = "STUB: not implemented"
+	return *new(ErrImport)
 }
 
 // todo(waiting): need a more precise underlying error
@@ -90,59 +65,44 @@ type ErrAlreadyReverted struct {
 	id uint64
 }
 
-func (e ErrAlreadyReverted) Error() string {
-	return fmt.Sprintf("already reverted, id: %d", e.id)
-}
+func (e ErrAlreadyReverted) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrAlreadyReverted) Is(err error) bool {
-	_, ok := err.(ErrAlreadyReverted)
-	return ok
-}
+func (e ErrAlreadyReverted) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 var _ error = (*ErrAlreadyReverted)(nil)
 
 func newErrAlreadyReverted(id uint64) ErrAlreadyReverted {
-	return ErrAlreadyReverted{
-		id: id,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrAlreadyReverted)
 }
 
 type ErrIdempotencyKeyConflict struct {
 	ik string
 }
 
-func (e ErrIdempotencyKeyConflict) Error() string {
-	return fmt.Sprintf("duplicate idempotency key %q", e.ik)
-}
+func (e ErrIdempotencyKeyConflict) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrIdempotencyKeyConflict) Is(err error) bool {
-	_, ok := err.(ErrIdempotencyKeyConflict)
-	return ok
-}
+func (e ErrIdempotencyKeyConflict) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func NewErrIdempotencyKeyConflict(ik string) ErrIdempotencyKeyConflict {
-	return ErrIdempotencyKeyConflict{
-		ik: ik,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrIdempotencyKeyConflict)
 }
 
 type ErrTransactionReferenceConflict struct {
 	reference string
 }
 
-func (e ErrTransactionReferenceConflict) Error() string {
-	return fmt.Sprintf("duplicate reference %q", e.reference)
-}
+func (e ErrTransactionReferenceConflict) Error() string { _ = "STUB: not implemented"; return "" }
 
 func (e ErrTransactionReferenceConflict) Is(err error) bool {
-	_, ok := err.(ErrTransactionReferenceConflict)
-	return ok
+	_ = "STUB: not implemented"
+	return false
 }
 
 func NewErrTransactionReferenceConflict(reference string) ErrTransactionReferenceConflict {
-	return ErrTransactionReferenceConflict{
-		reference: reference,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrTransactionReferenceConflict)
 }
 
 type ErrInvalidVars = machine.ErrInvalidVars
@@ -152,19 +112,13 @@ type ErrCompilationFailed struct {
 	err error
 }
 
-func (e ErrCompilationFailed) Error() string {
-	return fmt.Sprintf("compilation error: %s", e.err)
-}
+func (e ErrCompilationFailed) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrCompilationFailed) Is(err error) bool {
-	_, ok := err.(ErrCompilationFailed)
-	return ok
-}
+func (e ErrCompilationFailed) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func newErrCompilationFailed(err error) ErrCompilationFailed {
-	return ErrCompilationFailed{
-		err: err,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrCompilationFailed)
 }
 
 type ErrRuntime struct {
@@ -172,14 +126,9 @@ type ErrRuntime struct {
 	numscript.InterpreterError
 }
 
-func (e ErrRuntime) Is(err error) bool {
-	_, ok := err.(ErrRuntime)
-	return ok
-}
+func (e ErrRuntime) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
-func (e ErrRuntime) Unwrap() error {
-	return e.InterpreterError
-}
+func (e ErrRuntime) Unwrap() error { _ = "STUB: not implemented"; return nil }
 
 type ErrParsing struct {
 	Source string
@@ -187,34 +136,20 @@ type ErrParsing struct {
 	Errors []numscript.ParserError
 }
 
-func (e ErrParsing) Error() string {
-	return numscript.ParseErrorsToString(e.Errors, e.Source)
-}
+func (e ErrParsing) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrParsing) Is(err error) bool {
-	_, ok := err.(ErrParsing)
-	return ok
-}
+func (e ErrParsing) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 // ErrMetadataOverride is used when a metadata is defined at numscript level AND at the input level
 type ErrMetadataOverride struct {
 	key string
 }
 
-func (e *ErrMetadataOverride) Error() string {
-	return fmt.Sprintf("cannot override metadata '%s'", e.key)
-}
+func (e *ErrMetadataOverride) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrMetadataOverride) Is(err error) bool {
-	_, ok := err.(*ErrMetadataOverride)
-	return ok
-}
+func (e *ErrMetadataOverride) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
-func newErrMetadataOverride(key string) *ErrMetadataOverride {
-	return &ErrMetadataOverride{
-		key: key,
-	}
-}
+func newErrMetadataOverride(key string) *ErrMetadataOverride { _ = "STUB: not implemented"; return nil }
 
 // ErrInvalidIdempotencyInput is used when a IK is used with an inputs different from the original one.
 // For example, try to use the same IK with a different numscript script will result with that error.
@@ -224,26 +159,13 @@ type ErrInvalidIdempotencyInput struct {
 	computedIdempotencyHash string
 }
 
-func (e ErrInvalidIdempotencyInput) Error() string {
-	return fmt.Sprintf(
-		"invalid idempotency hash when using idempotency key '%s', has computed '%s' but '%s' is stored",
-		e.idempotencyKey,
-		e.computedIdempotencyHash,
-		e.expectedIdempotencyHash,
-	)
-}
+func (e ErrInvalidIdempotencyInput) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrInvalidIdempotencyInput) Is(err error) bool {
-	_, ok := err.(ErrInvalidIdempotencyInput)
-	return ok
-}
+func (e ErrInvalidIdempotencyInput) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func newErrInvalidIdempotencyInputs(idempotencyKey, expectedIdempotencyHash, gotIdempotencyHash string) ErrInvalidIdempotencyInput {
-	return ErrInvalidIdempotencyInput{
-		idempotencyKey:          idempotencyKey,
-		expectedIdempotencyHash: expectedIdempotencyHash,
-		computedIdempotencyHash: gotIdempotencyHash,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrInvalidIdempotencyInput)
 }
 
 type ErrSchemaNotFound struct {
@@ -251,21 +173,13 @@ type ErrSchemaNotFound struct {
 	latestVersion    *string
 }
 
-func (e ErrSchemaNotFound) Error() string {
-	if e.latestVersion != nil {
-		return fmt.Sprintf("schema version `%s` not found, latest available version is `%s`", e.requestedVersion, *e.latestVersion)
-	} else {
-		return fmt.Sprintf("schema version `%s` not found, this ledger doesn't have a schema", e.requestedVersion)
-	}
-}
+func (e ErrSchemaNotFound) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrSchemaNotFound) Is(err error) bool {
-	_, ok := err.(ErrSchemaNotFound)
-	return ok
-}
+func (e ErrSchemaNotFound) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func newErrSchemaNotFound(requestedVersion string, latestVersion *string) ErrSchemaNotFound {
-	return ErrSchemaNotFound{requestedVersion, latestVersion}
+	_ = "STUB: not implemented"
+	return *new(ErrSchemaNotFound)
 }
 
 type ErrSchemaValidationError struct {
@@ -273,71 +187,50 @@ type ErrSchemaValidationError struct {
 	err             error
 }
 
-func (e ErrSchemaValidationError) Error() string {
-	return fmt.Sprintf("schema version [%s]: %s", e.requestedSchema, e.err)
-}
+func (e ErrSchemaValidationError) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrSchemaValidationError) Is(err error) bool {
-	_, ok := err.(ErrSchemaValidationError)
-	return ok
-}
+func (e ErrSchemaValidationError) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func newErrSchemaValidationError(requestedSchema string, err error) ErrSchemaValidationError {
-	return ErrSchemaValidationError{
-		requestedSchema: requestedSchema,
-		err:             err,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrSchemaValidationError)
 }
 
 type ErrSchemaNotSpecified struct {
 	latestVersion string
 }
 
-func (e ErrSchemaNotSpecified) Error() string {
-	return fmt.Sprintf("a schema version must be specified for this ledger, latest available version is %v", e.latestVersion)
-}
+func (e ErrSchemaNotSpecified) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrSchemaNotSpecified) Is(err error) bool {
-	_, ok := err.(ErrSchemaNotSpecified)
-	return ok
-}
+func (e ErrSchemaNotSpecified) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func newErrSchemaNotSpecified(latestVersion string) ErrSchemaNotSpecified {
-	return ErrSchemaNotSpecified{latestVersion}
+	_ = "STUB: not implemented"
+	return *new(ErrSchemaNotSpecified)
 }
 
 type ErrSchemaAlreadyExists struct {
 	version string
 }
 
-func (e ErrSchemaAlreadyExists) Error() string {
-	return fmt.Sprintf("schema version `%s` already exists", e.version)
-}
+func (e ErrSchemaAlreadyExists) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e ErrSchemaAlreadyExists) Is(err error) bool {
-	_, ok := err.(ErrSchemaAlreadyExists)
-	return ok
-}
+func (e ErrSchemaAlreadyExists) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
 func newErrSchemaAlreadyExists(version string) ErrSchemaAlreadyExists {
-	return ErrSchemaAlreadyExists{
-		version,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrSchemaAlreadyExists)
 }
 
 type ErrQueryValidation struct {
 	err error
 }
 
-func (e ErrQueryValidation) Error() string {
-	return fmt.Sprintf("failed to resolve query template: %s", e.err.Error())
-}
-func (e ErrQueryValidation) Is(err error) bool {
-	_, ok := err.(ErrQueryValidation)
-	return ok
-}
+func (e ErrQueryValidation) Error() string { _ = "STUB: not implemented"; return "" }
+
+func (e ErrQueryValidation) Is(err error) bool { _ = "STUB: not implemented"; return false }
+
 func newErrQueryValidation(err error) ErrQueryValidation {
-	return ErrQueryValidation{
-		err,
-	}
+	_ = "STUB: not implemented"
+	return *new(ErrQueryValidation)
 }

@@ -13,19 +13,9 @@ type V2GetSchemaRequest struct {
 	Version string `pathParam:"style=simple,explode=false,name=version"`
 }
 
-func (v *V2GetSchemaRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2GetSchemaRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2GetSchemaRequest) GetVersion() string {
-	if v == nil {
-		return ""
-	}
-	return v.Version
-}
+func (v *V2GetSchemaRequest) GetVersion() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2getschemarequest
 // #endregion class-body-v2getschemarequest
@@ -37,17 +27,13 @@ type V2GetSchemaResponse struct {
 }
 
 func (v *V2GetSchemaResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetSchemaResponse) GetV2SchemaResponse() *components.V2SchemaResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2SchemaResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getschemaresponse

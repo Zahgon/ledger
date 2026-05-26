@@ -11,12 +11,7 @@ type V2GetLedgerRequest struct {
 	Ledger string `pathParam:"style=simple,explode=false,name=ledger"`
 }
 
-func (v *V2GetLedgerRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2GetLedgerRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2getledgerrequest
 // #endregion class-body-v2getledgerrequest
@@ -28,17 +23,13 @@ type V2GetLedgerResponse struct {
 }
 
 func (v *V2GetLedgerResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetLedgerResponse) GetV2GetLedgerResponse() *components.V2GetLedgerResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2GetLedgerResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getledgerresponse

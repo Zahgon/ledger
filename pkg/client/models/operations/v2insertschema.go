@@ -16,32 +16,15 @@ type V2InsertSchemaRequest struct {
 	V2SchemaData   components.V2SchemaData `request:"mediaType=application/json"`
 }
 
-func (v *V2InsertSchemaRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2InsertSchemaRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2InsertSchemaRequest) GetVersion() string {
-	if v == nil {
-		return ""
-	}
-	return v.Version
-}
+func (v *V2InsertSchemaRequest) GetVersion() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2InsertSchemaRequest) GetIdempotencyKey() *string {
-	if v == nil {
-		return nil
-	}
-	return v.IdempotencyKey
-}
+func (v *V2InsertSchemaRequest) GetIdempotencyKey() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2InsertSchemaRequest) GetV2SchemaData() components.V2SchemaData {
-	if v == nil {
-		return components.V2SchemaData{}
-	}
-	return v.V2SchemaData
+	_ = "STUB: not implemented"
+	return *new(components.V2SchemaData)
 }
 
 // #region class-body-v2insertschemarequest
@@ -53,17 +36,13 @@ type V2InsertSchemaResponse struct {
 }
 
 func (v *V2InsertSchemaResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2InsertSchemaResponse) GetHeaders() map[string][]string {
-	if v == nil {
-		return map[string][]string{}
-	}
-	return v.Headers
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2insertschemaresponse

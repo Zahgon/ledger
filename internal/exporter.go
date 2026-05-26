@@ -3,7 +3,6 @@ package ledger
 import (
 	"encoding/json"
 
-	"github.com/google/uuid"
 	"github.com/uptrace/bun"
 
 	"github.com/formancehq/go-libs/v5/pkg/types/time"
@@ -15,10 +14,8 @@ type ExporterConfiguration struct {
 }
 
 func NewExporterConfiguration(driver string, config json.RawMessage) ExporterConfiguration {
-	return ExporterConfiguration{
-		Driver: driver,
-		Config: config,
-	}
+	_ = "STUB: not implemented"
+	return *new(ExporterConfiguration)
 }
 
 type Exporter struct {
@@ -30,9 +27,6 @@ type Exporter struct {
 }
 
 func NewExporter(configuration ExporterConfiguration) Exporter {
-	return Exporter{
-		ExporterConfiguration: configuration,
-		ID:                    uuid.NewString(),
-		CreatedAt:             time.Now(),
-	}
+	_ = "STUB: not implemented"
+	return *new(Exporter)
 }

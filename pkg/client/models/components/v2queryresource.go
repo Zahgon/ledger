@@ -2,11 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type V2QueryResource string
 
 const (
@@ -16,25 +11,6 @@ const (
 	V2QueryResourceVolumes      V2QueryResource = "volumes"
 )
 
-func (e V2QueryResource) ToPointer() *V2QueryResource {
-	return &e
-}
-func (e *V2QueryResource) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "transactions":
-		fallthrough
-	case "accounts":
-		fallthrough
-	case "logs":
-		fallthrough
-	case "volumes":
-		*e = V2QueryResource(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2QueryResource: %v", v)
-	}
-}
+func (e V2QueryResource) ToPointer() *V2QueryResource { _ = "STUB: not implemented"; return nil }
+
+func (e *V2QueryResource) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }

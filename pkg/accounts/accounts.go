@@ -7,6 +7,4 @@ const Pattern = "^" + SegmentRegex + "(:" + SegmentRegex + ")*$"
 
 var Regexp = regexp.MustCompile(Pattern)
 
-func ValidateAddress(addr string) bool {
-	return Regexp.Match([]byte(addr))
-}
+func ValidateAddress(addr string) bool { _ = "STUB: not implemented"; return false }

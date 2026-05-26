@@ -6,9 +6,4 @@ type Mapping struct {
 	Contracts []Contract `json:"contracts"`
 }
 
-func (m *Mapping) GetContracts() []Contract {
-	if m == nil {
-		return []Contract{}
-	}
-	return m.Contracts
-}
+func (m *Mapping) GetContracts() []Contract { _ = "STUB: not implemented"; return nil }

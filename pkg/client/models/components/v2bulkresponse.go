@@ -8,26 +8,11 @@ type V2BulkResponse struct {
 	ErrorMessage *string               `json:"errorMessage,omitempty"`
 }
 
-func (v *V2BulkResponse) GetData() []V2BulkElementResult {
-	if v == nil {
-		return nil
-	}
-	return v.Data
-}
+func (v *V2BulkResponse) GetData() []V2BulkElementResult { _ = "STUB: not implemented"; return nil }
 
-func (v *V2BulkResponse) GetErrorCode() *V2ErrorsEnum {
-	if v == nil {
-		return nil
-	}
-	return v.ErrorCode
-}
+func (v *V2BulkResponse) GetErrorCode() *V2ErrorsEnum { _ = "STUB: not implemented"; return nil }
 
-func (v *V2BulkResponse) GetErrorMessage() *string {
-	if v == nil {
-		return nil
-	}
-	return v.ErrorMessage
-}
+func (v *V2BulkResponse) GetErrorMessage() *string { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2bulkresponse
 // #endregion class-body-v2bulkresponse

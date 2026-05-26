@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -14,41 +13,14 @@ type TransactionData struct {
 	Timestamp *time.Time     `json:"timestamp,omitempty"`
 }
 
-func (t TransactionData) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(t, "", false)
-}
+func (t TransactionData) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (t *TransactionData) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (t *TransactionData) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (t *TransactionData) GetPostings() []Posting {
-	if t == nil {
-		return []Posting{}
-	}
-	return t.Postings
-}
+func (t *TransactionData) GetPostings() []Posting { _ = "STUB: not implemented"; return nil }
 
-func (t *TransactionData) GetReference() *string {
-	if t == nil {
-		return nil
-	}
-	return t.Reference
-}
+func (t *TransactionData) GetReference() *string { _ = "STUB: not implemented"; return nil }
 
-func (t *TransactionData) GetMetadata() map[string]any {
-	if t == nil {
-		return nil
-	}
-	return t.Metadata
-}
+func (t *TransactionData) GetMetadata() map[string]any { _ = "STUB: not implemented"; return nil }
 
-func (t *TransactionData) GetTimestamp() *time.Time {
-	if t == nil {
-		return nil
-	}
-	return t.Timestamp
-}
+func (t *TransactionData) GetTimestamp() *time.Time { _ = "STUB: not implemented"; return nil }

@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"math/big"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2DeleteTransactionMetadataRequest struct {
@@ -20,42 +20,30 @@ type V2DeleteTransactionMetadataRequest struct {
 }
 
 func (v V2DeleteTransactionMetadataRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2DeleteTransactionMetadataRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2DeleteTransactionMetadataRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (v *V2DeleteTransactionMetadataRequest) GetID() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.ID
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2DeleteTransactionMetadataRequest) GetKey() string {
-	if v == nil {
-		return ""
-	}
-	return v.Key
-}
+func (v *V2DeleteTransactionMetadataRequest) GetKey() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2DeleteTransactionMetadataRequest) GetIdempotencyKey() *string {
-	if v == nil {
-		return nil
-	}
-	return v.IdempotencyKey
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2deletetransactionmetadatarequest
@@ -67,17 +55,13 @@ type V2DeleteTransactionMetadataResponse struct {
 }
 
 func (v *V2DeleteTransactionMetadataResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2DeleteTransactionMetadataResponse) GetHeaders() map[string][]string {
-	if v == nil {
-		return map[string][]string{}
-	}
-	return v.Headers
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2deletetransactionmetadataresponse

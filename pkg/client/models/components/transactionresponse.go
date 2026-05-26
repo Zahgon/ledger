@@ -7,8 +7,6 @@ type TransactionResponse struct {
 }
 
 func (t *TransactionResponse) GetData() Transaction {
-	if t == nil {
-		return Transaction{}
-	}
-	return t.Data
+	_ = "STUB: not implemented"
+	return *new(Transaction)
 }

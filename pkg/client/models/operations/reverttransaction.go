@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"math/big"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type RevertTransactionRequest struct {
@@ -18,36 +18,20 @@ type RevertTransactionRequest struct {
 }
 
 func (r RevertTransactionRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(r, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (r *RevertTransactionRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (r *RevertTransactionRequest) GetLedger() string {
-	if r == nil {
-		return ""
-	}
-	return r.Ledger
-}
+func (r *RevertTransactionRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (r *RevertTransactionRequest) GetTxid() *big.Int {
-	if r == nil {
-		return big.NewInt(0)
-	}
-	return r.Txid
-}
+func (r *RevertTransactionRequest) GetTxid() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (r *RevertTransactionRequest) GetDisableChecks() *bool {
-	if r == nil {
-		return nil
-	}
-	return r.DisableChecks
-}
+func (r *RevertTransactionRequest) GetDisableChecks() *bool { _ = "STUB: not implemented"; return nil }
 
 type RevertTransactionResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -57,22 +41,16 @@ type RevertTransactionResponse struct {
 }
 
 func (r *RevertTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if r == nil {
-		return components.HTTPMetadata{}
-	}
-	return r.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (r *RevertTransactionResponse) GetTransactionResponse() *components.TransactionResponse {
-	if r == nil {
-		return nil
-	}
-	return r.TransactionResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (r *RevertTransactionResponse) GetHeaders() map[string][]string {
-	if r == nil {
-		return map[string][]string{}
-	}
-	return r.Headers
+	_ = "STUB: not implemented"
+	return nil
 }

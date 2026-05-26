@@ -3,7 +3,6 @@
 package types
 
 import (
-	"fmt"
 	"math/big"
 )
 
@@ -11,11 +10,4 @@ import (
 // The string is assumed to be base 10 and if it is not a valid big.Int
 // then the function panics.
 // Avoid using this function in production code.
-func MustNewBigIntFromString(s string) *big.Int {
-	i, ok := new(big.Int).SetString(s, 10)
-	if !ok {
-		panic(fmt.Errorf("failed to parse string as big.Int"))
-	}
-
-	return i
-}
+func MustNewBigIntFromString(s string) *big.Int { _ = "STUB: not implemented"; return nil }

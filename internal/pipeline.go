@@ -1,9 +1,6 @@
 package ledger
 
 import (
-	"fmt"
-
-	"github.com/google/uuid"
 	"github.com/uptrace/bun"
 
 	"github.com/formancehq/go-libs/v5/pkg/types/time"
@@ -14,15 +11,11 @@ type PipelineConfiguration struct {
 	ExporterID string `json:"exporterID" bun:"exporter_id"`
 }
 
-func (p PipelineConfiguration) String() string {
-	return fmt.Sprintf("%s/%s", p.Ledger, p.ExporterID)
-}
+func (p PipelineConfiguration) String() string { _ = "STUB: not implemented"; return "" }
 
 func NewPipelineConfiguration(ledger, exporterID string) PipelineConfiguration {
-	return PipelineConfiguration{
-		Ledger:     ledger,
-		ExporterID: exporterID,
-	}
+	_ = "STUB: not implemented"
+	return *new(PipelineConfiguration)
 }
 
 type Pipeline struct {
@@ -37,11 +30,6 @@ type Pipeline struct {
 }
 
 func NewPipeline(pipelineConfiguration PipelineConfiguration) Pipeline {
-	return Pipeline{
-		ID:                    uuid.NewString(),
-		PipelineConfiguration: pipelineConfiguration,
-		Enabled:               true,
-		CreatedAt:             time.Now(),
-		LastLogID:             nil,
-	}
+	_ = "STUB: not implemented"
+	return *new(Pipeline)
 }

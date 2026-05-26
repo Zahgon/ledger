@@ -2,10 +2,6 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 // V2LogDataNewTransaction - Payload for NEW_TRANSACTION log entries. Contains the created transaction and any account metadata set during creation.
 type V2LogDataNewTransaction struct {
 	// Transaction structure as it appears in log payloads
@@ -15,28 +11,23 @@ type V2LogDataNewTransaction struct {
 }
 
 func (v V2LogDataNewTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2LogDataNewTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"transaction", "accountMetadata"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2LogDataNewTransaction) GetTransaction() V2LogTransaction {
-	if v == nil {
-		return V2LogTransaction{}
-	}
-	return v.Transaction
+	_ = "STUB: not implemented"
+	return *new(V2LogTransaction)
 }
 
 func (v *V2LogDataNewTransaction) GetAccountMetadata() map[string]map[string]string {
-	if v == nil {
-		return map[string]map[string]string{}
-	}
-	return v.AccountMetadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2logdatanewtransaction

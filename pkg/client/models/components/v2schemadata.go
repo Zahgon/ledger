@@ -12,25 +12,16 @@ type V2SchemaData struct {
 	Queries map[string]V2QueryTemplate `json:"queries,omitempty"`
 }
 
-func (v *V2SchemaData) GetChart() map[string]V2ChartSegment {
-	if v == nil {
-		return map[string]V2ChartSegment{}
-	}
-	return v.Chart
-}
+func (v *V2SchemaData) GetChart() map[string]V2ChartSegment { _ = "STUB: not implemented"; return nil }
 
 func (v *V2SchemaData) GetTransactions() map[string]V2TransactionTemplate {
-	if v == nil {
-		return nil
-	}
-	return v.Transactions
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2SchemaData) GetQueries() map[string]V2QueryTemplate {
-	if v == nil {
-		return nil
-	}
-	return v.Queries
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2schemadata

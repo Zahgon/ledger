@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type ListTransactionsRequest struct {
@@ -43,91 +43,38 @@ type ListTransactionsRequest struct {
 }
 
 func (l ListTransactionsRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(l, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (l *ListTransactionsRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (l *ListTransactionsRequest) GetLedger() string {
-	if l == nil {
-		return ""
-	}
-	return l.Ledger
-}
+func (l *ListTransactionsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (l *ListTransactionsRequest) GetPageSize() *int64 {
-	if l == nil {
-		return nil
-	}
-	return l.PageSize
-}
+func (l *ListTransactionsRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetAfter() *string {
-	if l == nil {
-		return nil
-	}
-	return l.After
-}
+func (l *ListTransactionsRequest) GetAfter() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetReference() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Reference
-}
+func (l *ListTransactionsRequest) GetReference() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetAccount() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Account
-}
+func (l *ListTransactionsRequest) GetAccount() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetSource() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Source
-}
+func (l *ListTransactionsRequest) GetSource() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetDestination() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Destination
-}
+func (l *ListTransactionsRequest) GetDestination() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetStartTime() *time.Time {
-	if l == nil {
-		return nil
-	}
-	return l.StartTime
-}
+func (l *ListTransactionsRequest) GetStartTime() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetEndTime() *time.Time {
-	if l == nil {
-		return nil
-	}
-	return l.EndTime
-}
+func (l *ListTransactionsRequest) GetEndTime() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (l *ListTransactionsRequest) GetCursor() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Cursor
-}
+func (l *ListTransactionsRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
 func (l *ListTransactionsRequest) GetMetadata() map[string]any {
-	if l == nil {
-		return nil
-	}
-	return l.Metadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ListTransactionsResponse struct {
@@ -137,15 +84,11 @@ type ListTransactionsResponse struct {
 }
 
 func (l *ListTransactionsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if l == nil {
-		return components.HTTPMetadata{}
-	}
-	return l.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (l *ListTransactionsResponse) GetTransactionsCursorResponse() *components.TransactionsCursorResponse {
-	if l == nil {
-		return nil
-	}
-	return l.TransactionsCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -7,10 +7,8 @@ type V2LedgerInfoStorage struct {
 }
 
 func (v *V2LedgerInfoStorage) GetMigrations() []V2MigrationInfo {
-	if v == nil {
-		return nil
-	}
-	return v.Migrations
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2ledgerinfostorage
@@ -21,19 +19,9 @@ type V2LedgerInfo struct {
 	Storage *V2LedgerInfoStorage `json:"storage,omitempty"`
 }
 
-func (v *V2LedgerInfo) GetName() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Name
-}
+func (v *V2LedgerInfo) GetName() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2LedgerInfo) GetStorage() *V2LedgerInfoStorage {
-	if v == nil {
-		return nil
-	}
-	return v.Storage
-}
+func (v *V2LedgerInfo) GetStorage() *V2LedgerInfoStorage { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2ledgerinfo
 // #endregion class-body-v2ledgerinfo

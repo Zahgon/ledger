@@ -10,39 +10,23 @@ type TransactionsCursorResponseCursor struct {
 	Data     []Transaction `json:"data"`
 }
 
-func (t *TransactionsCursorResponseCursor) GetPageSize() int64 {
-	if t == nil {
-		return 0
-	}
-	return t.PageSize
-}
+func (t *TransactionsCursorResponseCursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
 func (t *TransactionsCursorResponseCursor) GetHasMore() bool {
-	if t == nil {
-		return false
-	}
-	return t.HasMore
+	_ = "STUB: not implemented"
+	return false
 }
 
 func (t *TransactionsCursorResponseCursor) GetPrevious() *string {
-	if t == nil {
-		return nil
-	}
-	return t.Previous
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (t *TransactionsCursorResponseCursor) GetNext() *string {
-	if t == nil {
-		return nil
-	}
-	return t.Next
-}
+func (t *TransactionsCursorResponseCursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
 func (t *TransactionsCursorResponseCursor) GetData() []Transaction {
-	if t == nil {
-		return []Transaction{}
-	}
-	return t.Data
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type TransactionsCursorResponse struct {
@@ -50,8 +34,6 @@ type TransactionsCursorResponse struct {
 }
 
 func (t *TransactionsCursorResponse) GetCursor() TransactionsCursorResponseCursor {
-	if t == nil {
-		return TransactionsCursorResponseCursor{}
-	}
-	return t.Cursor
+	_ = "STUB: not implemented"
+	return *new(TransactionsCursorResponseCursor)
 }

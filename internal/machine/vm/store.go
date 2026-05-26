@@ -4,8 +4,6 @@ import (
 	"context"
 	"math/big"
 
-	"github.com/formancehq/go-libs/v5/pkg/types/metadata"
-
 	ledger "github.com/formancehq/ledger/internal"
 )
 
@@ -23,14 +21,13 @@ type Store interface {
 type emptyStore struct{}
 
 func (e *emptyStore) GetBalances(context.Context, BalanceQuery) (Balances, error) {
-	return Balances{}, nil
+	_ = "STUB: not implemented"
+	return *new(Balances), nil
 }
 
 func (e *emptyStore) GetAccount(_ context.Context, address string) (*ledger.Account, error) {
-	return &ledger.Account{
-		Address:  address,
-		Metadata: metadata.Metadata{},
-	}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var _ Store = (*emptyStore)(nil)
@@ -45,39 +42,13 @@ type AccountWithBalances struct {
 type StaticStore map[string]*AccountWithBalances
 
 func (s StaticStore) GetBalances(_ context.Context, query BalanceQuery) (Balances, error) {
-	ret := Balances{}
-	for accountAddress, assets := range query {
-		for _, asset := range assets {
-			ret[accountAddress] = make(map[string]*big.Int)
-			account, ok := s[accountAddress]
-			if !ok {
-				ret[accountAddress] = map[string]*big.Int{
-					asset: new(big.Int),
-				}
-				continue
-			}
-			balance, ok := account.Balances[asset]
-			if !ok {
-				ret[accountAddress][asset] = new(big.Int)
-				continue
-			}
-			ret[accountAddress][asset] = balance
-		}
-	}
-
-	return ret, nil
+	_ = "STUB: not implemented"
+	return *new(Balances), nil
 }
 
 func (s StaticStore) GetAccount(_ context.Context, address string) (*ledger.Account, error) {
-	account, ok := s[address]
-	if !ok {
-		return &ledger.Account{
-			Address:  address,
-			Metadata: metadata.Metadata{},
-		}, nil
-	}
-
-	return &account.Account, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var _ Store = StaticStore{}

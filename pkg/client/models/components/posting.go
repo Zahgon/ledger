@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -14,41 +13,14 @@ type Posting struct {
 	Source      string   `json:"source"`
 }
 
-func (p Posting) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(p, "", false)
-}
+func (p Posting) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (p *Posting) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (p *Posting) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (p *Posting) GetAmount() *big.Int {
-	if p == nil {
-		return big.NewInt(0)
-	}
-	return p.Amount
-}
+func (p *Posting) GetAmount() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (p *Posting) GetAsset() string {
-	if p == nil {
-		return ""
-	}
-	return p.Asset
-}
+func (p *Posting) GetAsset() string { _ = "STUB: not implemented"; return "" }
 
-func (p *Posting) GetDestination() string {
-	if p == nil {
-		return ""
-	}
-	return p.Destination
-}
+func (p *Posting) GetDestination() string { _ = "STUB: not implemented"; return "" }
 
-func (p *Posting) GetSource() string {
-	if p == nil {
-		return ""
-	}
-	return p.Source
-}
+func (p *Posting) GetSource() string { _ = "STUB: not implemented"; return "" }

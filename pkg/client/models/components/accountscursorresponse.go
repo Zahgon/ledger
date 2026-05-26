@@ -10,48 +10,18 @@ type Cursor struct {
 	Data     []Account `json:"data"`
 }
 
-func (c *Cursor) GetPageSize() int64 {
-	if c == nil {
-		return 0
-	}
-	return c.PageSize
-}
+func (c *Cursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (c *Cursor) GetHasMore() bool {
-	if c == nil {
-		return false
-	}
-	return c.HasMore
-}
+func (c *Cursor) GetHasMore() bool { _ = "STUB: not implemented"; return false }
 
-func (c *Cursor) GetPrevious() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Previous
-}
+func (c *Cursor) GetPrevious() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *Cursor) GetNext() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Next
-}
+func (c *Cursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *Cursor) GetData() []Account {
-	if c == nil {
-		return []Account{}
-	}
-	return c.Data
-}
+func (c *Cursor) GetData() []Account { _ = "STUB: not implemented"; return nil }
 
 type AccountsCursorResponse struct {
 	Cursor Cursor `json:"cursor"`
 }
 
-func (a *AccountsCursorResponse) GetCursor() Cursor {
-	if a == nil {
-		return Cursor{}
-	}
-	return a.Cursor
-}
+func (a *AccountsCursorResponse) GetCursor() Cursor { _ = "STUB: not implemented"; return *new(Cursor) }

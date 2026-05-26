@@ -6,12 +6,7 @@ type V2CreatePipelineRequest struct {
 	ExporterID string `json:"exporterID"`
 }
 
-func (v *V2CreatePipelineRequest) GetExporterID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ExporterID
-}
+func (v *V2CreatePipelineRequest) GetExporterID() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2createpipelinerequest
 // #endregion class-body-v2createpipelinerequest

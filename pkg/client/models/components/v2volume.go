@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -13,37 +12,15 @@ type V2Volume struct {
 	Balance *big.Int `json:"balance,omitempty"`
 }
 
-func (v V2Volume) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Volume) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Volume) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"input", "output"}); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Volume) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Volume) GetInput() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Input
-}
+func (v *V2Volume) GetInput() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Volume) GetOutput() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Output
-}
+func (v *V2Volume) GetOutput() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Volume) GetBalance() *big.Int {
-	if v == nil {
-		return nil
-	}
-	return v.Balance
-}
+func (v *V2Volume) GetBalance() *big.Int { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2volume
 // #endregion class-body-v2volume

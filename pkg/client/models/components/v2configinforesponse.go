@@ -7,19 +7,9 @@ type V2ConfigInfoResponse struct {
 	Version string `json:"version"`
 }
 
-func (v *V2ConfigInfoResponse) GetServer() string {
-	if v == nil {
-		return ""
-	}
-	return v.Server
-}
+func (v *V2ConfigInfoResponse) GetServer() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2ConfigInfoResponse) GetVersion() string {
-	if v == nil {
-		return ""
-	}
-	return v.Version
-}
+func (v *V2ConfigInfoResponse) GetVersion() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2configinforesponse
 // #endregion class-body-v2configinforesponse

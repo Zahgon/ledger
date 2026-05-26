@@ -17,36 +17,13 @@ type componentFacade struct {
 }
 
 func (e *componentFacade) GetConfig() pulumi.AnyOutput {
-	return pulumix.Apply(e.cmp.GetDSN(), func(dsn string) any {
-		return map[string]any{
-			"dsn": dsn,
-		}
-	}).Untyped().(pulumi.AnyOutput)
+	_ = "STUB: not implemented"
+	return *new(pulumi.AnyOutput)
 }
 
 func (b *componentFacade) GetDevBoxContainer(ctx context.Context) corev1.ContainerInput {
-	return corev1.ContainerArgs{
-		Name:  pulumi.String("clickhouse"),
-		Image: pulumi.String("clickhouse:25.1"),
-		Command: pulumi.StringArray{
-			pulumi.String("sleep"),
-		},
-		Args: pulumi.StringArray{
-			pulumi.String("infinity"),
-		},
-		Env: corev1.EnvVarArray{
-			corev1.EnvVarArgs{
-				Name: pulumi.String("CLICKHOUSE_URL"),
-				Value: b.cmp.GetDSN().
-					ToOutput(ctx).
-					Untyped().(pulumi.StringOutput),
-			},
-		},
-	}
+	_ = "STUB: not implemented"
+	return *new(corev1.ContainerInput)
 }
 
-func newComponentFacade(cmp dsnProvider) *componentFacade {
-	return &componentFacade{
-		cmp: cmp,
-	}
-}
+func newComponentFacade(cmp dsnProvider) *componentFacade { _ = "STUB: not implemented"; return nil }

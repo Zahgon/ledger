@@ -9,25 +9,13 @@ type V2ErrorResponse struct {
 }
 
 func (v *V2ErrorResponse) GetErrorCode() V2ErrorsEnum {
-	if v == nil {
-		return V2ErrorsEnum("")
-	}
-	return v.ErrorCode
+	_ = "STUB: not implemented"
+	return *new(V2ErrorsEnum)
 }
 
-func (v *V2ErrorResponse) GetErrorMessage() string {
-	if v == nil {
-		return ""
-	}
-	return v.ErrorMessage
-}
+func (v *V2ErrorResponse) GetErrorMessage() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2ErrorResponse) GetDetails() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Details
-}
+func (v *V2ErrorResponse) GetDetails() *string { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2errorresponse
 // #endregion class-body-v2errorresponse

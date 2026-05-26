@@ -7,12 +7,9 @@ import (
 	ledgerclient "github.com/formancehq/ledger/pkg/client"
 )
 
-func Client(srv *testservice.Service) *ledgerclient.Formance {
-	return ledgerclient.New(
-		ledgerclient.WithServerURL(testservice.GetServerURL(srv).String()),
-	)
-}
+func Client(srv *testservice.Service) *ledgerclient.Formance { _ = "STUB: not implemented"; return nil }
 
 func DeferClient(srv *deferred.Deferred[*testservice.Service]) *deferred.Deferred[*ledgerclient.Formance] {
-	return deferred.Map(srv, Client)
+	_ = "STUB: not implemented"
+	return nil
 }

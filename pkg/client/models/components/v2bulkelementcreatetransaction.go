@@ -2,10 +2,6 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2BulkElementCreateTransaction struct {
 	Action string             `json:"action"`
 	Ik     *string            `json:"ik,omitempty"`
@@ -13,35 +9,22 @@ type V2BulkElementCreateTransaction struct {
 }
 
 func (v V2BulkElementCreateTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementCreateTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"action"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2BulkElementCreateTransaction) GetAction() string {
-	if v == nil {
-		return ""
-	}
-	return v.Action
-}
+func (v *V2BulkElementCreateTransaction) GetAction() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2BulkElementCreateTransaction) GetIk() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Ik
-}
+func (v *V2BulkElementCreateTransaction) GetIk() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2BulkElementCreateTransaction) GetData() *V2PostTransaction {
-	if v == nil {
-		return nil
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2bulkelementcreatetransaction

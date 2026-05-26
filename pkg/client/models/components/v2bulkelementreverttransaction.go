@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -15,42 +14,33 @@ type V2BulkElementRevertTransactionData struct {
 }
 
 func (v V2BulkElementRevertTransactionData) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementRevertTransactionData) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"id"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2BulkElementRevertTransactionData) GetID() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.ID
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2BulkElementRevertTransactionData) GetForce() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Force
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2BulkElementRevertTransactionData) GetAtEffectiveDate() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.AtEffectiveDate
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2BulkElementRevertTransactionData) GetMetadata() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Metadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2bulkelementreverttransactiondata
@@ -63,35 +53,22 @@ type V2BulkElementRevertTransaction struct {
 }
 
 func (v V2BulkElementRevertTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementRevertTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"action"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2BulkElementRevertTransaction) GetAction() string {
-	if v == nil {
-		return ""
-	}
-	return v.Action
-}
+func (v *V2BulkElementRevertTransaction) GetAction() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2BulkElementRevertTransaction) GetIk() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Ik
-}
+func (v *V2BulkElementRevertTransaction) GetIk() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2BulkElementRevertTransaction) GetData() *V2BulkElementRevertTransactionData {
-	if v == nil {
-		return nil
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2bulkelementreverttransaction

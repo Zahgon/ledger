@@ -2,11 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type V2ErrorsEnum string
 
 const (
@@ -32,57 +27,6 @@ const (
 	V2ErrorsEnumOutdatedSchema      V2ErrorsEnum = "OUTDATED_SCHEMA"
 )
 
-func (e V2ErrorsEnum) ToPointer() *V2ErrorsEnum {
-	return &e
-}
-func (e *V2ErrorsEnum) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "INTERNAL":
-		fallthrough
-	case "INSUFFICIENT_FUND":
-		fallthrough
-	case "VALIDATION":
-		fallthrough
-	case "CONFLICT":
-		fallthrough
-	case "COMPILATION_FAILED":
-		fallthrough
-	case "METADATA_OVERRIDE":
-		fallthrough
-	case "NOT_FOUND":
-		fallthrough
-	case "REVERT_OCCURRING":
-		fallthrough
-	case "ALREADY_REVERT":
-		fallthrough
-	case "NO_POSTINGS":
-		fallthrough
-	case "LEDGER_NOT_FOUND":
-		fallthrough
-	case "IMPORT":
-		fallthrough
-	case "TIMEOUT":
-		fallthrough
-	case "BULK_SIZE_EXCEEDED":
-		fallthrough
-	case "INTERPRETER_PARSE":
-		fallthrough
-	case "INTERPRETER_RUNTIME":
-		fallthrough
-	case "LEDGER_ALREADY_EXISTS":
-		fallthrough
-	case "SCHEMA_ALREADY_EXISTS":
-		fallthrough
-	case "SCHEMA_NOT_SPECIFIED":
-		fallthrough
-	case "OUTDATED_SCHEMA":
-		*e = V2ErrorsEnum(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2ErrorsEnum: %v", v)
-	}
-}
+func (e V2ErrorsEnum) ToPointer() *V2ErrorsEnum { _ = "STUB: not implemented"; return nil }
+
+func (e *V2ErrorsEnum) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }

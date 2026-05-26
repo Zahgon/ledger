@@ -3,10 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"errors"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -18,24 +14,9 @@ const (
 	TargetTypeTransaction TargetType = "TRANSACTION"
 )
 
-func (e TargetType) ToPointer() *TargetType {
-	return &e
-}
-func (e *TargetType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "ACCOUNT":
-		fallthrough
-	case "TRANSACTION":
-		*e = TargetType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for TargetType: %v", v)
-	}
-}
+func (e TargetType) ToPointer() *TargetType { _ = "STUB: not implemented"; return nil }
+
+func (e *TargetType) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 type TargetIDType string
 
@@ -51,54 +32,16 @@ type TargetID struct {
 	Type TargetIDType
 }
 
-func CreateTargetIDStr(str string) TargetID {
-	typ := TargetIDTypeStr
-
-	return TargetID{
-		Str:  &str,
-		Type: typ,
-	}
-}
+func CreateTargetIDStr(str string) TargetID { _ = "STUB: not implemented"; return *new(TargetID) }
 
 func CreateTargetIDBigint(bigint *big.Int) TargetID {
-	typ := TargetIDTypeBigint
-
-	return TargetID{
-		Bigint: bigint,
-		Type:   typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(TargetID)
 }
 
-func (u *TargetID) UnmarshalJSON(data []byte) error {
+func (u *TargetID) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-	var str string = ""
-	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
-		u.Str = &str
-		u.Type = TargetIDTypeStr
-		return nil
-	}
-
-	var bigint *big.Int = big.NewInt(0)
-	if err := utils.UnmarshalJSON(data, &bigint, "", true, nil); err == nil {
-		u.Bigint = bigint
-		u.Type = TargetIDTypeBigint
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TargetID", string(data))
-}
-
-func (u TargetID) MarshalJSON() ([]byte, error) {
-	if u.Str != nil {
-		return utils.MarshalJSON(u.Str, "", true)
-	}
-
-	if u.Bigint != nil {
-		return utils.MarshalJSON(u.Bigint, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type TargetID: all fields are null")
-}
+func (u TargetID) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // V2LogDataSetMetadata - Payload for SET_METADATA log entries. Contains the target entity and the metadata that was set.
 type V2LogDataSetMetadata struct {
@@ -109,35 +52,28 @@ type V2LogDataSetMetadata struct {
 }
 
 func (v V2LogDataSetMetadata) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2LogDataSetMetadata) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"targetType", "targetId", "metadata"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2LogDataSetMetadata) GetTargetType() TargetType {
-	if v == nil {
-		return TargetType("")
-	}
-	return v.TargetType
+	_ = "STUB: not implemented"
+	return *new(TargetType)
 }
 
 func (v *V2LogDataSetMetadata) GetTargetID() TargetID {
-	if v == nil {
-		return TargetID{}
-	}
-	return v.TargetID
+	_ = "STUB: not implemented"
+	return *new(TargetID)
 }
 
 func (v *V2LogDataSetMetadata) GetMetadata() map[string]string {
-	if v == nil {
-		return map[string]string{}
-	}
-	return v.Metadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2logdatasetmetadata

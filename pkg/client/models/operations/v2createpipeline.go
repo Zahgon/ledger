@@ -12,18 +12,11 @@ type V2CreatePipelineRequest struct {
 	V2CreatePipelineRequest *components.V2CreatePipelineRequest `request:"mediaType=application/json"`
 }
 
-func (v *V2CreatePipelineRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2CreatePipelineRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2CreatePipelineRequest) GetV2CreatePipelineRequest() *components.V2CreatePipelineRequest {
-	if v == nil {
-		return nil
-	}
-	return v.V2CreatePipelineRequest
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2createpipelinerequest
@@ -36,17 +29,13 @@ type V2CreatePipelineResponse struct {
 }
 
 func (v *V2CreatePipelineResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2CreatePipelineResponse) GetV2CreatePipelineResponse() *components.V2CreatePipelineResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2CreatePipelineResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2createpipelineresponse

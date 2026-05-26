@@ -10,30 +10,10 @@ type Script struct {
 	Metadata  map[string]any `json:"metadata,omitempty"`
 }
 
-func (s *Script) GetPlain() string {
-	if s == nil {
-		return ""
-	}
-	return s.Plain
-}
+func (s *Script) GetPlain() string { _ = "STUB: not implemented"; return "" }
 
-func (s *Script) GetVars() map[string]any {
-	if s == nil {
-		return nil
-	}
-	return s.Vars
-}
+func (s *Script) GetVars() map[string]any { _ = "STUB: not implemented"; return nil }
 
-func (s *Script) GetReference() *string {
-	if s == nil {
-		return nil
-	}
-	return s.Reference
-}
+func (s *Script) GetReference() *string { _ = "STUB: not implemented"; return nil }
 
-func (s *Script) GetMetadata() map[string]any {
-	if s == nil {
-		return nil
-	}
-	return s.Metadata
-}
+func (s *Script) GetMetadata() map[string]any { _ = "STUB: not implemented"; return nil }

@@ -20,46 +20,19 @@ type V2CreateBulkRequest struct {
 	RequestBody   []components.V2BulkElement `request:"mediaType=application/json"`
 }
 
-func (v *V2CreateBulkRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2CreateBulkRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2CreateBulkRequest) GetContinueOnFailure() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.ContinueOnFailure
-}
+func (v *V2CreateBulkRequest) GetContinueOnFailure() *bool { _ = "STUB: not implemented"; return nil }
 
-func (v *V2CreateBulkRequest) GetAtomic() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Atomic
-}
+func (v *V2CreateBulkRequest) GetAtomic() *bool { _ = "STUB: not implemented"; return nil }
 
-func (v *V2CreateBulkRequest) GetParallel() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Parallel
-}
+func (v *V2CreateBulkRequest) GetParallel() *bool { _ = "STUB: not implemented"; return nil }
 
-func (v *V2CreateBulkRequest) GetSchemaVersion() *string {
-	if v == nil {
-		return nil
-	}
-	return v.SchemaVersion
-}
+func (v *V2CreateBulkRequest) GetSchemaVersion() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2CreateBulkRequest) GetRequestBody() []components.V2BulkElement {
-	if v == nil {
-		return []components.V2BulkElement{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2createbulkrequest
@@ -72,17 +45,13 @@ type V2CreateBulkResponse struct {
 }
 
 func (v *V2CreateBulkResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2CreateBulkResponse) GetV2BulkResponse() *components.V2BulkResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2BulkResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2createbulkresponse

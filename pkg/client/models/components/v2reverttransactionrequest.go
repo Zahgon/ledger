@@ -7,10 +7,8 @@ type V2RevertTransactionRequest struct {
 }
 
 func (v *V2RevertTransactionRequest) GetMetadata() map[string]string {
-	if v == nil {
-		return nil
-	}
-	return v.Metadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2reverttransactionrequest

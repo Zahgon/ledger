@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 	"time"
 )
@@ -25,114 +24,49 @@ type V2Transaction struct {
 	Template                   *string                        `json:"template,omitempty"`
 }
 
-func (v V2Transaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Transaction) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Transaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"timestamp", "postings", "metadata", "id", "reverted"}); err != nil {
-		return err
-	}
+func (v *V2Transaction) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetInsertedAt() *time.Time { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetUpdatedAt() *time.Time { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetTimestamp() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
+
+func (v *V2Transaction) GetPostings() []V2Posting { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetReference() *string { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetMetadata() map[string]string { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetID() *big.Int { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetReverted() bool { _ = "STUB: not implemented"; return false }
+
+func (v *V2Transaction) GetRevertedAt() *time.Time { _ = "STUB: not implemented"; return nil }
+
+func (v *V2Transaction) GetPreCommitVolumes() map[string]map[string]V2Volume {
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2Transaction) GetInsertedAt() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.InsertedAt
-}
-
-func (v *V2Transaction) GetUpdatedAt() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.UpdatedAt
-}
-
-func (v *V2Transaction) GetTimestamp() time.Time {
-	if v == nil {
-		return time.Time{}
-	}
-	return v.Timestamp
-}
-
-func (v *V2Transaction) GetPostings() []V2Posting {
-	if v == nil {
-		return []V2Posting{}
-	}
-	return v.Postings
-}
-
-func (v *V2Transaction) GetReference() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Reference
-}
-
-func (v *V2Transaction) GetMetadata() map[string]string {
-	if v == nil {
-		return map[string]string{}
-	}
-	return v.Metadata
-}
-
-func (v *V2Transaction) GetID() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.ID
-}
-
-func (v *V2Transaction) GetReverted() bool {
-	if v == nil {
-		return false
-	}
-	return v.Reverted
-}
-
-func (v *V2Transaction) GetRevertedAt() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.RevertedAt
-}
-
-func (v *V2Transaction) GetPreCommitVolumes() map[string]map[string]V2Volume {
-	if v == nil {
-		return nil
-	}
-	return v.PreCommitVolumes
-}
-
 func (v *V2Transaction) GetPostCommitVolumes() map[string]map[string]V2Volume {
-	if v == nil {
-		return nil
-	}
-	return v.PostCommitVolumes
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2Transaction) GetPreCommitEffectiveVolumes() map[string]map[string]V2Volume {
-	if v == nil {
-		return nil
-	}
-	return v.PreCommitEffectiveVolumes
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2Transaction) GetPostCommitEffectiveVolumes() map[string]map[string]V2Volume {
-	if v == nil {
-		return nil
-	}
-	return v.PostCommitEffectiveVolumes
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (v *V2Transaction) GetTemplate() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Template
-}
+func (v *V2Transaction) GetTemplate() *string { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2transaction
 // #endregion class-body-v2transaction

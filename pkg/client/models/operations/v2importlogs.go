@@ -13,18 +13,11 @@ type V2ImportLogsRequest struct {
 	V2ImportLogsRequest any `request:"mediaType=application/octet-stream"`
 }
 
-func (v *V2ImportLogsRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2ImportLogsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2ImportLogsRequest) GetV2ImportLogsRequest() any {
-	if v == nil {
-		return nil
-	}
-	return v.V2ImportLogsRequest
+	_ = "STUB: not implemented"
+	return *new(any)
 }
 
 // #region class-body-v2importlogsrequest
@@ -35,10 +28,8 @@ type V2ImportLogsResponse struct {
 }
 
 func (v *V2ImportLogsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 // #region class-body-v2importlogsresponse

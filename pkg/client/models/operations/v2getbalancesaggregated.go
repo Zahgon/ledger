@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2GetBalancesAggregatedRequest struct {
@@ -18,42 +18,27 @@ type V2GetBalancesAggregatedRequest struct {
 }
 
 func (v V2GetBalancesAggregatedRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2GetBalancesAggregatedRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2GetBalancesAggregatedRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2GetBalancesAggregatedRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2GetBalancesAggregatedRequest) GetPit() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.Pit
-}
+func (v *V2GetBalancesAggregatedRequest) GetPit() *time.Time { _ = "STUB: not implemented"; return nil }
 
 func (v *V2GetBalancesAggregatedRequest) GetUseInsertionDate() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.UseInsertionDate
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2GetBalancesAggregatedRequest) GetRequestBody() map[string]any {
-	if v == nil {
-		return map[string]any{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getbalancesaggregatedrequest
@@ -66,17 +51,13 @@ type V2GetBalancesAggregatedResponse struct {
 }
 
 func (v *V2GetBalancesAggregatedResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetBalancesAggregatedResponse) GetV2AggregateBalancesResponse() *components.V2AggregateBalancesResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2AggregateBalancesResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getbalancesaggregatedresponse

@@ -1,12 +1,9 @@
 package ledger
 
 import (
-	"slices"
-
 	"github.com/uptrace/bun"
 
 	"github.com/formancehq/go-libs/v5/pkg/storage/bun/paginate"
-	"github.com/formancehq/go-libs/v5/pkg/types/collections"
 	"github.com/formancehq/go-libs/v5/pkg/types/time"
 )
 
@@ -27,35 +24,9 @@ type Move struct {
 type Moves []*Move
 
 func (m Moves) ComputePostCommitEffectiveVolumes() PostCommitVolumes {
-	type key struct {
-		Account string
-		Asset   string
-	}
-
-	visited := collections.Set[key]{}
-
-	// We need to find the more recent move for each account/asset.
-	// We will iterate on moves by starting by the more recent.
-	slices.Reverse(m)
-
-	ret := PostCommitVolumes{}
-	for _, move := range m {
-		if visited.Contains(key{
-			Account: move.Account,
-			Asset:   move.Asset,
-		}) {
-			continue
-		}
-		ret = ret.Merge(PostCommitVolumes{
-			move.Account: VolumesByAssets{
-				move.Asset: *move.PostCommitEffectiveVolumes,
-			},
-		})
-		visited.Put(key{
-			Account: move.Account,
-			Asset:   move.Asset,
-		})
-	}
-
-	return ret
+	_ = "STUB: not implemented"
+	return *new(PostCommitVolumes)
 }
+
+// We need to find the more recent move for each account/asset.
+// We will iterate on moves by starting by the more recent.

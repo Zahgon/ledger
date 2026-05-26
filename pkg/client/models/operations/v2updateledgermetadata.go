@@ -12,18 +12,11 @@ type V2UpdateLedgerMetadataRequest struct {
 	RequestBody map[string]string `request:"mediaType=application/json"`
 }
 
-func (v *V2UpdateLedgerMetadataRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2UpdateLedgerMetadataRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 func (v *V2UpdateLedgerMetadataRequest) GetRequestBody() map[string]string {
-	if v == nil {
-		return map[string]string{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2updateledgermetadatarequest
@@ -36,17 +29,13 @@ type V2UpdateLedgerMetadataResponse struct {
 }
 
 func (v *V2UpdateLedgerMetadataResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2UpdateLedgerMetadataResponse) GetV2ErrorResponse() *components.V2ErrorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2ErrorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2updateledgermetadataresponse

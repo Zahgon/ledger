@@ -11,12 +11,7 @@ type GetMappingRequest struct {
 	Ledger string `pathParam:"style=simple,explode=false,name=ledger"`
 }
 
-func (g *GetMappingRequest) GetLedger() string {
-	if g == nil {
-		return ""
-	}
-	return g.Ledger
-}
+func (g *GetMappingRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 type GetMappingResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -25,15 +20,11 @@ type GetMappingResponse struct {
 }
 
 func (g *GetMappingResponse) GetHTTPMeta() components.HTTPMetadata {
-	if g == nil {
-		return components.HTTPMetadata{}
-	}
-	return g.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (g *GetMappingResponse) GetMappingResponse() *components.MappingResponse {
-	if g == nil {
-		return nil
-	}
-	return g.MappingResponse
+	_ = "STUB: not implemented"
+	return nil
 }

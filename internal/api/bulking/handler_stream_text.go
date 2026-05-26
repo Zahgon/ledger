@@ -1,7 +1,6 @@
 package bulking
 
 import (
-	"bufio"
 	"net/http"
 )
 
@@ -15,76 +14,29 @@ type TextStreamBulkHandler struct {
 }
 
 func (h *TextStreamBulkHandler) GetChannels(_ http.ResponseWriter, r *http.Request) (Bulk, chan BulkElementResult, bool) {
-
-	h.channel = make(Bulk)
-	h.receive = make(chan BulkElementResult)
-	h.terminated = make(chan struct{})
-
-	go func() {
-		defer close(h.channel)
-
-		scanner := bufio.NewScanner(r.Body)
-
-		for {
-			select {
-			case <-r.Context().Done():
-				return
-			default:
-				nextElement, err := ParseTextStream(scanner)
-				if err != nil {
-					h.err = err
-					return
-				}
-
-				if nextElement == nil {
-					// stream terminated
-					return
-				}
-
-				h.actions = append(h.actions, nextElement.GetAction())
-				h.channel <- *nextElement
-			}
-		}
-	}()
-	go func() {
-		defer close(h.terminated)
-
-		for {
-			select {
-			case <-r.Context().Done():
-				return
-			case res, ok := <-h.receive:
-				if !ok {
-					return
-				}
-				h.results = append(h.results, res)
-			}
-		}
-	}()
-
-	return h.channel, h.receive, true
+	_ = "STUB: not implemented"
+	return *new(Bulk), nil, false
 }
+
+// stream terminated
 
 func (h *TextStreamBulkHandler) Terminate(w http.ResponseWriter, r *http.Request) {
-	select {
-	case <-h.terminated:
-		writeJSONResponse(w, h.actions, h.results, h.err)
-	case <-r.Context().Done():
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
-func NewTextStreamBulkHandler() *TextStreamBulkHandler {
-	return &TextStreamBulkHandler{}
-}
+func NewTextStreamBulkHandler() *TextStreamBulkHandler { _ = "STUB: not implemented"; return nil }
 
 type textStreamBulkHandlerFactory struct{}
 
 func (j textStreamBulkHandlerFactory) CreateBulkHandler() Handler {
-	return NewTextStreamBulkHandler()
+	_ = "STUB: not implemented"
+	return *new(Handler)
 }
 
 func NewTextStreamBulkHandlerFactory() HandlerFactory {
-	return &textStreamBulkHandlerFactory{}
+	_ = "STUB: not implemented"
+	return *new(HandlerFactory)
 }
 
 var _ HandlerFactory = (*textStreamBulkHandlerFactory)(nil)

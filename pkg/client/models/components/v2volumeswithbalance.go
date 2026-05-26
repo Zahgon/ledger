@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -16,50 +15,24 @@ type V2VolumesWithBalance struct {
 }
 
 func (v V2VolumesWithBalance) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2VolumesWithBalance) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"account", "asset", "input", "output", "balance"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2VolumesWithBalance) GetAccount() string {
-	if v == nil {
-		return ""
-	}
-	return v.Account
-}
+func (v *V2VolumesWithBalance) GetAccount() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2VolumesWithBalance) GetAsset() string {
-	if v == nil {
-		return ""
-	}
-	return v.Asset
-}
+func (v *V2VolumesWithBalance) GetAsset() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2VolumesWithBalance) GetInput() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Input
-}
+func (v *V2VolumesWithBalance) GetInput() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2VolumesWithBalance) GetOutput() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Output
-}
+func (v *V2VolumesWithBalance) GetOutput() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2VolumesWithBalance) GetBalance() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Balance
-}
+func (v *V2VolumesWithBalance) GetBalance() *big.Int { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2volumeswithbalance
 // #endregion class-body-v2volumeswithbalance

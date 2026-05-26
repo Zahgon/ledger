@@ -7,19 +7,9 @@ type V2CreateExporterRequest struct {
 	Config map[string]any `json:"config"`
 }
 
-func (v *V2CreateExporterRequest) GetDriver() string {
-	if v == nil {
-		return ""
-	}
-	return v.Driver
-}
+func (v *V2CreateExporterRequest) GetDriver() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2CreateExporterRequest) GetConfig() map[string]any {
-	if v == nil {
-		return map[string]any{}
-	}
-	return v.Config
-}
+func (v *V2CreateExporterRequest) GetConfig() map[string]any { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2createexporterrequest
 // #endregion class-body-v2createexporterrequest

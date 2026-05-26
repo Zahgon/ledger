@@ -10,48 +10,21 @@ type LogsCursorResponseCursor struct {
 	Data     []Log   `json:"data"`
 }
 
-func (l *LogsCursorResponseCursor) GetPageSize() int64 {
-	if l == nil {
-		return 0
-	}
-	return l.PageSize
-}
+func (l *LogsCursorResponseCursor) GetPageSize() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (l *LogsCursorResponseCursor) GetHasMore() bool {
-	if l == nil {
-		return false
-	}
-	return l.HasMore
-}
+func (l *LogsCursorResponseCursor) GetHasMore() bool { _ = "STUB: not implemented"; return false }
 
-func (l *LogsCursorResponseCursor) GetPrevious() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Previous
-}
+func (l *LogsCursorResponseCursor) GetPrevious() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *LogsCursorResponseCursor) GetNext() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Next
-}
+func (l *LogsCursorResponseCursor) GetNext() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *LogsCursorResponseCursor) GetData() []Log {
-	if l == nil {
-		return []Log{}
-	}
-	return l.Data
-}
+func (l *LogsCursorResponseCursor) GetData() []Log { _ = "STUB: not implemented"; return nil }
 
 type LogsCursorResponse struct {
 	Cursor LogsCursorResponseCursor `json:"cursor"`
 }
 
 func (l *LogsCursorResponse) GetCursor() LogsCursorResponseCursor {
-	if l == nil {
-		return LogsCursorResponseCursor{}
-	}
-	return l.Cursor
+	_ = "STUB: not implemented"
+	return *new(LogsCursorResponseCursor)
 }

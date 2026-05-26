@@ -1,12 +1,8 @@
 package bucket
 
 import (
-	"bytes"
 	"context"
 	_ "embed"
-	"errors"
-	"fmt"
-	"text/template"
 
 	"github.com/uptrace/bun"
 	"go.opentelemetry.io/otel/trace"
@@ -27,67 +23,43 @@ type DefaultBucket struct {
 }
 
 func (b *DefaultBucket) IsInitialized(ctx context.Context, db bun.IDB) (bool, error) {
-	_, err := GetMigrator(db, b.name).GetLastVersion(ctx)
-	if err == nil {
-		return true, nil
-	}
-	if errors.Is(err, migrations.ErrMissingVersionTable) {
-		return false, nil
-	}
-	return false, err
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 func (b *DefaultBucket) IsUpToDate(ctx context.Context, db bun.IDB) (bool, error) {
-	return GetMigrator(db, b.name).IsUpToDate(ctx)
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 func (b *DefaultBucket) Migrate(ctx context.Context, db bun.IDB, options ...migrations.Option) error {
-	return runMigrate(ctx, b.tracer, db, b.name, append(options, migrations.WithTracer(b.tracer))...)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (b *DefaultBucket) HasMinimalVersion(ctx context.Context, db bun.IDB) (bool, error) {
-	lastVersion, err := b.GetLastVersion(ctx, db)
-	if err != nil {
-		return false, err
-	}
-
-	return lastVersion >= MinimalSchemaVersion, nil
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 func (b *DefaultBucket) GetLastVersion(ctx context.Context, db bun.IDB) (int, error) {
-	return GetMigrator(db, b.name).GetLastVersion(ctx)
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
 func (b *DefaultBucket) GetMigrationsInfo(ctx context.Context, db bun.IDB) ([]migrations.Info, error) {
-	return GetMigrator(db, b.name).GetMigrations(ctx)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *DefaultBucket) AddLedger(ctx context.Context, db bun.IDB, l ledger.Ledger) error {
-
-	for _, setup := range ledgerSetups {
-		if l.Features.Match(setup.requireFeatures) {
-			tpl := template.Must(template.New("sql").Parse(setup.script))
-			buf := bytes.NewBuffer(nil)
-			if err := tpl.Execute(buf, l); err != nil {
-				return fmt.Errorf("executing template: %w", err)
-			}
-
-			_, err := db.ExecContext(ctx, buf.String())
-			if err != nil {
-				return fmt.Errorf("executing sql: %w", err)
-			}
-		}
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func NewDefault(tracer trace.Tracer, name string) *DefaultBucket {
-	return &DefaultBucket{
-
-		name:   name,
-		tracer: tracer,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ledgerSetup struct {

@@ -3,10 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"errors"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -19,22 +15,13 @@ const (
 )
 
 func (e V2LogDataDeleteMetadataTargetType) ToPointer() *V2LogDataDeleteMetadataTargetType {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2LogDataDeleteMetadataTargetType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "ACCOUNT":
-		fallthrough
-	case "TRANSACTION":
-		*e = V2LogDataDeleteMetadataTargetType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2LogDataDeleteMetadataTargetType: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type V2LogDataDeleteMetadataTargetIDType string
@@ -52,52 +39,23 @@ type V2LogDataDeleteMetadataTargetID struct {
 }
 
 func CreateV2LogDataDeleteMetadataTargetIDStr(str string) V2LogDataDeleteMetadataTargetID {
-	typ := V2LogDataDeleteMetadataTargetIDTypeStr
-
-	return V2LogDataDeleteMetadataTargetID{
-		Str:  &str,
-		Type: typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2LogDataDeleteMetadataTargetID)
 }
 
 func CreateV2LogDataDeleteMetadataTargetIDBigint(bigint *big.Int) V2LogDataDeleteMetadataTargetID {
-	typ := V2LogDataDeleteMetadataTargetIDTypeBigint
-
-	return V2LogDataDeleteMetadataTargetID{
-		Bigint: bigint,
-		Type:   typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2LogDataDeleteMetadataTargetID)
 }
 
 func (u *V2LogDataDeleteMetadataTargetID) UnmarshalJSON(data []byte) error {
-
-	var str string = ""
-	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
-		u.Str = &str
-		u.Type = V2LogDataDeleteMetadataTargetIDTypeStr
-		return nil
-	}
-
-	var bigint *big.Int = big.NewInt(0)
-	if err := utils.UnmarshalJSON(data, &bigint, "", true, nil); err == nil {
-		u.Bigint = bigint
-		u.Type = V2LogDataDeleteMetadataTargetIDTypeBigint
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for V2LogDataDeleteMetadataTargetID", string(data))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (u V2LogDataDeleteMetadataTargetID) MarshalJSON() ([]byte, error) {
-	if u.Str != nil {
-		return utils.MarshalJSON(u.Str, "", true)
-	}
-
-	if u.Bigint != nil {
-		return utils.MarshalJSON(u.Bigint, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type V2LogDataDeleteMetadataTargetID: all fields are null")
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // V2LogDataDeleteMetadata - Payload for DELETE_METADATA log entries. Contains the target entity and the metadata key that was deleted.
@@ -110,36 +68,26 @@ type V2LogDataDeleteMetadata struct {
 }
 
 func (v V2LogDataDeleteMetadata) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2LogDataDeleteMetadata) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"targetType", "targetId", "key"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2LogDataDeleteMetadata) GetTargetType() V2LogDataDeleteMetadataTargetType {
-	if v == nil {
-		return V2LogDataDeleteMetadataTargetType("")
-	}
-	return v.TargetType
+	_ = "STUB: not implemented"
+	return *new(V2LogDataDeleteMetadataTargetType)
 }
 
 func (v *V2LogDataDeleteMetadata) GetTargetID() V2LogDataDeleteMetadataTargetID {
-	if v == nil {
-		return V2LogDataDeleteMetadataTargetID{}
-	}
-	return v.TargetID
+	_ = "STUB: not implemented"
+	return *new(V2LogDataDeleteMetadataTargetID)
 }
 
-func (v *V2LogDataDeleteMetadata) GetKey() string {
-	if v == nil {
-		return ""
-	}
-	return v.Key
-}
+func (v *V2LogDataDeleteMetadata) GetKey() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2logdatadeletemetadata
 // #endregion class-body-v2logdatadeletemetadata

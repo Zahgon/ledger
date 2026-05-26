@@ -18,25 +18,13 @@ type CreateTransactionRequest struct {
 	PostTransaction components.PostTransaction `request:"mediaType=application/json"`
 }
 
-func (c *CreateTransactionRequest) GetLedger() string {
-	if c == nil {
-		return ""
-	}
-	return c.Ledger
-}
+func (c *CreateTransactionRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (c *CreateTransactionRequest) GetPreview() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.Preview
-}
+func (c *CreateTransactionRequest) GetPreview() *bool { _ = "STUB: not implemented"; return nil }
 
 func (c *CreateTransactionRequest) GetPostTransaction() components.PostTransaction {
-	if c == nil {
-		return components.PostTransaction{}
-	}
-	return c.PostTransaction
+	_ = "STUB: not implemented"
+	return *new(components.PostTransaction)
 }
 
 type CreateTransactionResponse struct {
@@ -47,22 +35,16 @@ type CreateTransactionResponse struct {
 }
 
 func (c *CreateTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if c == nil {
-		return components.HTTPMetadata{}
-	}
-	return c.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (c *CreateTransactionResponse) GetTransactionsResponse() *components.TransactionsResponse {
-	if c == nil {
-		return nil
-	}
-	return c.TransactionsResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *CreateTransactionResponse) GetHeaders() map[string][]string {
-	if c == nil {
-		return map[string][]string{}
-	}
-	return c.Headers
+	_ = "STUB: not implemented"
+	return nil
 }

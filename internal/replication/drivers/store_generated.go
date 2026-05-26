@@ -11,7 +11,6 @@ package drivers
 
 import (
 	context "context"
-	reflect "reflect"
 
 	ledger "github.com/formancehq/ledger/internal"
 	gomock "go.uber.org/mock/gomock"
@@ -30,28 +29,23 @@ type MockStoreMockRecorder struct {
 }
 
 // NewMockStore creates a new mock instance.
-func NewMockStore(ctrl *gomock.Controller) *MockStore {
-	mock := &MockStore{ctrl: ctrl}
-	mock.recorder = &MockStoreMockRecorder{mock}
-	return mock
-}
+func NewMockStore(ctrl *gomock.Controller) *MockStore { _ = "STUB: not implemented"; return nil }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockStore) EXPECT() *MockStoreMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// GetExporter mocks base method.
+	return nil
 }
 
-// GetExporter mocks base method.
 func (m *MockStore) GetExporter(ctx context.Context, id string) (*ledger.Exporter, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetExporter", ctx, id)
-	ret0, _ := ret[0].(*ledger.Exporter)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // GetExporter indicates an expected call of GetExporter.
 func (mr *MockStoreMockRecorder) GetExporter(ctx, id any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetExporter", reflect.TypeOf((*MockStore)(nil).GetExporter), ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }

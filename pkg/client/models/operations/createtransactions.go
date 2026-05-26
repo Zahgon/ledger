@@ -12,18 +12,11 @@ type CreateTransactionsRequest struct {
 	Transactions components.Transactions `request:"mediaType=application/json"`
 }
 
-func (c *CreateTransactionsRequest) GetLedger() string {
-	if c == nil {
-		return ""
-	}
-	return c.Ledger
-}
+func (c *CreateTransactionsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 func (c *CreateTransactionsRequest) GetTransactions() components.Transactions {
-	if c == nil {
-		return components.Transactions{}
-	}
-	return c.Transactions
+	_ = "STUB: not implemented"
+	return *new(components.Transactions)
 }
 
 type CreateTransactionsResponse struct {
@@ -33,15 +26,11 @@ type CreateTransactionsResponse struct {
 }
 
 func (c *CreateTransactionsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if c == nil {
-		return components.HTTPMetadata{}
-	}
-	return c.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (c *CreateTransactionsResponse) GetTransactionsResponse() *components.TransactionsResponse {
-	if c == nil {
-		return nil
-	}
-	return c.TransactionsResponse
+	_ = "STUB: not implemented"
+	return nil
 }

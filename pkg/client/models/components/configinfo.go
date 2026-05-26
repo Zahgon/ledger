@@ -8,23 +8,8 @@ type ConfigInfo struct {
 	Version string `json:"version"`
 }
 
-func (c *ConfigInfo) GetConfig() Config {
-	if c == nil {
-		return Config{}
-	}
-	return c.Config
-}
+func (c *ConfigInfo) GetConfig() Config { _ = "STUB: not implemented"; return *new(Config) }
 
-func (c *ConfigInfo) GetServer() string {
-	if c == nil {
-		return ""
-	}
-	return c.Server
-}
+func (c *ConfigInfo) GetServer() string { _ = "STUB: not implemented"; return "" }
 
-func (c *ConfigInfo) GetVersion() string {
-	if c == nil {
-		return ""
-	}
-	return c.Version
-}
+func (c *ConfigInfo) GetVersion() string { _ = "STUB: not implemented"; return "" }

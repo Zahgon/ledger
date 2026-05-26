@@ -2,10 +2,6 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 // V2LogDataInsertedSchema - Payload for INSERTED_SCHEMA log entries. Contains the schema that was inserted into the ledger.
 type V2LogDataInsertedSchema struct {
 	// Complete schema structure with metadata
@@ -13,21 +9,18 @@ type V2LogDataInsertedSchema struct {
 }
 
 func (v V2LogDataInsertedSchema) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2LogDataInsertedSchema) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"schema"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2LogDataInsertedSchema) GetSchema() V2Schema {
-	if v == nil {
-		return V2Schema{}
-	}
-	return v.Schema
+	_ = "STUB: not implemented"
+	return *new(V2Schema)
 }
 
 // #region class-body-v2logdatainsertedschema

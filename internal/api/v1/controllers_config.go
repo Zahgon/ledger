@@ -4,16 +4,8 @@ import (
 	_ "embed"
 	"net/http"
 
-	"github.com/formancehq/go-libs/v5/pkg/storage/bun/paginate"
-	"github.com/formancehq/go-libs/v5/pkg/transport/api"
-	"github.com/formancehq/go-libs/v5/pkg/types/collections"
-
-	ledger "github.com/formancehq/ledger/internal"
-	"github.com/formancehq/ledger/internal/api/common"
 	ledgercontroller "github.com/formancehq/ledger/internal/controller/ledger"
 	"github.com/formancehq/ledger/internal/controller/system"
-	storagecommon "github.com/formancehq/ledger/internal/storage/common"
-	systemstore "github.com/formancehq/ledger/internal/storage/system"
 )
 
 type ConfigInfo struct {
@@ -33,34 +25,6 @@ type LedgerStorage struct {
 }
 
 func GetInfo(systemController system.Controller, version string) func(w http.ResponseWriter, r *http.Request) {
-	return func(w http.ResponseWriter, r *http.Request) {
-
-		ledgerNames := make([]string, 0)
-		if err := storagecommon.Iterate(r.Context(), storagecommon.InitialPaginatedQuery[systemstore.ListLedgersQueryPayload]{
-			PageSize: 100,
-		},
-			systemController.ListLedgers,
-			func(cursor *paginate.Cursor[ledger.Ledger]) error {
-				ledgerNames = append(ledgerNames, collections.Map(cursor.Data, func(from ledger.Ledger) string {
-					return from.Name
-				})...)
-				return nil
-			},
-		); err != nil {
-			common.HandleCommonErrors(w, r, err)
-			return
-		}
-
-		api.Ok(w, ConfigInfo{
-			Server:  "ledger",
-			Version: version,
-			Config: &LedgerConfig{
-				SchemaEnforcementMode: systemController.GetSchemaEnforcementMode(r.Context()),
-				LedgerStorage: &LedgerStorage{
-					Driver:  "postgres",
-					Ledgers: ledgerNames,
-				},
-			},
-		})
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

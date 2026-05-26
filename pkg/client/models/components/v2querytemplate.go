@@ -2,10 +2,6 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2QueryTemplate struct {
 	Description *string                       `json:"description,omitempty"`
 	Resource    *V2QueryResource              `json:"resource,omitempty"`
@@ -14,51 +10,22 @@ type V2QueryTemplate struct {
 	Body        map[string]any                `json:"body,omitempty"`
 }
 
-func (v V2QueryTemplate) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2QueryTemplate) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2QueryTemplate) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+func (v *V2QueryTemplate) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (v *V2QueryTemplate) GetDescription() *string { _ = "STUB: not implemented"; return nil }
+
+func (v *V2QueryTemplate) GetResource() *V2QueryResource { _ = "STUB: not implemented"; return nil }
+
+func (v *V2QueryTemplate) GetParams() *V2QueryParams { _ = "STUB: not implemented"; return nil }
+
+func (v *V2QueryTemplate) GetVars() map[string]V2QueryTemplateVar {
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2QueryTemplate) GetDescription() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Description
-}
-
-func (v *V2QueryTemplate) GetResource() *V2QueryResource {
-	if v == nil {
-		return nil
-	}
-	return v.Resource
-}
-
-func (v *V2QueryTemplate) GetParams() *V2QueryParams {
-	if v == nil {
-		return nil
-	}
-	return v.Params
-}
-
-func (v *V2QueryTemplate) GetVars() map[string]V2QueryTemplateVar {
-	if v == nil {
-		return nil
-	}
-	return v.Vars
-}
-
-func (v *V2QueryTemplate) GetBody() map[string]any {
-	if v == nil {
-		return nil
-	}
-	return v.Body
-}
+func (v *V2QueryTemplate) GetBody() map[string]any { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2querytemplate
 // #endregion class-body-v2querytemplate

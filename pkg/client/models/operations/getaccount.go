@@ -17,19 +17,9 @@ type GetAccountRequest struct {
 	Address string `pathParam:"style=simple,explode=false,name=address"`
 }
 
-func (g *GetAccountRequest) GetLedger() string {
-	if g == nil {
-		return ""
-	}
-	return g.Ledger
-}
+func (g *GetAccountRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (g *GetAccountRequest) GetAddress() string {
-	if g == nil {
-		return ""
-	}
-	return g.Address
-}
+func (g *GetAccountRequest) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
 type GetAccountResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -38,15 +28,11 @@ type GetAccountResponse struct {
 }
 
 func (g *GetAccountResponse) GetHTTPMeta() components.HTTPMetadata {
-	if g == nil {
-		return components.HTTPMetadata{}
-	}
-	return g.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (g *GetAccountResponse) GetAccountResponse() *components.AccountResponse {
-	if g == nil {
-		return nil
-	}
-	return g.AccountResponse
+	_ = "STUB: not implemented"
+	return nil
 }

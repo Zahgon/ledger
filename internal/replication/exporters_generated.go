@@ -11,7 +11,6 @@ package replication
 
 import (
 	json "encoding/json"
-	reflect "reflect"
 
 	gomock "go.uber.org/mock/gomock"
 )
@@ -30,26 +29,25 @@ type MockConfigValidatorMockRecorder struct {
 
 // NewMockConfigValidator creates a new mock instance.
 func NewMockConfigValidator(ctrl *gomock.Controller) *MockConfigValidator {
-	mock := &MockConfigValidator{ctrl: ctrl}
-	mock.recorder = &MockConfigValidatorMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockConfigValidator) EXPECT() *MockConfigValidatorMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// ValidateConfig mocks base method.
+	return nil
 }
 
-// ValidateConfig mocks base method.
 func (m *MockConfigValidator) ValidateConfig(exporterName string, rawExporterConfig json.RawMessage) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateConfig", exporterName, rawExporterConfig)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateConfig indicates an expected call of ValidateConfig.
 func (mr *MockConfigValidatorMockRecorder) ValidateConfig(exporterName, rawExporterConfig any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateConfig", reflect.TypeOf((*MockConfigValidator)(nil).ValidateConfig), exporterName, rawExporterConfig)
+	_ = "STUB: not implemented"
+	return nil
 }

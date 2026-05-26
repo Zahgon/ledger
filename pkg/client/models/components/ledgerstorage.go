@@ -7,16 +7,6 @@ type LedgerStorage struct {
 	Ledgers []string `json:"ledgers"`
 }
 
-func (l *LedgerStorage) GetDriver() string {
-	if l == nil {
-		return ""
-	}
-	return l.Driver
-}
+func (l *LedgerStorage) GetDriver() string { _ = "STUB: not implemented"; return "" }
 
-func (l *LedgerStorage) GetLedgers() []string {
-	if l == nil {
-		return []string{}
-	}
-	return l.Ledgers
-}
+func (l *LedgerStorage) GetLedgers() []string { _ = "STUB: not implemented"; return nil }

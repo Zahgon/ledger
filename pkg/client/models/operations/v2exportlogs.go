@@ -3,8 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"io"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type V2ExportLogsRequest struct {
@@ -12,12 +13,7 @@ type V2ExportLogsRequest struct {
 	Ledger string `pathParam:"style=simple,explode=false,name=ledger"`
 }
 
-func (v *V2ExportLogsRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2ExportLogsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2exportlogsrequest
 // #endregion class-body-v2exportlogsrequest
@@ -30,17 +26,13 @@ type V2ExportLogsResponse struct {
 }
 
 func (v *V2ExportLogsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2ExportLogsResponse) GetBytes() io.ReadCloser {
-	if v == nil {
-		return nil
-	}
-	return v.Bytes
+	_ = "STUB: not implemented"
+	return *new(io.ReadCloser)
 }
 
 // #region class-body-v2exportlogsresponse

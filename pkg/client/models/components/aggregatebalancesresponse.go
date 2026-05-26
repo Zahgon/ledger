@@ -7,8 +7,6 @@ type AggregateBalancesResponse struct {
 }
 
 func (a *AggregateBalancesResponse) GetData() map[string]int64 {
-	if a == nil {
-		return map[string]int64{}
-	}
-	return a.Data
+	_ = "STUB: not implemented"
+	return nil
 }

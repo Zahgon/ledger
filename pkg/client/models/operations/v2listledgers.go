@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
@@ -28,49 +27,26 @@ type V2ListLedgersRequest struct {
 }
 
 func (v V2ListLedgersRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2ListLedgersRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2ListLedgersRequest) GetPageSize() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.PageSize
-}
+func (v *V2ListLedgersRequest) GetPageSize() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListLedgersRequest) GetCursor() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Cursor
-}
+func (v *V2ListLedgersRequest) GetCursor() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListLedgersRequest) GetIncludeDeleted() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.IncludeDeleted
-}
+func (v *V2ListLedgersRequest) GetIncludeDeleted() *bool { _ = "STUB: not implemented"; return nil }
 
-func (v *V2ListLedgersRequest) GetSort() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Sort
-}
+func (v *V2ListLedgersRequest) GetSort() *string { _ = "STUB: not implemented"; return nil }
 
 func (v *V2ListLedgersRequest) GetRequestBody() map[string]any {
-	if v == nil {
-		return map[string]any{}
-	}
-	return v.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listledgersrequest
@@ -83,17 +59,13 @@ type V2ListLedgersResponse struct {
 }
 
 func (v *V2ListLedgersResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2ListLedgersResponse) GetV2LedgerListResponse() *components.V2LedgerListResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2LedgerListResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listledgersresponse

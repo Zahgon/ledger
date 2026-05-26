@@ -2,11 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type V2TargetType string
 
 const (
@@ -14,21 +9,6 @@ const (
 	V2TargetTypeAccount     V2TargetType = "ACCOUNT"
 )
 
-func (e V2TargetType) ToPointer() *V2TargetType {
-	return &e
-}
-func (e *V2TargetType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "TRANSACTION":
-		fallthrough
-	case "ACCOUNT":
-		*e = V2TargetType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2TargetType: %v", v)
-	}
-}
+func (e V2TargetType) ToPointer() *V2TargetType { _ = "STUB: not implemented"; return nil }
+
+func (e *V2TargetType) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }

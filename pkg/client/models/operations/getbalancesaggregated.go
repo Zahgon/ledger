@@ -15,25 +15,13 @@ type GetBalancesAggregatedRequest struct {
 	UseInsertionDate *bool `queryParam:"style=form,explode=true,name=useInsertionDate"`
 }
 
-func (g *GetBalancesAggregatedRequest) GetLedger() string {
-	if g == nil {
-		return ""
-	}
-	return g.Ledger
-}
+func (g *GetBalancesAggregatedRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (g *GetBalancesAggregatedRequest) GetAddress() *string {
-	if g == nil {
-		return nil
-	}
-	return g.Address
-}
+func (g *GetBalancesAggregatedRequest) GetAddress() *string { _ = "STUB: not implemented"; return nil }
 
 func (g *GetBalancesAggregatedRequest) GetUseInsertionDate() *bool {
-	if g == nil {
-		return nil
-	}
-	return g.UseInsertionDate
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type GetBalancesAggregatedResponse struct {
@@ -43,15 +31,11 @@ type GetBalancesAggregatedResponse struct {
 }
 
 func (g *GetBalancesAggregatedResponse) GetHTTPMeta() components.HTTPMetadata {
-	if g == nil {
-		return components.HTTPMetadata{}
-	}
-	return g.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (g *GetBalancesAggregatedResponse) GetAggregateBalancesResponse() *components.AggregateBalancesResponse {
-	if g == nil {
-		return nil
-	}
-	return g.AggregateBalancesResponse
+	_ = "STUB: not implemented"
+	return nil
 }

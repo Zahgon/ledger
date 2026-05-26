@@ -13,15 +13,8 @@ type GetMetricsResponse struct {
 }
 
 func (g *GetMetricsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if g == nil {
-		return components.HTTPMetadata{}
-	}
-	return g.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
-func (g *GetMetricsResponse) GetObject() map[string]any {
-	if g == nil {
-		return nil
-	}
-	return g.Object
-}
+func (g *GetMetricsResponse) GetObject() map[string]any { _ = "STUB: not implemented"; return nil }

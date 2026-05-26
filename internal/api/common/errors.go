@@ -1,17 +1,7 @@
 package common
 
 import (
-	"errors"
 	"net/http"
-
-	"github.com/formancehq/go-libs/v5/pkg/observe"
-	logging "github.com/formancehq/go-libs/v5/pkg/observe/log"
-	"github.com/formancehq/go-libs/v5/pkg/storage/postgres"
-	"github.com/formancehq/go-libs/v5/pkg/transport/api"
-
-	ledgercontroller "github.com/formancehq/ledger/internal/controller/ledger"
-	storagecommon "github.com/formancehq/ledger/internal/storage/common"
-	"github.com/formancehq/ledger/internal/storage/ledger"
 )
 
 const (
@@ -36,52 +26,23 @@ const (
 )
 
 func HandleCommonErrors(w http.ResponseWriter, r *http.Request, err error) {
-	switch {
-	case errors.Is(err, postgres.ErrTooManyClient{}):
-		api.WriteErrorResponse(w, http.StatusServiceUnavailable, api.ErrorInternal, err)
-	case errors.Is(err, ledgercontroller.ErrSchemaNotSpecified{}):
-		api.BadRequest(w, ErrSchemaNotSpecified, err)
-	case errors.Is(err, ledgercontroller.ErrSchemaNotFound{}):
-		api.NotFound(w, err)
-	default:
-		InternalServerError(w, r, err)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func HandleCommonWriteErrors(w http.ResponseWriter, r *http.Request, err error) {
-	switch {
-	case errors.Is(err, ledgercontroller.ErrIdempotencyKeyConflict{}):
-		api.WriteErrorResponse(w, http.StatusConflict, ErrConflict, err)
-	case errors.Is(err, ledgercontroller.ErrInvalidIdempotencyInput{}):
-		api.BadRequest(w, ErrValidation, err)
-	case errors.Is(err, ledgercontroller.ErrNotFound):
-		api.NotFound(w, err)
-	case errors.Is(err, ledgercontroller.ErrSchemaValidationError{}):
-		api.BadRequest(w, ErrValidation, err)
-	case errors.Is(err, ledgercontroller.ErrSchemaNotSpecified{}):
-		api.BadRequest(w, ErrSchemaNotSpecified, err)
-	case errors.Is(err, ledgercontroller.ErrSchemaNotFound{}):
-		api.NotFound(w, err)
-	default:
-		HandleCommonErrors(w, r, err)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func HandleCommonPaginationErrors(w http.ResponseWriter, r *http.Request, err error) {
-	switch {
-	case errors.Is(err, storagecommon.ErrInvalidQuery{}) ||
-		errors.Is(err, ledger.ErrMissingFeature{}) ||
-		errors.Is(err, storagecommon.ErrNotPaginatedField{}) ||
-		errors.Is(err, ledgercontroller.ErrSchemaValidationError{}):
-		api.BadRequest(w, ErrValidation, err)
-	default:
-		HandleCommonErrors(w, r, err)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func InternalServerError(w http.ResponseWriter, r *http.Request, err error) {
-	observe.RecordError(r.Context(), err)
-	logging.FromContext(r.Context()).Error(err)
-	//nolint:staticcheck
-	api.WriteErrorResponse(w, http.StatusInternalServerError, api.ErrorInternal, errors.New("Internal error. Consult logs/traces to have more details."))
+	_ = "STUB: not implemented"
+	return
 }
+
+//nolint:staticcheck

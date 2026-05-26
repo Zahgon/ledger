@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -16,47 +15,30 @@ type AccountWithVolumesAndBalances struct {
 }
 
 func (a AccountWithVolumesAndBalances) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *AccountWithVolumesAndBalances) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (a *AccountWithVolumesAndBalances) GetAddress() string {
-	if a == nil {
-		return ""
-	}
-	return a.Address
-}
+func (a *AccountWithVolumesAndBalances) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
-func (a *AccountWithVolumesAndBalances) GetType() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Type
-}
+func (a *AccountWithVolumesAndBalances) GetType() *string { _ = "STUB: not implemented"; return nil }
 
 func (a *AccountWithVolumesAndBalances) GetMetadata() map[string]any {
-	if a == nil {
-		return nil
-	}
-	return a.Metadata
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *AccountWithVolumesAndBalances) GetVolumes() map[string]Volume {
-	if a == nil {
-		return nil
-	}
-	return a.Volumes
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *AccountWithVolumesAndBalances) GetBalances() map[string]*big.Int {
-	if a == nil {
-		return nil
-	}
-	return a.Balances
+	_ = "STUB: not implemented"
+	return nil
 }

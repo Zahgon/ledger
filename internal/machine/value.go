@@ -1,10 +1,5 @@
 package machine
 
-import (
-	"fmt"
-	"reflect"
-)
-
 type Type byte
 
 const (
@@ -19,28 +14,7 @@ const (
 	TypeFunding                    // (asset, []{amount, account})
 )
 
-func (t Type) String() string {
-	switch t {
-	case TypeAccount:
-		return "account"
-	case TypeAsset:
-		return "asset"
-	case TypeNumber:
-		return "number"
-	case TypeString:
-		return "string"
-	case TypeMonetary:
-		return "monetary"
-	case TypePortion:
-		return "portion"
-	case TypeAllotment:
-		return "allotment"
-	case TypeAmount:
-		return "amount"
-	default:
-		return "invalid type"
-	}
-}
+func (t Type) String() string { _ = "STUB: not implemented"; return "" }
 
 type Value interface {
 	GetType() Type
@@ -48,39 +22,7 @@ type Value interface {
 
 type String string
 
-func (String) GetType() Type { return TypeString }
-func (s String) String() string {
-	return fmt.Sprintf("\"%v\"", string(s))
-}
+func (String) GetType() Type    { _ = "STUB: not implemented"; return *new(Type) }
+func (s String) String() string { _ = "STUB: not implemented"; return "" }
 
-func ValueEquals(lhs, rhs Value) bool {
-	if reflect.TypeOf(lhs) != reflect.TypeOf(rhs) {
-		return false
-	}
-	if lhsn, ok := lhs.(*MonetaryInt); ok {
-		rhsn := rhs.(*MonetaryInt)
-		return lhsn.Equal(rhsn)
-	} else if lhsm, ok := lhs.(Monetary); ok {
-		rhsm := rhs.(Monetary)
-		return lhsm.Asset == rhsm.Asset && lhsm.Amount.Equal(rhsm.Amount)
-	} else if lhsa, ok := lhs.(Allotment); ok {
-		rhsa := rhs.(Allotment)
-		if len(lhsa) != len(rhsa) {
-			return false
-		}
-		for i := range lhsa {
-			if lhsa[i].Cmp(&rhsa[i]) != 0 {
-				return false
-			}
-		}
-	} else if lhsp, ok := lhs.(Portion); ok {
-		rhsp := rhs.(Portion)
-		return lhsp.Equals(rhsp)
-	} else if lhsf, ok := lhs.(Funding); ok {
-		rhsf := rhs.(Funding)
-		return lhsf.Equals(rhsf)
-	} else if lhs != rhs {
-		return false
-	}
-	return true
-}
+func ValueEquals(lhs, rhs Value) bool { _ = "STUB: not implemented"; return false }

@@ -10,16 +10,6 @@ type Contract struct {
 	Expr    Expr    `json:"expr"`
 }
 
-func (c *Contract) GetAccount() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Account
-}
+func (c *Contract) GetAccount() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *Contract) GetExpr() Expr {
-	if c == nil {
-		return Expr{}
-	}
-	return c.Expr
-}
+func (c *Contract) GetExpr() Expr { _ = "STUB: not implemented"; return *new(Expr) }

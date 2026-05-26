@@ -2,23 +2,12 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type DotSelf struct {
 }
 
-func (d DotSelf) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
+func (d DotSelf) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (d *DotSelf) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (d *DotSelf) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 // V2ChartSegment - Segment within a chart of accounts
 type V2ChartSegment struct {
@@ -29,50 +18,24 @@ type V2ChartSegment struct {
 	AdditionalProperties map[string]V2ChartSegment         `additionalProperties:"true" json:"-"`
 }
 
-func (v V2ChartSegment) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2ChartSegment) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2ChartSegment) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
+func (v *V2ChartSegment) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (v *V2ChartSegment) GetDotSelf() *DotSelf { _ = "STUB: not implemented"; return nil }
+
+func (v *V2ChartSegment) GetDotPattern() *string { _ = "STUB: not implemented"; return nil }
+
+func (v *V2ChartSegment) GetDotRules() *V2ChartAccountRules { _ = "STUB: not implemented"; return nil }
+
+func (v *V2ChartSegment) GetDotMetadata() map[string]V2ChartAccountMetadata {
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2ChartSegment) GetDotSelf() *DotSelf {
-	if v == nil {
-		return nil
-	}
-	return v.DotSelf
-}
-
-func (v *V2ChartSegment) GetDotPattern() *string {
-	if v == nil {
-		return nil
-	}
-	return v.DotPattern
-}
-
-func (v *V2ChartSegment) GetDotRules() *V2ChartAccountRules {
-	if v == nil {
-		return nil
-	}
-	return v.DotRules
-}
-
-func (v *V2ChartSegment) GetDotMetadata() map[string]V2ChartAccountMetadata {
-	if v == nil {
-		return nil
-	}
-	return v.DotMetadata
-}
-
 func (v *V2ChartSegment) GetAdditionalProperties() map[string]V2ChartSegment {
-	if v == nil {
-		return nil
-	}
-	return v.AdditionalProperties
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2chartsegment

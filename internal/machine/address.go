@@ -1,31 +1,17 @@
 package machine
 
-import "encoding/binary"
-
 // Address represents an address in the machine's resources, which include
 // constants (literals) and variables passed to the program
 type Address uint16
 
-func NewAddress(x uint16) Address {
-	return Address(x)
-}
+func NewAddress(x uint16) Address { _ = "STUB: not implemented"; return *new(Address) }
 
-func (a Address) ToBytes() []byte {
-	bytes := make([]byte, 2)
-	binary.LittleEndian.PutUint16(bytes, uint16(a))
-	return bytes
-}
+func (a Address) ToBytes() []byte { _ = "STUB: not implemented"; return nil }
 
 type Addresses []Address
 
-func (a Addresses) Len() int {
-	return len(a)
-}
+func (a Addresses) Len() int { _ = "STUB: not implemented"; return 0 }
 
-func (a Addresses) Less(i, j int) bool {
-	return a[i] < a[j]
-}
+func (a Addresses) Less(i, j int) bool { _ = "STUB: not implemented"; return false }
 
-func (a Addresses) Swap(i, j int) {
-	a[i], a[j] = a[j], a[i]
-}
+func (a Addresses) Swap(i, j int) { _ = "STUB: not implemented"; return }

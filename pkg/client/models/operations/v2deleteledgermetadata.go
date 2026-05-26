@@ -13,19 +13,9 @@ type V2DeleteLedgerMetadataRequest struct {
 	Key string `pathParam:"style=simple,explode=false,name=key"`
 }
 
-func (v *V2DeleteLedgerMetadataRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2DeleteLedgerMetadataRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2DeleteLedgerMetadataRequest) GetKey() string {
-	if v == nil {
-		return ""
-	}
-	return v.Key
-}
+func (v *V2DeleteLedgerMetadataRequest) GetKey() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2deleteledgermetadatarequest
 // #endregion class-body-v2deleteledgermetadatarequest
@@ -35,10 +25,8 @@ type V2DeleteLedgerMetadataResponse struct {
 }
 
 func (v *V2DeleteLedgerMetadataResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 // #region class-body-v2deleteledgermetadataresponse

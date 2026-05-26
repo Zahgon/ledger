@@ -6,28 +6,13 @@ type Storage struct {
 	Migrations []MigrationInfo `json:"migrations,omitempty"`
 }
 
-func (s *Storage) GetMigrations() []MigrationInfo {
-	if s == nil {
-		return nil
-	}
-	return s.Migrations
-}
+func (s *Storage) GetMigrations() []MigrationInfo { _ = "STUB: not implemented"; return nil }
 
 type LedgerInfo struct {
 	Name    *string  `json:"name,omitempty"`
 	Storage *Storage `json:"storage,omitempty"`
 }
 
-func (l *LedgerInfo) GetName() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Name
-}
+func (l *LedgerInfo) GetName() *string { _ = "STUB: not implemented"; return nil }
 
-func (l *LedgerInfo) GetStorage() *Storage {
-	if l == nil {
-		return nil
-	}
-	return l.Storage
-}
+func (l *LedgerInfo) GetStorage() *Storage { _ = "STUB: not implemented"; return nil }

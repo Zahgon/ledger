@@ -9,30 +9,10 @@ type ScriptResponse struct {
 	Transaction  *Transaction `json:"transaction,omitempty"`
 }
 
-func (s *ScriptResponse) GetErrorCode() *ErrorsEnum {
-	if s == nil {
-		return nil
-	}
-	return s.ErrorCode
-}
+func (s *ScriptResponse) GetErrorCode() *ErrorsEnum { _ = "STUB: not implemented"; return nil }
 
-func (s *ScriptResponse) GetErrorMessage() *string {
-	if s == nil {
-		return nil
-	}
-	return s.ErrorMessage
-}
+func (s *ScriptResponse) GetErrorMessage() *string { _ = "STUB: not implemented"; return nil }
 
-func (s *ScriptResponse) GetDetails() *string {
-	if s == nil {
-		return nil
-	}
-	return s.Details
-}
+func (s *ScriptResponse) GetDetails() *string { _ = "STUB: not implemented"; return nil }
 
-func (s *ScriptResponse) GetTransaction() *Transaction {
-	if s == nil {
-		return nil
-	}
-	return s.Transaction
-}
+func (s *ScriptResponse) GetTransaction() *Transaction { _ = "STUB: not implemented"; return nil }

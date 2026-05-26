@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"time"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 // Metadata - Filter transactions by metadata key value pairs. Nested objects can be used as seen in the example below.
@@ -36,71 +36,30 @@ type CountTransactionsRequest struct {
 }
 
 func (c CountTransactionsRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *CountTransactionsRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (c *CountTransactionsRequest) GetLedger() string {
-	if c == nil {
-		return ""
-	}
-	return c.Ledger
-}
+func (c *CountTransactionsRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (c *CountTransactionsRequest) GetReference() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Reference
-}
+func (c *CountTransactionsRequest) GetReference() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *CountTransactionsRequest) GetAccount() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Account
-}
+func (c *CountTransactionsRequest) GetAccount() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *CountTransactionsRequest) GetSource() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Source
-}
+func (c *CountTransactionsRequest) GetSource() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *CountTransactionsRequest) GetDestination() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Destination
-}
+func (c *CountTransactionsRequest) GetDestination() *string { _ = "STUB: not implemented"; return nil }
 
-func (c *CountTransactionsRequest) GetStartTime() *time.Time {
-	if c == nil {
-		return nil
-	}
-	return c.StartTime
-}
+func (c *CountTransactionsRequest) GetStartTime() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (c *CountTransactionsRequest) GetEndTime() *time.Time {
-	if c == nil {
-		return nil
-	}
-	return c.EndTime
-}
+func (c *CountTransactionsRequest) GetEndTime() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (c *CountTransactionsRequest) GetMetadata() *Metadata {
-	if c == nil {
-		return nil
-	}
-	return c.Metadata
-}
+func (c *CountTransactionsRequest) GetMetadata() *Metadata { _ = "STUB: not implemented"; return nil }
 
 type CountTransactionsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
@@ -108,15 +67,11 @@ type CountTransactionsResponse struct {
 }
 
 func (c *CountTransactionsResponse) GetHTTPMeta() components.HTTPMetadata {
-	if c == nil {
-		return components.HTTPMetadata{}
-	}
-	return c.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (c *CountTransactionsResponse) GetHeaders() map[string][]string {
-	if c == nil {
-		return map[string][]string{}
-	}
-	return c.Headers
+	_ = "STUB: not implemented"
+	return nil
 }

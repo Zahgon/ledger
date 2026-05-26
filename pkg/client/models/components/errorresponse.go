@@ -9,22 +9,10 @@ type ErrorResponse struct {
 }
 
 func (e *ErrorResponse) GetErrorCode() ErrorsEnum {
-	if e == nil {
-		return ErrorsEnum("")
-	}
-	return e.ErrorCode
+	_ = "STUB: not implemented"
+	return *new(ErrorsEnum)
 }
 
-func (e *ErrorResponse) GetErrorMessage() string {
-	if e == nil {
-		return ""
-	}
-	return e.ErrorMessage
-}
+func (e *ErrorResponse) GetErrorMessage() string { _ = "STUB: not implemented"; return "" }
 
-func (e *ErrorResponse) GetDetails() *string {
-	if e == nil {
-		return nil
-	}
-	return e.Details
-}
+func (e *ErrorResponse) GetDetails() *string { _ = "STUB: not implemented"; return nil }

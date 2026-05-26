@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 )
 
@@ -13,34 +12,12 @@ type Volume struct {
 	Balance *big.Int `json:"balance,omitempty"`
 }
 
-func (v Volume) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v Volume) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *Volume) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *Volume) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *Volume) GetInput() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Input
-}
+func (v *Volume) GetInput() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *Volume) GetOutput() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.Output
-}
+func (v *Volume) GetOutput() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *Volume) GetBalance() *big.Int {
-	if v == nil {
-		return nil
-	}
-	return v.Balance
-}
+func (v *Volume) GetBalance() *big.Int { _ = "STUB: not implemented"; return nil }

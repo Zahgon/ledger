@@ -3,9 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -16,24 +13,9 @@ const (
 	StateDone State = "DONE"
 )
 
-func (e State) ToPointer() *State {
-	return &e
-}
-func (e *State) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "TO DO":
-		fallthrough
-	case "DONE":
-		*e = State(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for State: %v", v)
-	}
-}
+func (e State) ToPointer() *State { _ = "STUB: not implemented"; return nil }
+
+func (e *State) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 type MigrationInfo struct {
 	Version *string    `json:"version,omitempty"`
@@ -42,41 +24,14 @@ type MigrationInfo struct {
 	State   *State     `json:"state,omitempty"`
 }
 
-func (m MigrationInfo) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(m, "", false)
-}
+func (m MigrationInfo) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (m *MigrationInfo) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (m *MigrationInfo) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (m *MigrationInfo) GetVersion() *string {
-	if m == nil {
-		return nil
-	}
-	return m.Version
-}
+func (m *MigrationInfo) GetVersion() *string { _ = "STUB: not implemented"; return nil }
 
-func (m *MigrationInfo) GetName() *string {
-	if m == nil {
-		return nil
-	}
-	return m.Name
-}
+func (m *MigrationInfo) GetName() *string { _ = "STUB: not implemented"; return nil }
 
-func (m *MigrationInfo) GetDate() *time.Time {
-	if m == nil {
-		return nil
-	}
-	return m.Date
-}
+func (m *MigrationInfo) GetDate() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (m *MigrationInfo) GetState() *State {
-	if m == nil {
-		return nil
-	}
-	return m.State
-}
+func (m *MigrationInfo) GetState() *State { _ = "STUB: not implemented"; return nil }

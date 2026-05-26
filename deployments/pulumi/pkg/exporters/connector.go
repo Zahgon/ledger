@@ -2,8 +2,6 @@ package exporters
 
 import (
 	"context"
-	"fmt"
-	"reflect"
 
 	corev1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/core/v1"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
@@ -24,17 +22,8 @@ type Factory[CONFIG any] interface {
 var exporterFactories = map[string]any{}
 
 func RegisterExporterFactory[CONFIG any](exporter Factory[CONFIG]) {
-	exporterFactories[exporter.Name()] = exporter
+	_ = "STUB: not implemented"
+	return
 }
 
-func GetExporterConfig(name string) (any, error) {
-	exporter, ok := exporterFactories[name]
-	if !ok {
-		return nil, fmt.Errorf("exporter %s not found", name)
-	}
-
-	m, _ := reflect.TypeOf(exporter).MethodByName("Setup")
-	cfg := m.Type.In(3)
-
-	return reflect.New(cfg).Interface(), nil
-}
+func GetExporterConfig(name string) (any, error) { _ = "STUB: not implemented"; return *new(any), nil }

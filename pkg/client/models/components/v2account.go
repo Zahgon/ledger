@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -17,64 +16,25 @@ type V2Account struct {
 	EffectiveVolumes map[string]V2Volume `json:"effectiveVolumes,omitempty"`
 }
 
-func (v V2Account) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Account) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Account) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"address", "metadata"}); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Account) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Account) GetAddress() string {
-	if v == nil {
-		return ""
-	}
-	return v.Address
-}
+func (v *V2Account) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Account) GetMetadata() map[string]string {
-	if v == nil {
-		return map[string]string{}
-	}
-	return v.Metadata
-}
+func (v *V2Account) GetMetadata() map[string]string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Account) GetInsertionDate() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.InsertionDate
-}
+func (v *V2Account) GetInsertionDate() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Account) GetUpdatedAt() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.UpdatedAt
-}
+func (v *V2Account) GetUpdatedAt() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Account) GetFirstUsage() *time.Time {
-	if v == nil {
-		return nil
-	}
-	return v.FirstUsage
-}
+func (v *V2Account) GetFirstUsage() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Account) GetVolumes() map[string]V2Volume {
-	if v == nil {
-		return nil
-	}
-	return v.Volumes
-}
+func (v *V2Account) GetVolumes() map[string]V2Volume { _ = "STUB: not implemented"; return nil }
 
 func (v *V2Account) GetEffectiveVolumes() map[string]V2Volume {
-	if v == nil {
-		return nil
-	}
-	return v.EffectiveVolumes
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2account

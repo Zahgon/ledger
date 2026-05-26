@@ -11,12 +11,7 @@ type V2ListPipelinesRequest struct {
 	Ledger string `pathParam:"style=simple,explode=false,name=ledger"`
 }
 
-func (v *V2ListPipelinesRequest) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2ListPipelinesRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
 // #region class-body-v2listpipelinesrequest
 // #endregion class-body-v2listpipelinesrequest
@@ -28,17 +23,13 @@ type V2ListPipelinesResponse struct {
 }
 
 func (v *V2ListPipelinesResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2ListPipelinesResponse) GetV2PipelinesCursorResponse() *components.V2PipelinesCursorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2PipelinesCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listpipelinesresponse

@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -12,19 +11,9 @@ type PostTransactionScript struct {
 	Vars  map[string]any `json:"vars,omitempty"`
 }
 
-func (p *PostTransactionScript) GetPlain() string {
-	if p == nil {
-		return ""
-	}
-	return p.Plain
-}
+func (p *PostTransactionScript) GetPlain() string { _ = "STUB: not implemented"; return "" }
 
-func (p *PostTransactionScript) GetVars() map[string]any {
-	if p == nil {
-		return nil
-	}
-	return p.Vars
-}
+func (p *PostTransactionScript) GetVars() map[string]any { _ = "STUB: not implemented"; return nil }
 
 type PostTransaction struct {
 	Timestamp *time.Time             `json:"timestamp,omitempty"`
@@ -34,48 +23,16 @@ type PostTransaction struct {
 	Metadata  map[string]any         `json:"metadata,omitempty"`
 }
 
-func (p PostTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(p, "", false)
-}
+func (p PostTransaction) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (p *PostTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (p *PostTransaction) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (p *PostTransaction) GetTimestamp() *time.Time {
-	if p == nil {
-		return nil
-	}
-	return p.Timestamp
-}
+func (p *PostTransaction) GetTimestamp() *time.Time { _ = "STUB: not implemented"; return nil }
 
-func (p *PostTransaction) GetPostings() []Posting {
-	if p == nil {
-		return nil
-	}
-	return p.Postings
-}
+func (p *PostTransaction) GetPostings() []Posting { _ = "STUB: not implemented"; return nil }
 
-func (p *PostTransaction) GetScript() *PostTransactionScript {
-	if p == nil {
-		return nil
-	}
-	return p.Script
-}
+func (p *PostTransaction) GetScript() *PostTransactionScript { _ = "STUB: not implemented"; return nil }
 
-func (p *PostTransaction) GetReference() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Reference
-}
+func (p *PostTransaction) GetReference() *string { _ = "STUB: not implemented"; return nil }
 
-func (p *PostTransaction) GetMetadata() map[string]any {
-	if p == nil {
-		return nil
-	}
-	return p.Metadata
-}
+func (p *PostTransaction) GetMetadata() map[string]any { _ = "STUB: not implemented"; return nil }

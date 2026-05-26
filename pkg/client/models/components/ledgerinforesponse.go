@@ -6,9 +6,4 @@ type LedgerInfoResponse struct {
 	Data *LedgerInfo `json:"data,omitempty"`
 }
 
-func (l *LedgerInfoResponse) GetData() *LedgerInfo {
-	if l == nil {
-		return nil
-	}
-	return l.Data
-}
+func (l *LedgerInfoResponse) GetData() *LedgerInfo { _ = "STUB: not implemented"; return nil }

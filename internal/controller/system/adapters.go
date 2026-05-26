@@ -19,28 +19,23 @@ type DefaultStorageDriverAdapter struct {
 }
 
 func (d *DefaultStorageDriverAdapter) OpenLedger(ctx context.Context, name string) (ledgercontroller.Store, *ledger.Ledger, error) {
-	store, l, err := d.Driver.OpenLedger(ctx, name)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	return NewDefaultStoreAdapter(store), l, nil
+	_ = "STUB: not implemented"
+	return *new(ledgercontroller.Store), nil, nil
 }
 
 func (d *DefaultStorageDriverAdapter) CreateLedger(ctx context.Context, l *ledger.Ledger) error {
-	_, err := d.Driver.CreateLedger(ctx, l)
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStorageDriverAdapter) GetSystemStore() Store {
-	return d.store
+	_ = "STUB: not implemented"
+	return *new(Store)
 }
 
 func NewControllerStorageDriverAdapter(d *driver.Driver, systemStore Store) *DefaultStorageDriverAdapter {
-	return &DefaultStorageDriverAdapter{
-		Driver: d,
-		store:  systemStore,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 var _ Driver = (*DefaultStorageDriverAdapter)(nil)
@@ -50,47 +45,38 @@ type DefaultStoreAdapter struct {
 }
 
 func (d *DefaultStoreAdapter) IsUpToDate(ctx context.Context) (bool, error) {
-	return d.HasMinimalVersion(ctx)
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 func (d *DefaultStoreAdapter) BeginTX(ctx context.Context, opts *sql.TxOptions) (ledgercontroller.Store, *bun.Tx, error) {
-	store, tx, err := d.Store.BeginTX(ctx, opts)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	return &DefaultStoreAdapter{
-		Store: store,
-	}, tx, nil
+	_ = "STUB: not implemented"
+	return *new(ledgercontroller.Store), nil, nil
 }
 
 func (d *DefaultStoreAdapter) Commit(ctx context.Context) error {
-	return d.Store.Commit(ctx)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStoreAdapter) Rollback(ctx context.Context) error {
-	return d.Store.Rollback(ctx)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStoreAdapter) AggregatedBalances() common.Resource[ledger.AggregatedVolumes, ledger.GetAggregatedVolumesOptions] {
-	return d.AggregatedVolumes()
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (d *DefaultStoreAdapter) LockLedger(ctx context.Context) (ledgercontroller.Store, bun.IDB, func() error, error) {
-	lockLedger, conn, release, err := d.Store.LockLedger(ctx)
-	if err != nil {
-		return nil, nil, nil, err
-	}
-
-	return &DefaultStoreAdapter{
-		Store: lockLedger,
-	}, conn, release, nil
+	_ = "STUB: not implemented"
+	return *new(ledgercontroller.Store), *new(bun.IDB), nil, nil
 }
 
 func NewDefaultStoreAdapter(store *ledgerstore.Store) *DefaultStoreAdapter {
-	return &DefaultStoreAdapter{
-		Store: store,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 var _ ledgercontroller.Store = (*DefaultStoreAdapter)(nil)

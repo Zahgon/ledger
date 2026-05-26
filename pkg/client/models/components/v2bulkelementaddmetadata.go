@@ -2,47 +2,21 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type Data struct {
 	TargetID   V2TargetID        `json:"targetId"`
 	TargetType V2TargetType      `json:"targetType"`
 	Metadata   map[string]string `json:"metadata"`
 }
 
-func (d Data) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(d, "", false)
-}
+func (d Data) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (d *Data) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"targetId", "targetType", "metadata"}); err != nil {
-		return err
-	}
-	return nil
-}
+func (d *Data) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (d *Data) GetTargetID() V2TargetID {
-	if d == nil {
-		return V2TargetID{}
-	}
-	return d.TargetID
-}
+func (d *Data) GetTargetID() V2TargetID { _ = "STUB: not implemented"; return *new(V2TargetID) }
 
-func (d *Data) GetTargetType() V2TargetType {
-	if d == nil {
-		return V2TargetType("")
-	}
-	return d.TargetType
-}
+func (d *Data) GetTargetType() V2TargetType { _ = "STUB: not implemented"; return *new(V2TargetType) }
 
-func (d *Data) GetMetadata() map[string]string {
-	if d == nil {
-		return map[string]string{}
-	}
-	return d.Metadata
-}
+func (d *Data) GetMetadata() map[string]string { _ = "STUB: not implemented"; return nil }
 
 type V2BulkElementAddMetadata struct {
 	Action string  `json:"action"`
@@ -51,36 +25,20 @@ type V2BulkElementAddMetadata struct {
 }
 
 func (v V2BulkElementAddMetadata) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2BulkElementAddMetadata) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"action"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2BulkElementAddMetadata) GetAction() string {
-	if v == nil {
-		return ""
-	}
-	return v.Action
-}
+func (v *V2BulkElementAddMetadata) GetAction() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2BulkElementAddMetadata) GetIk() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Ik
-}
+func (v *V2BulkElementAddMetadata) GetIk() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2BulkElementAddMetadata) GetData() *Data {
-	if v == nil {
-		return nil
-	}
-	return v.Data
-}
+func (v *V2BulkElementAddMetadata) GetData() *Data { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2bulkelementaddmetadata
 // #endregion class-body-v2bulkelementaddmetadata

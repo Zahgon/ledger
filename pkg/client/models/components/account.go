@@ -8,23 +8,8 @@ type Account struct {
 	Metadata map[string]any `json:"metadata,omitempty"`
 }
 
-func (a *Account) GetAddress() string {
-	if a == nil {
-		return ""
-	}
-	return a.Address
-}
+func (a *Account) GetAddress() string { _ = "STUB: not implemented"; return "" }
 
-func (a *Account) GetType() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Type
-}
+func (a *Account) GetType() *string { _ = "STUB: not implemented"; return nil }
 
-func (a *Account) GetMetadata() map[string]any {
-	if a == nil {
-		return nil
-	}
-	return a.Metadata
-}
+func (a *Account) GetMetadata() map[string]any { _ = "STUB: not implemented"; return nil }

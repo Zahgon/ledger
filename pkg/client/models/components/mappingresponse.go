@@ -6,9 +6,4 @@ type MappingResponse struct {
 	Data *Mapping `json:"data,omitempty"`
 }
 
-func (m *MappingResponse) GetData() *Mapping {
-	if m == nil {
-		return nil
-	}
-	return m.Data
-}
+func (m *MappingResponse) GetData() *Mapping { _ = "STUB: not implemented"; return nil }

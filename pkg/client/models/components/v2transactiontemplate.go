@@ -2,10 +2,6 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2TransactionTemplate struct {
 	Description *string `json:"description,omitempty"`
 	Script      string  `json:"script"`
@@ -14,36 +10,20 @@ type V2TransactionTemplate struct {
 }
 
 func (v V2TransactionTemplate) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2TransactionTemplate) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"script"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (v *V2TransactionTemplate) GetDescription() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Description
-}
+func (v *V2TransactionTemplate) GetDescription() *string { _ = "STUB: not implemented"; return nil }
 
-func (v *V2TransactionTemplate) GetScript() string {
-	if v == nil {
-		return ""
-	}
-	return v.Script
-}
+func (v *V2TransactionTemplate) GetScript() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2TransactionTemplate) GetRuntime() *Runtime {
-	if v == nil {
-		return nil
-	}
-	return v.Runtime
-}
+func (v *V2TransactionTemplate) GetRuntime() *Runtime { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2transactiontemplate
 // #endregion class-body-v2transactiontemplate

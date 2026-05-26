@@ -3,8 +3,6 @@
 package optionalnullable
 
 import (
-	"bytes"
-	"encoding/json"
 	"reflect"
 )
 
@@ -51,21 +49,14 @@ type OptionalNullable[T any] map[bool]*T
 //	hello := "hello"
 //	From(&hello)  // set to "hello"
 //	From[string](nil)       // set to null
-func From[T any](value *T) OptionalNullable[T] {
-	return map[bool]*T{
-		true: value,
-	}
-}
+func From[T any](value *T) OptionalNullable[T] { _ = "STUB: not implemented"; return nil }
 
 // IsNull returns true if the OptionalNullable is explicitly set to nil.
 // Returns false if the OptionalNullable is unset or has a value.
 //
 // Note: This differs from traditional null checks because unset fields
 // return false, not true. Use IsSet() to check if a field was provided.
-func (n OptionalNullable[T]) IsNull() bool {
-	v, ok := n[true]
-	return ok && v == nil
-}
+func (n OptionalNullable[T]) IsNull() bool { _ = "STUB: not implemented"; return false }
 
 // IsSet returns true if the OptionalNullable has been explicitly set (to either a value or nil).
 // Returns false if the OptionalNullable is unset (omitted from JSON).
@@ -73,10 +64,7 @@ func (n OptionalNullable[T]) IsNull() bool {
 // This is the key method for distinguishing between:
 // - Set to nil: IsSet() = true, IsNull() = true
 // - Unset: IsSet() = false, IsNull() = false
-func (n OptionalNullable[T]) IsSet() bool {
-	_, ok := n[true]
-	return ok
-}
+func (n OptionalNullable[T]) IsSet() bool { _ = "STUB: not implemented"; return false }
 
 // Get returns the internal pointer and whether the field was set.
 //
@@ -85,10 +73,7 @@ func (n OptionalNullable[T]) IsSet() bool {
 // - (nil, false): field was unset/omitted
 //
 // This method provides direct access to the internal pointer representation.
-func (n OptionalNullable[T]) Get() (*T, bool) {
-	v, ok := n[true]
-	return v, ok
-}
+func (n OptionalNullable[T]) Get() (*T, bool) { _ = "STUB: not implemented"; return nil, false }
 
 // GetOrZero returns the value and whether it was set.
 //
@@ -108,15 +93,8 @@ func (n OptionalNullable[T]) Get() (*T, bool) {
 //	    // Field has a value: val
 //	}
 func (n OptionalNullable[T]) GetOrZero() (T, bool) {
-	var zero T
-
-	if v, ok := n[true]; ok {
-		if v == nil {
-			return zero, true
-		}
-		return *v, true
-	}
-	return zero, false
+	_ = "STUB: not implemented"
+	return *new(T), false
 }
 
 // GetUntyped returns the value as interface{} and whether it was set.
@@ -128,12 +106,7 @@ func (n OptionalNullable[T]) GetOrZero() (T, bool) {
 // - (nil, true): field was explicitly set to nil
 // - (nil, false): field was unset/omitted
 func (n OptionalNullable[T]) GetUntyped() (interface{}, bool) {
-	if v, ok := n[true]; ok {
-		if v == nil {
-			return nil, true
-		}
-		return *v, true
-	}
+	_ = "STUB: not implemented"
 	return nil, false
 }
 
@@ -145,34 +118,29 @@ func (n OptionalNullable[T]) GetUntyped() (interface{}, bool) {
 //
 //	nullable.Set(ptrFrom("hello"))  // set to "hello"
 //	nullable.Set(nil)               // set to null
-func (n *OptionalNullable[T]) Set(value *T) {
-	*n = map[bool]*T{
-		true: value,
-	}
-}
+func (n *OptionalNullable[T]) Set(value *T) { _ = "STUB: not implemented"; return }
 
 // Unset removes the value, making the field unset/omitted.
 // After calling Unset(), IsSet() will return false and the field
 // will be omitted from JSON output when using omitempty.
 func (n *OptionalNullable[T]) Unset() {
-	*n = map[bool]*T{}
+	_ = "STUB: not implemented"
+
+	// MarshalJSON implements json.Marshaler.
+	//
+	// Behavior:
+	// - Unset fields: omitted from JSON when struct field has omitempty tag
+	// - Null fields: serialized as "null"
+	// - Value fields: serialized as the actual value
+	//
+	// The omitempty behavior works because an empty map is considered
+	// a zero value by Go's JSON package.
+	return
 }
 
-// MarshalJSON implements json.Marshaler.
-//
-// Behavior:
-// - Unset fields: omitted from JSON when struct field has omitempty tag
-// - Null fields: serialized as "null"
-// - Value fields: serialized as the actual value
-//
-// The omitempty behavior works because an empty map is considered
-// a zero value by Go's JSON package.
 func (n OptionalNullable[T]) MarshalJSON() ([]byte, error) {
-	if n.IsNull() {
-		return []byte("null"), nil
-	}
-
-	return json.Marshal(n[true])
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // UnmarshalJSON implements json.Unmarshaler.
@@ -182,15 +150,7 @@ func (n OptionalNullable[T]) MarshalJSON() ([]byte, error) {
 // - Any other value: sets the field to that value (IsSet=true, IsNull=false)
 // - Missing from JSON: field remains unset (IsSet=false, IsNull=false)
 func (n *OptionalNullable[T]) UnmarshalJSON(data []byte) error {
-	if bytes.Equal(data, []byte("null")) {
-		n.Set(nil)
-		return nil
-	}
-	var v T
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	n.Set(&v)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -216,18 +176,9 @@ type OptionalNullableInterface interface {
 //	    }
 //	}
 func AsOptionalNullable(v reflect.Value) (OptionalNullableInterface, bool) {
+	_ = "STUB: not implemented"
 	// Check if the value can be converted to an interface first
-	if !v.CanInterface() {
-		return nil, false
-	}
-
-	// Check if the underlying value is a nil map (unset nullable)
-	if v.Kind() == reflect.Map && v.IsNil() {
-		return nil, false
-	}
-
-	if nullable, ok := v.Interface().(OptionalNullableInterface); ok {
-		return nullable, true
-	}
-	return nil, false
+	return *new(OptionalNullableInterface), false
 }
+
+// Check if the underlying value is a nil map (unset nullable)

@@ -15,24 +15,18 @@ type V2GetInfoResponse struct {
 }
 
 func (v *V2GetInfoResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2GetInfoResponse) GetV2ConfigInfoResponse() *components.V2ConfigInfoResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2ConfigInfoResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2GetInfoResponse) GetV2ErrorResponse() *components.V2ErrorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2ErrorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2getinforesponse

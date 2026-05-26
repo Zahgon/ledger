@@ -13,17 +13,13 @@ type V2ListExportersResponse struct {
 }
 
 func (v *V2ListExportersResponse) GetHTTPMeta() components.HTTPMetadata {
-	if v == nil {
-		return components.HTTPMetadata{}
-	}
-	return v.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (v *V2ListExportersResponse) GetV2ExportersCursorResponse() *components.V2ExportersCursorResponse {
-	if v == nil {
-		return nil
-	}
-	return v.V2ExportersCursorResponse
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2listexportersresponse

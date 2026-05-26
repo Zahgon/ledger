@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -16,58 +15,21 @@ type V2Pipeline struct {
 	Enabled    *bool     `json:"enabled,omitempty"`
 }
 
-func (v V2Pipeline) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Pipeline) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Pipeline) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Pipeline) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Pipeline) GetLedger() string {
-	if v == nil {
-		return ""
-	}
-	return v.Ledger
-}
+func (v *V2Pipeline) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Pipeline) GetExporterID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ExporterID
-}
+func (v *V2Pipeline) GetExporterID() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Pipeline) GetID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ID
-}
+func (v *V2Pipeline) GetID() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Pipeline) GetCreatedAt() time.Time {
-	if v == nil {
-		return time.Time{}
-	}
-	return v.CreatedAt
-}
+func (v *V2Pipeline) GetCreatedAt() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
-func (v *V2Pipeline) GetLastLogID() *int64 {
-	if v == nil {
-		return nil
-	}
-	return v.LastLogID
-}
+func (v *V2Pipeline) GetLastLogID() *int64 { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Pipeline) GetEnabled() *bool {
-	if v == nil {
-		return nil
-	}
-	return v.Enabled
-}
+func (v *V2Pipeline) GetEnabled() *bool { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2pipeline
 // #endregion class-body-v2pipeline

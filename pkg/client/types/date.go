@@ -5,7 +5,6 @@ package types
 import (
 	"encoding/json"
 	"fmt"
-	"strings"
 	"time"
 )
 
@@ -21,70 +20,33 @@ var (
 )
 
 // NewDate returns an instance of Date from a time.Time.
-func NewDate(t time.Time) *Date {
-	d := DateFromTime(t)
-	return &d
-}
+func NewDate(t time.Time) *Date { _ = "STUB: not implemented"; return nil }
 
 // DateFromTime returns a Date from a time.Time.
 func DateFromTime(t time.Time) Date {
-	return Date{t}
+	_ = "STUB: not implemented"
+
+	// NewDateFromString returns an instance of Date from a string formatted as "2006-01-02".
+	return *new(Date)
 }
 
-// NewDateFromString returns an instance of Date from a string formatted as "2006-01-02".
-func NewDateFromString(str string) (*Date, error) {
-	d, err := DateFromString(str)
-	if err != nil {
-		return nil, err
-	}
-
-	return &d, nil
-}
+func NewDateFromString(str string) (*Date, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // DateFromString returns a Date from a string formatted as "2006-01-02".
-func DateFromString(str string) (Date, error) {
-	var d Date
-	var err error
-
-	d.Time, err = time.Parse("2006-01-02", str)
-	return d, err
-}
+func DateFromString(str string) (Date, error) { _ = "STUB: not implemented"; return *new(Date), nil }
 
 // MustNewDateFromString returns an instance of Date from a string formatted as "2006-01-02" or panics.
 // Avoid using this function in production code.
-func MustNewDateFromString(str string) *Date {
-	d := MustDateFromString(str)
-	return &d
-}
+func MustNewDateFromString(str string) *Date { _ = "STUB: not implemented"; return nil }
 
 // MustDateFromString returns a Date from a string formatted as "2006-01-02" or panics.
 // Avoid using this function in production code.
-func MustDateFromString(str string) Date {
-	d, err := DateFromString(str)
-	if err != nil {
-		panic(err)
-	}
-	return d
-}
+func MustDateFromString(str string) Date { _ = "STUB: not implemented"; return *new(Date) }
 
-func (d Date) GetTime() time.Time {
-	return d.Time
-}
+func (d Date) GetTime() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
-func (d Date) MarshalJSON() ([]byte, error) {
-	return []byte(fmt.Sprintf(`"%s"`, d.Time.Format("2006-01-02"))), nil
-}
+func (d Date) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (d *Date) UnmarshalJSON(data []byte) error {
-	var err error
+func (d *Date) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-	str := string(data)
-	str = strings.Trim(str, `"`)
-
-	d.Time, err = time.Parse("2006-01-02", str)
-	return err
-}
-
-func (d Date) String() string {
-	return d.Time.Format("2006-01-02")
-}
+func (d Date) String() string { _ = "STUB: not implemented"; return "" }

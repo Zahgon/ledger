@@ -1,8 +1,6 @@
 package machine
 
 import (
-	"errors"
-	"fmt"
 	"math/big"
 )
 
@@ -11,153 +9,60 @@ type Monetary struct {
 	Amount *MonetaryInt `json:"amount"`
 }
 
-func (Monetary) GetType() Type { return TypeMonetary }
+func (Monetary) GetType() Type { _ = "STUB: not implemented"; return *new(Type) }
 
-func (m Monetary) String() string {
-	if m.Amount == nil {
-		return fmt.Sprintf("[%s nil]", m.Asset)
-	}
-	amt := *m.Amount
-	return fmt.Sprintf("[%v %s]", m.Asset, amt.String())
-}
+func (m Monetary) String() string { _ = "STUB: not implemented"; return "" }
 
-func (m Monetary) GetAsset() Asset { return m.Asset }
+func (m Monetary) GetAsset() Asset { _ = "STUB: not implemented"; return *new(Asset) }
 
 var Zero = NewMonetaryInt(0)
 
-func ParseMonetary(mon Monetary) error {
-	if err := ValidateAsset(mon.Asset); err != nil {
-		return fmt.Errorf("asset '%s': %w", mon.Asset, err)
-	}
-	if mon.Amount == nil {
-		return fmt.Errorf("nil amount")
-	}
-	if mon.Amount.Ltz() {
-		return fmt.Errorf("negative amount")
-	}
-	return nil
-}
+func ParseMonetary(mon Monetary) error { _ = "STUB: not implemented"; return nil }
 
 type MonetaryInt big.Int
 
-func (MonetaryInt) GetType() Type { return TypeNumber }
+func (MonetaryInt) GetType() Type { _ = "STUB: not implemented"; return *new(Type) }
 
-func (a *MonetaryInt) Add(b *MonetaryInt) *MonetaryInt {
-	if a == nil {
-		a = (*MonetaryInt)(&big.Int{})
-	}
+func (a *MonetaryInt) Add(b *MonetaryInt) *MonetaryInt { _ = "STUB: not implemented"; return nil }
 
-	if b == nil {
-		b = (*MonetaryInt)(&big.Int{})
-	}
+func (a *MonetaryInt) Sub(b *MonetaryInt) *MonetaryInt { _ = "STUB: not implemented"; return nil }
 
-	return (*MonetaryInt)((&big.Int{}).Add((*big.Int)(a), (*big.Int)(b)))
-}
+func (a *MonetaryInt) Neg() *MonetaryInt { _ = "STUB: not implemented"; return nil }
 
-func (a *MonetaryInt) Sub(b *MonetaryInt) *MonetaryInt {
-	if a == nil {
-		a = (*MonetaryInt)(&big.Int{})
-	}
+func (a *MonetaryInt) OrZero() *MonetaryInt { _ = "STUB: not implemented"; return nil }
 
-	if b == nil {
-		b = (*MonetaryInt)(&big.Int{})
-	}
+func (a *MonetaryInt) Lte(b *MonetaryInt) bool { _ = "STUB: not implemented"; return false }
 
-	return (*MonetaryInt)((&big.Int{}).Sub((*big.Int)(a), (*big.Int)(b)))
-}
+func (a *MonetaryInt) Gte(b *MonetaryInt) bool { _ = "STUB: not implemented"; return false }
 
-func (a *MonetaryInt) Neg() *MonetaryInt {
-	return (*MonetaryInt)((&big.Int{}).Neg((*big.Int)(a)))
-}
+func (a *MonetaryInt) Lt(b *MonetaryInt) bool { _ = "STUB: not implemented"; return false }
 
-func (a *MonetaryInt) OrZero() *MonetaryInt {
-	if a == nil {
-		return NewMonetaryInt(0)
-	}
+func (a *MonetaryInt) Ltz() bool { _ = "STUB: not implemented"; return false }
 
-	return a
-}
+func (a *MonetaryInt) Gt(b *MonetaryInt) bool { _ = "STUB: not implemented"; return false }
 
-func (a *MonetaryInt) Lte(b *MonetaryInt) bool {
-	return (*big.Int)(a).Cmp((*big.Int)(b)) <= 0
-}
+func (a *MonetaryInt) Eq(b *MonetaryInt) bool { _ = "STUB: not implemented"; return false }
 
-func (a *MonetaryInt) Gte(b *MonetaryInt) bool {
-	return (*big.Int)(a).Cmp((*big.Int)(b)) >= 0
-}
+func (a *MonetaryInt) Equal(b *MonetaryInt) bool { _ = "STUB: not implemented"; return false }
 
-func (a *MonetaryInt) Lt(b *MonetaryInt) bool {
-	return (*big.Int)(a).Cmp((*big.Int)(b)) < 0
-}
+func (a *MonetaryInt) Cmp(b *MonetaryInt) int { _ = "STUB: not implemented"; return 0 }
 
-func (a *MonetaryInt) Ltz() bool {
-	return (*big.Int)(a).Cmp(new(big.Int)) < 0
-}
+func (a *MonetaryInt) Uint64() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (a *MonetaryInt) Gt(b *MonetaryInt) bool {
-	return (*big.Int)(a).Cmp((*big.Int)(b)) > 0
-}
+func (a *MonetaryInt) String() string { _ = "STUB: not implemented"; return "" }
 
-func (a *MonetaryInt) Eq(b *MonetaryInt) bool {
-	return (*big.Int)(a).Cmp((*big.Int)(b)) == 0
-}
+func (a *MonetaryInt) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (a *MonetaryInt) Equal(b *MonetaryInt) bool {
-	return (*big.Int)(a).Cmp((*big.Int)(b)) == 0
-}
+func (a *MonetaryInt) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (a *MonetaryInt) Cmp(b *MonetaryInt) int {
-	return (*big.Int)(a).Cmp((*big.Int)(b))
-}
+func (a *MonetaryInt) MarshalText() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (a *MonetaryInt) Uint64() uint64 {
-	return (*big.Int)(a).Uint64()
-}
+func (a *MonetaryInt) UnmarshalText(b []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (a *MonetaryInt) String() string {
-	if a == nil {
-		return "0"
-	}
+func (a *MonetaryInt) ToBigInt() *big.Int { _ = "STUB: not implemented"; return nil }
 
-	return (*big.Int)(a).String()
-}
+func NewMonetaryInt(i int64) *MonetaryInt { _ = "STUB: not implemented"; return nil }
 
-func (a *MonetaryInt) UnmarshalJSON(b []byte) error {
-	return (*big.Int)(a).UnmarshalJSON(b)
-}
+func NewMonetaryIntFromBigInt(v *big.Int) *MonetaryInt { _ = "STUB: not implemented"; return nil }
 
-func (a *MonetaryInt) MarshalJSON() ([]byte, error) {
-	if a == nil {
-		return []byte("0"), nil
-	}
-	return (*big.Int)(a).MarshalJSON()
-}
-
-func (a *MonetaryInt) MarshalText() ([]byte, error) {
-	return (*big.Int)(a).MarshalText()
-}
-
-func (a *MonetaryInt) UnmarshalText(b []byte) error {
-	return (*big.Int)(a).UnmarshalText(b)
-}
-
-func (a *MonetaryInt) ToBigInt() *big.Int {
-	return (*big.Int)(a)
-}
-
-func NewMonetaryInt(i int64) *MonetaryInt {
-	return (*MonetaryInt)(big.NewInt(i))
-}
-
-func NewMonetaryIntFromBigInt(v *big.Int) *MonetaryInt {
-	return (*MonetaryInt)(v)
-}
-
-func ParseMonetaryInt(s string) (*MonetaryInt, error) {
-	i, ok := (&big.Int{}).SetString(s, 10)
-	if !ok {
-		return nil, errors.New("invalid monetary int")
-	}
-
-	return (*MonetaryInt)(i), nil
-}
+func ParseMonetaryInt(s string) (*MonetaryInt, error) { _ = "STUB: not implemented"; return nil, nil }

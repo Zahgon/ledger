@@ -1,9 +1,7 @@
 package ledger
 
 import (
-	"fmt"
 	"regexp"
-	"slices"
 
 	"github.com/uptrace/bun"
 
@@ -29,53 +27,21 @@ type Ledger struct {
 	DeletedAt *time.Time `json:"deletedAt,omitempty" bun:"deleted_at,type:timestamp,nullzero"`
 }
 
-func (l Ledger) HasFeature(feature, value string) bool {
-	if err := features.ValidateFeatureWithValue(feature, value); err != nil {
-		panic(err)
-	}
-
-	return l.Features[feature] == value
-}
+func (l Ledger) HasFeature(feature, value string) bool { _ = "STUB: not implemented"; return false }
 
 func (l Ledger) WithMetadata(m metadata.Metadata) Ledger {
-	l.Metadata = m
-	return l
+	_ = "STUB: not implemented"
+	return *new(Ledger)
 }
 
 func New(name string, configuration Configuration) (*Ledger, error) {
-
-	if err := configuration.Validate(); err != nil {
-		return nil, err
-	}
-
-	if !ledgerNameFormat.MatchString(name) {
-		return nil, newErrInvalidLedgerName(name, fmt.Errorf("name must match format '%s'", ledgerNameFormat.String()))
-	}
-	if slices.Contains(reservedLedgerName, name) {
-		return nil, newErrInvalidLedgerName(name, fmt.Errorf("name '%s' is reserved", name))
-	}
-	if !bucketNameFormat.MatchString(configuration.Bucket) {
-		return nil, newErrInvalidBucketName(configuration.Bucket, fmt.Errorf("name must match format '%s'", bucketNameFormat.String()))
-	}
-
-	return &Ledger{
-		Configuration: configuration,
-		Name:          name,
-		State:         StateInitializing,
-	}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func NewWithDefaults(name string) (*Ledger, error) {
-	return New(name, NewDefaultConfiguration())
-}
+func NewWithDefaults(name string) (*Ledger, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func MustNewWithDefault(name string) Ledger {
-	ledger, err := NewWithDefaults(name)
-	if err != nil {
-		panic(err)
-	}
-	return *ledger
-}
+func MustNewWithDefault(name string) Ledger { _ = "STUB: not implemented"; return *new(Ledger) }
 
 const (
 	DefaultBucket = "_default"
@@ -99,35 +65,8 @@ type Configuration struct {
 	Features features.FeatureSet `json:"features" bun:"features,type:jsonb"`
 }
 
-func (c *Configuration) SetDefaults() {
-	if c.Bucket == "" {
-		c.Bucket = DefaultBucket
-	}
-	if c.Features == nil {
-		c.Features = map[string]string{}
-	}
+func (c *Configuration) SetDefaults() { _ = "STUB: not implemented"; return }
 
-	for key, value := range features.DefaultFeatures {
-		if _, ok := c.Features[key]; !ok {
-			c.Features[key] = value
-		}
-	}
-}
+func (c *Configuration) Validate() error { _ = "STUB: not implemented"; return nil }
 
-func (c *Configuration) Validate() error {
-	for feature, value := range c.Features {
-		if err := features.ValidateFeatureWithValue(feature, value); err != nil {
-			return err
-		}
-	}
-
-	return nil
-}
-
-func NewDefaultConfiguration() Configuration {
-	return Configuration{
-		Bucket:   DefaultBucket,
-		Metadata: metadata.Metadata{},
-		Features: features.DefaultFeatures,
-	}
-}
+func NewDefaultConfiguration() Configuration { _ = "STUB: not implemented"; return *new(Configuration) }

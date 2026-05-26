@@ -2,10 +2,6 @@
 
 package components
 
-import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 // V2LogDataRevertedTransaction - Payload for REVERTED_TRANSACTION log entries. Contains both the original reverted transaction and the new reverting transaction.
 type V2LogDataRevertedTransaction struct {
 	// Transaction structure as it appears in log payloads
@@ -15,28 +11,23 @@ type V2LogDataRevertedTransaction struct {
 }
 
 func (v V2LogDataRevertedTransaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2LogDataRevertedTransaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"revertedTransaction", "transaction"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2LogDataRevertedTransaction) GetRevertedTransaction() V2LogTransaction {
-	if v == nil {
-		return V2LogTransaction{}
-	}
-	return v.RevertedTransaction
+	_ = "STUB: not implemented"
+	return *new(V2LogTransaction)
 }
 
 func (v *V2LogDataRevertedTransaction) GetTransaction() V2LogTransaction {
-	if v == nil {
-		return V2LogTransaction{}
-	}
-	return v.Transaction
+	_ = "STUB: not implemented"
+	return *new(V2LogTransaction)
 }
 
 // #region class-body-v2logdatarevertedtransaction

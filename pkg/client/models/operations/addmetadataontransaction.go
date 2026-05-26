@@ -3,9 +3,9 @@
 package operations
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-	"github.com/formancehq/ledger/pkg/client/models/components"
 	"math/big"
+
+	"github.com/formancehq/ledger/pkg/client/models/components"
 )
 
 type AddMetadataOnTransactionRequest struct {
@@ -18,35 +18,22 @@ type AddMetadataOnTransactionRequest struct {
 }
 
 func (a AddMetadataOnTransactionRequest) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *AddMetadataOnTransactionRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (a *AddMetadataOnTransactionRequest) GetLedger() string {
-	if a == nil {
-		return ""
-	}
-	return a.Ledger
-}
+func (a *AddMetadataOnTransactionRequest) GetLedger() string { _ = "STUB: not implemented"; return "" }
 
-func (a *AddMetadataOnTransactionRequest) GetTxid() *big.Int {
-	if a == nil {
-		return big.NewInt(0)
-	}
-	return a.Txid
-}
+func (a *AddMetadataOnTransactionRequest) GetTxid() *big.Int { _ = "STUB: not implemented"; return nil }
 
 func (a *AddMetadataOnTransactionRequest) GetRequestBody() map[string]any {
-	if a == nil {
-		return nil
-	}
-	return a.RequestBody
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type AddMetadataOnTransactionResponse struct {
@@ -55,15 +42,11 @@ type AddMetadataOnTransactionResponse struct {
 }
 
 func (a *AddMetadataOnTransactionResponse) GetHTTPMeta() components.HTTPMetadata {
-	if a == nil {
-		return components.HTTPMetadata{}
-	}
-	return a.HTTPMeta
+	_ = "STUB: not implemented"
+	return *new(components.HTTPMetadata)
 }
 
 func (a *AddMetadataOnTransactionResponse) GetHeaders() map[string][]string {
-	if a == nil {
-		return map[string][]string{}
-	}
-	return a.Headers
+	_ = "STUB: not implemented"
+	return nil
 }

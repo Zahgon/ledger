@@ -6,9 +6,4 @@ type Transactions struct {
 	Transactions []TransactionData `json:"transactions"`
 }
 
-func (t *Transactions) GetTransactions() []TransactionData {
-	if t == nil {
-		return []TransactionData{}
-	}
-	return t.Transactions
-}
+func (t *Transactions) GetTransactions() []TransactionData { _ = "STUB: not implemented"; return nil }

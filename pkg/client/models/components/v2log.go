@@ -3,10 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"errors"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 	"time"
 )
@@ -22,30 +18,9 @@ const (
 	V2LogTypeInsertedSchema      V2LogType = "INSERTED_SCHEMA"
 )
 
-func (e V2LogType) ToPointer() *V2LogType {
-	return &e
-}
-func (e *V2LogType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "NEW_TRANSACTION":
-		fallthrough
-	case "SET_METADATA":
-		fallthrough
-	case "REVERTED_TRANSACTION":
-		fallthrough
-	case "DELETE_METADATA":
-		fallthrough
-	case "INSERTED_SCHEMA":
-		*e = V2LogType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2LogType: %v", v)
-	}
-}
+func (e V2LogType) ToPointer() *V2LogType { _ = "STUB: not implemented"; return nil }
+
+func (e *V2LogType) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 type V2LogDataType string
 
@@ -74,113 +49,33 @@ type V2LogData struct {
 }
 
 func CreateV2LogDataV2LogDataNewTransaction(v2LogDataNewTransaction V2LogDataNewTransaction) V2LogData {
-	typ := V2LogDataTypeV2LogDataNewTransaction
-
-	return V2LogData{
-		V2LogDataNewTransaction: &v2LogDataNewTransaction,
-		Type:                    typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2LogData)
 }
 
 func CreateV2LogDataV2LogDataSetMetadata(v2LogDataSetMetadata V2LogDataSetMetadata) V2LogData {
-	typ := V2LogDataTypeV2LogDataSetMetadata
-
-	return V2LogData{
-		V2LogDataSetMetadata: &v2LogDataSetMetadata,
-		Type:                 typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2LogData)
 }
 
 func CreateV2LogDataV2LogDataRevertedTransaction(v2LogDataRevertedTransaction V2LogDataRevertedTransaction) V2LogData {
-	typ := V2LogDataTypeV2LogDataRevertedTransaction
-
-	return V2LogData{
-		V2LogDataRevertedTransaction: &v2LogDataRevertedTransaction,
-		Type:                         typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2LogData)
 }
 
 func CreateV2LogDataV2LogDataDeleteMetadata(v2LogDataDeleteMetadata V2LogDataDeleteMetadata) V2LogData {
-	typ := V2LogDataTypeV2LogDataDeleteMetadata
-
-	return V2LogData{
-		V2LogDataDeleteMetadata: &v2LogDataDeleteMetadata,
-		Type:                    typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2LogData)
 }
 
 func CreateV2LogDataV2LogDataInsertedSchema(v2LogDataInsertedSchema V2LogDataInsertedSchema) V2LogData {
-	typ := V2LogDataTypeV2LogDataInsertedSchema
-
-	return V2LogData{
-		V2LogDataInsertedSchema: &v2LogDataInsertedSchema,
-		Type:                    typ,
-	}
+	_ = "STUB: not implemented"
+	return *new(V2LogData)
 }
 
-func (u *V2LogData) UnmarshalJSON(data []byte) error {
+func (u *V2LogData) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-	var v2LogDataSetMetadata V2LogDataSetMetadata = V2LogDataSetMetadata{}
-	if err := utils.UnmarshalJSON(data, &v2LogDataSetMetadata, "", true, nil); err == nil {
-		u.V2LogDataSetMetadata = &v2LogDataSetMetadata
-		u.Type = V2LogDataTypeV2LogDataSetMetadata
-		return nil
-	}
-
-	var v2LogDataDeleteMetadata V2LogDataDeleteMetadata = V2LogDataDeleteMetadata{}
-	if err := utils.UnmarshalJSON(data, &v2LogDataDeleteMetadata, "", true, nil); err == nil {
-		u.V2LogDataDeleteMetadata = &v2LogDataDeleteMetadata
-		u.Type = V2LogDataTypeV2LogDataDeleteMetadata
-		return nil
-	}
-
-	var v2LogDataNewTransaction V2LogDataNewTransaction = V2LogDataNewTransaction{}
-	if err := utils.UnmarshalJSON(data, &v2LogDataNewTransaction, "", true, nil); err == nil {
-		u.V2LogDataNewTransaction = &v2LogDataNewTransaction
-		u.Type = V2LogDataTypeV2LogDataNewTransaction
-		return nil
-	}
-
-	var v2LogDataRevertedTransaction V2LogDataRevertedTransaction = V2LogDataRevertedTransaction{}
-	if err := utils.UnmarshalJSON(data, &v2LogDataRevertedTransaction, "", true, nil); err == nil {
-		u.V2LogDataRevertedTransaction = &v2LogDataRevertedTransaction
-		u.Type = V2LogDataTypeV2LogDataRevertedTransaction
-		return nil
-	}
-
-	var v2LogDataInsertedSchema V2LogDataInsertedSchema = V2LogDataInsertedSchema{}
-	if err := utils.UnmarshalJSON(data, &v2LogDataInsertedSchema, "", true, nil); err == nil {
-		u.V2LogDataInsertedSchema = &v2LogDataInsertedSchema
-		u.Type = V2LogDataTypeV2LogDataInsertedSchema
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for V2LogData", string(data))
-}
-
-func (u V2LogData) MarshalJSON() ([]byte, error) {
-	if u.V2LogDataNewTransaction != nil {
-		return utils.MarshalJSON(u.V2LogDataNewTransaction, "", true)
-	}
-
-	if u.V2LogDataSetMetadata != nil {
-		return utils.MarshalJSON(u.V2LogDataSetMetadata, "", true)
-	}
-
-	if u.V2LogDataRevertedTransaction != nil {
-		return utils.MarshalJSON(u.V2LogDataRevertedTransaction, "", true)
-	}
-
-	if u.V2LogDataDeleteMetadata != nil {
-		return utils.MarshalJSON(u.V2LogDataDeleteMetadata, "", true)
-	}
-
-	if u.V2LogDataInsertedSchema != nil {
-		return utils.MarshalJSON(u.V2LogDataInsertedSchema, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type V2LogData: all fields are null")
-}
+func (u V2LogData) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // V2Log - Represents an immutable log entry in the ledger. Each log captures an atomic operation
 // with its full payload, enabling audit trails and event sourcing patterns.
@@ -206,58 +101,21 @@ type V2Log struct {
 	SchemaVersion *string `json:"schemaVersion,omitempty"`
 }
 
-func (v V2Log) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Log) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Log) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"id", "type", "data", "hash", "date"}); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Log) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Log) GetID() *big.Int {
-	if v == nil {
-		return big.NewInt(0)
-	}
-	return v.ID
-}
+func (v *V2Log) GetID() *big.Int { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Log) GetType() V2LogType {
-	if v == nil {
-		return V2LogType("")
-	}
-	return v.Type
-}
+func (v *V2Log) GetType() V2LogType { _ = "STUB: not implemented"; return *new(V2LogType) }
 
-func (v *V2Log) GetData() V2LogData {
-	if v == nil {
-		return V2LogData{}
-	}
-	return v.Data
-}
+func (v *V2Log) GetData() V2LogData { _ = "STUB: not implemented"; return *new(V2LogData) }
 
-func (v *V2Log) GetHash() string {
-	if v == nil {
-		return ""
-	}
-	return v.Hash
-}
+func (v *V2Log) GetHash() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Log) GetDate() time.Time {
-	if v == nil {
-		return time.Time{}
-	}
-	return v.Date
-}
+func (v *V2Log) GetDate() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
-func (v *V2Log) GetSchemaVersion() *string {
-	if v == nil {
-		return nil
-	}
-	return v.SchemaVersion
-}
+func (v *V2Log) GetSchemaVersion() *string { _ = "STUB: not implemented"; return nil }
 
 // #region class-body-v2log
 // #endregion class-body-v2log

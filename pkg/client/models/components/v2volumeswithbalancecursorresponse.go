@@ -2,12 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"fmt"
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
-)
-
 type V2VolumesWithBalanceCursorResponseResource string
 
 const (
@@ -15,20 +9,13 @@ const (
 )
 
 func (e V2VolumesWithBalanceCursorResponseResource) ToPointer() *V2VolumesWithBalanceCursorResponseResource {
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (e *V2VolumesWithBalanceCursorResponseResource) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "volumes":
-		*e = V2VolumesWithBalanceCursorResponseResource(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for V2VolumesWithBalanceCursorResponseResource: %v", v)
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type V2VolumesWithBalanceCursorResponseCursor struct {
@@ -40,49 +27,38 @@ type V2VolumesWithBalanceCursorResponseCursor struct {
 }
 
 func (v V2VolumesWithBalanceCursorResponseCursor) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2VolumesWithBalanceCursorResponseCursor) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"pageSize", "hasMore", "data"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2VolumesWithBalanceCursorResponseCursor) GetPageSize() int64 {
-	if v == nil {
-		return 0
-	}
-	return v.PageSize
+	_ = "STUB: not implemented"
+	return 0
 }
 
 func (v *V2VolumesWithBalanceCursorResponseCursor) GetHasMore() bool {
-	if v == nil {
-		return false
-	}
-	return v.HasMore
+	_ = "STUB: not implemented"
+	return false
 }
 
 func (v *V2VolumesWithBalanceCursorResponseCursor) GetPrevious() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Previous
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2VolumesWithBalanceCursorResponseCursor) GetNext() *string {
-	if v == nil {
-		return nil
-	}
-	return v.Next
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2VolumesWithBalanceCursorResponseCursor) GetData() []V2VolumesWithBalance {
-	if v == nil {
-		return []V2VolumesWithBalance{}
-	}
-	return v.Data
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // #region class-body-v2volumeswithbalancecursorresponsecursor
@@ -94,28 +70,23 @@ type V2VolumesWithBalanceCursorResponse struct {
 }
 
 func (v V2VolumesWithBalanceCursorResponse) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (v *V2VolumesWithBalanceCursorResponse) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, []string{"cursor"}); err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (v *V2VolumesWithBalanceCursorResponse) GetResource() *V2VolumesWithBalanceCursorResponseResource {
-	if v == nil {
-		return nil
-	}
-	return v.Resource
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (v *V2VolumesWithBalanceCursorResponse) GetCursor() V2VolumesWithBalanceCursorResponseCursor {
-	if v == nil {
-		return V2VolumesWithBalanceCursorResponseCursor{}
-	}
-	return v.Cursor
+	_ = "STUB: not implemented"
+	return *new(V2VolumesWithBalanceCursorResponseCursor)
 }
 
 // #region class-body-v2volumeswithbalancecursorresponse

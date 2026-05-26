@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"time"
 )
 
@@ -14,44 +13,17 @@ type V2Exporter struct {
 	CreatedAt time.Time      `json:"createdAt"`
 }
 
-func (v V2Exporter) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(v, "", false)
-}
+func (v V2Exporter) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (v *V2Exporter) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
+func (v *V2Exporter) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Exporter) GetDriver() string {
-	if v == nil {
-		return ""
-	}
-	return v.Driver
-}
+func (v *V2Exporter) GetDriver() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Exporter) GetConfig() map[string]any {
-	if v == nil {
-		return map[string]any{}
-	}
-	return v.Config
-}
+func (v *V2Exporter) GetConfig() map[string]any { _ = "STUB: not implemented"; return nil }
 
-func (v *V2Exporter) GetID() string {
-	if v == nil {
-		return ""
-	}
-	return v.ID
-}
+func (v *V2Exporter) GetID() string { _ = "STUB: not implemented"; return "" }
 
-func (v *V2Exporter) GetCreatedAt() time.Time {
-	if v == nil {
-		return time.Time{}
-	}
-	return v.CreatedAt
-}
+func (v *V2Exporter) GetCreatedAt() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
 // #region class-body-v2exporter
 // #endregion class-body-v2exporter

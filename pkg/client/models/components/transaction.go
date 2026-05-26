@@ -3,7 +3,6 @@
 package components
 
 import (
-	"github.com/formancehq/ledger/pkg/client/internal/utils"
 	"math/big"
 	"time"
 )
@@ -18,62 +17,26 @@ type Transaction struct {
 	PostCommitVolumes map[string]map[string]Volume `json:"postCommitVolumes,omitempty"`
 }
 
-func (t Transaction) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(t, "", false)
-}
+func (t Transaction) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (t *Transaction) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
-		return err
-	}
+func (t *Transaction) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (t *Transaction) GetTimestamp() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
+
+func (t *Transaction) GetPostings() []Posting { _ = "STUB: not implemented"; return nil }
+
+func (t *Transaction) GetReference() *string { _ = "STUB: not implemented"; return nil }
+
+func (t *Transaction) GetMetadata() map[string]any { _ = "STUB: not implemented"; return nil }
+
+func (t *Transaction) GetTxid() *big.Int { _ = "STUB: not implemented"; return nil }
+
+func (t *Transaction) GetPreCommitVolumes() map[string]map[string]Volume {
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (t *Transaction) GetTimestamp() time.Time {
-	if t == nil {
-		return time.Time{}
-	}
-	return t.Timestamp
-}
-
-func (t *Transaction) GetPostings() []Posting {
-	if t == nil {
-		return []Posting{}
-	}
-	return t.Postings
-}
-
-func (t *Transaction) GetReference() *string {
-	if t == nil {
-		return nil
-	}
-	return t.Reference
-}
-
-func (t *Transaction) GetMetadata() map[string]any {
-	if t == nil {
-		return nil
-	}
-	return t.Metadata
-}
-
-func (t *Transaction) GetTxid() *big.Int {
-	if t == nil {
-		return big.NewInt(0)
-	}
-	return t.Txid
-}
-
-func (t *Transaction) GetPreCommitVolumes() map[string]map[string]Volume {
-	if t == nil {
-		return nil
-	}
-	return t.PreCommitVolumes
-}
-
 func (t *Transaction) GetPostCommitVolumes() map[string]map[string]Volume {
-	if t == nil {
-		return nil
-	}
-	return t.PostCommitVolumes
+	_ = "STUB: not implemented"
+	return nil
 }
